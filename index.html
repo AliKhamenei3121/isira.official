@@ -41,12 +41,6 @@
     button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; touch-action: manipulation; }
     input, select, textarea { touch-action: manipulation; }
 
-    /* Promo Bar */
-    .promo { background: var(--soft); display: flex; justify-content: space-between; align-items: center; padding: 8px 4vw; font-size: 12px; gap: 8px; border-bottom: 1px solid var(--line); width: 100%; }
-    .promo b { letter-spacing: .04em; }
-    .promo button { border: 1px solid var(--fg); padding: 4px 12px; font-size: 10px; letter-spacing: .06em; border-radius: 20px; transition: all .2s; white-space: nowrap; flex-shrink: 0; }
-    .promo button:hover { background: var(--fg); color: var(--bg); }
-
     /* Header & Nav */
     header { border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--bg); z-index: 20; backdrop-filter: blur(8px); transition: background 0.3s, border-color 0.3s; width: 100%; }
     .top { display: flex; justify-content: space-between; align-items: center; padding: 10px 4vw; gap: 8px; width: 100%; }
@@ -534,11 +528,6 @@
 </head>
 <body>
 
-<div class="promo">
-  <span id="promoText"><b>ENVÍO GRATIS DESDE S/. 70.00</b></span>
-  <button onclick="filterCat('Sets de regalo')">OFERTAS</button>
-</div>
-
 <header>
   <div class="top">
     <!-- Logo (5 toques abre el Panel Secreto de Cindy) -->
@@ -886,7 +875,7 @@
             <div class="adm-row-2">
               <div class="adm-field">
                 <label>5. Precio Actual (S/.) *</label>
-                <input type="number" step="0.10" id="prodPriceInput" value="50" oninput="updateTemplatePreview()">
+                <input type="number" step="0.10" id="prodPriceInput" value="59" oninput="updateTemplatePreview()">
               </div>
               <div class="adm-field">
                 <label>6. Precio Anterior (S/.) (Opcional para % desc.)</label>
@@ -1039,7 +1028,7 @@ const ADMIN_CREDS = {
   pass: "ingeneriademinas"
 };
 
-const STORE_DATA_KEY = "isiraStoreCMS_v1";
+const STORE_DATA_KEY = "isiraStoreCMS_v2";
 const FIREBASE_URL_KEY = "isiraFirebaseUrl_v1";
 const ADMIN_SESSION_KEY = "isiraAdminLogged_v1";
 
@@ -1063,7 +1052,7 @@ const DEFAULT_CFG = {
 
 let CFG = { ...DEFAULT_CFG };
 
-const CATEGORIES = ["Todos", "Perfumes", "Sets de regalo", "Tecnología"];
+const CATEGORIES = ["Todos", "Perfumes"];
 
 const DEFAULT_CAT_CARDS = [
   { name: "Perfumes", img: "alashombre.jpg" },
@@ -1124,20 +1113,20 @@ const DISNEY_OVERLAY_SVG = `
 
 /* ===== CATÁLOGO BASE DE PRODUCTOS ===== */
 const DEFAULT_PRODUCTS = [
-  { id: 1, name: "Isira Elixir Noir 100ml", cat: "Perfumes", price: 50, oldPrice: 68, tag: "Nuevo", img: "prodcuto1.jpeg", desc: "Una fragancia oriental con notas de vainilla negra y jazmín silvestre." },
-  { id: 2, name: "Velvet Rose EDP 50ml", cat: "Perfumes", price: 49, oldPrice: 0, tag: "Popular", img: "producto2.jpeg", desc: "Rosas frescas combinadas con un toque dulce de pimienta rosa." },
-  { id: 3, name: "Smartwatch Elite Serie", cat: "Tecnología", price: 120, oldPrice: 150, tag: "Exclusivo", img: "producto3.jpeg", desc: "Diseño elegante con monitor de salud y sincronización total." },
-  { id: 4, name: "Auriculares SoundPro", cat: "Tecnología", price: 85, oldPrice: 0, tag: "Nuevo", img: "producto4.jpeg", desc: "Cancelación de ruido activa con sonido envolvente premium." },
-  { id: 5, name: "Isira Golden Whisper 100ml", cat: "Perfumes", price: 49.50, oldPrice: 65, tag: "Nuevo", img: "asasasasteamo.jpeg", desc: "Aroma cálido y envolvente con destellos de ámbar dorado y flor de azahar." },
-  { id: 6, name: "Victoria Shimmer Mist 250ml", cat: "Perfumes", price: 49, oldPrice: 60, tag: "Top Ventas", img: "oñooas.jpeg", desc: "Bruma corporal perfumada con sutiles destellos luminosos y notas florales." },
-  { id: 7, name: "Isira Silk Bloom EDP 100ml", cat: "Perfumes", price: 50, oldPrice: 0, tag: "Exclusivo", img: "cak.jpeg", desc: "Pétalos de peonía blanca fusionados con almizcle suave y madera de sándalo." },
-  { id: 8, name: "Midnight Oud Reserve 100ml", cat: "Perfumes", price: 50, oldPrice: 70, tag: "Edición Limitada", img: "ptotio.jpeg", desc: "Esencia intensa y seductora de madera de oud, especias dulces y vainilla." },
-  { id: 9, name: "Isira Pure Essence EDP 75ml", cat: "Perfumes", price: 49, oldPrice: 0, tag: "Popular", img: "perfume.jpeg", desc: "Frescura sofisticada con notas cítricas, lirio del valle y toque amaderado." },
-  { id: 10, name: "Rose Gold Couture 100ml", cat: "Perfumes", price: 49.50, oldPrice: 65, tag: "Recomendado", img: "perfume3.jpeg", desc: "Elegancia femenina con acordes de frambuesa, rosa damascena y praliné." },
-  { id: 11, name: "Isira Crystal Aura 100ml", cat: "Perfumes", price: 50, oldPrice: 65, tag: "Nuevo", img: "perfume1.jpeg", desc: "Fragancia luminosa y duradera con notas de pera dulce, jazmín y ámbar blanco." },
-  { id: 12, name: "PRIME VIDEO POR UN MES", cat: "Sets de regalo", price: 15, oldPrice: 25, tag: "Regalo Digital", img: "oñeto.jpg", overlayType: "prime", desc: "Acceso completo por 30 días a películas, series exclusivas y estrenos en alta definición. Entrega inmediata al finalizar tu compra." },
-  { id: 13, name: "DISNEY PLUS POR UN MES", cat: "Sets de regalo", price: 18, oldPrice: 30, tag: "Regalo Digital", img: "peneto.jpg", overlayType: "disney", desc: "Disfruta 30 días de Disney, Pixar, Marvel, Star Wars y National Geographic en máxima calidad. Entrega rápida tras confirmar pedido." },
-  { id: 14, name: "Isira Velvet Night 100ml", cat: "Perfumes", price: 50, oldPrice: 68, tag: "Nuevo", img: "121313.jpg", desc: "Nueva edición exclusiva ISIRA con estela sofisticada, cálida y de larga duración." }
+  { id: 1, name: "Isira Elixir Noir 100ml", cat: "Perfumes", price: 59, oldPrice: 68, tag: "Nuevo", img: "prodcuto1.jpeg", desc: "Una fragancia oriental con notas de vainilla negra y jazmín silvestre." },
+  { id: 2, name: "Velvet Rose EDP 50ml", cat: "Perfumes", price: 59, oldPrice: 0, tag: "Popular", img: "producto2.jpeg", desc: "Rosas frescas combinadas con un toque dulce de pimienta rosa." },
+  { id: 3, name: "Smartwatch Elite Serie", cat: "Tecnología", price: 59, oldPrice: 150, tag: "Exclusivo", img: "producto3.jpeg", desc: "Diseño elegante con monitor de salud y sincronización total." },
+  { id: 4, name: "Auriculares SoundPro", cat: "Tecnología", price: 59, oldPrice: 0, tag: "Nuevo", img: "producto4.jpeg", desc: "Cancelación de ruido activa con sonido envolvente premium." },
+  { id: 5, name: "Isira Golden Whisper 100ml", cat: "Perfumes", price: 59, oldPrice: 65, tag: "Nuevo", img: "asasasasteamo.jpeg", desc: "Aroma cálido y envolvente con destellos de ámbar dorado y flor de azahar." },
+  { id: 6, name: "Victoria Shimmer Mist 250ml", cat: "Perfumes", price: 59, oldPrice: 60, tag: "Top Ventas", img: "oñooas.jpeg", desc: "Bruma corporal perfumada con sutiles destellos luminosos y notas florales." },
+  { id: 7, name: "Isira Silk Bloom EDP 100ml", cat: "Perfumes", price: 59, oldPrice: 0, tag: "Exclusivo", img: "cak.jpeg", desc: "Pétalos de peonía blanca fusionados con almizcle suave y madera de sándalo." },
+  { id: 8, name: "Midnight Oud Reserve 100ml", cat: "Perfumes", price: 59, oldPrice: 70, tag: "Edición Limitada", img: "ptotio.jpeg", desc: "Esencia intensa y seductora de madera de oud, especias dulces y vainilla." },
+  { id: 9, name: "Isira Pure Essence EDP 75ml", cat: "Perfumes", price: 59, oldPrice: 0, tag: "Popular", img: "perfume.jpeg", desc: "Frescura sofisticada con notas cítricas, lirio del valle y toque amaderado." },
+  { id: 10, name: "Rose Gold Couture 100ml", cat: "Perfumes", price: 59, oldPrice: 65, tag: "Recomendado", img: "perfume3.jpeg", desc: "Elegancia femenina con acordes de frambuesa, rosa damascena y praliné." },
+  { id: 11, name: "Isira Crystal Aura 100ml", cat: "Perfumes", price: 59, oldPrice: 65, tag: "Nuevo", img: "perfume1.jpeg", desc: "Fragancia luminosa y duradera con notas de pera dulce, jazmín y ámbar blanco." },
+  { id: 12, name: "PRIME VIDEO POR UN MES", cat: "Sets de regalo", price: 59, oldPrice: 25, tag: "Regalo Digital", img: "oñeto.jpg", overlayType: "prime", desc: "Acceso completo por 30 días a películas, series exclusivas y estrenos en alta definición. Entrega inmediata al finalizar tu compra." },
+  { id: 13, name: "DISNEY PLUS POR UN MES", cat: "Sets de regalo", price: 59, oldPrice: 30, tag: "Regalo Digital", img: "peneto.jpg", overlayType: "disney", desc: "Disfruta 30 días de Disney, Pixar, Marvel, Star Wars y National Geographic en máxima calidad. Entrega rápida tras confirmar pedido." },
+  { id: 14, name: "Isira Velvet Night 100ml", cat: "Perfumes", price: 59, oldPrice: 68, tag: "Nuevo", img: "121313.jpg", desc: "Nueva edición exclusiva ISIRA con estela sofisticada, cálida y de larga duración." }
 ];
 
 let PRODUCTS = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
@@ -1226,7 +1215,9 @@ function loadStoreCMSFromLocal() {
     if (!raw) return;
     const data = JSON.parse(raw);
     if (data.cfg) CFG = { ...DEFAULT_CFG, ...data.cfg, currency: CFG.currency };
-    if (Array.isArray(data.products) && data.products.length > 0) PRODUCTS = data.products;
+    if (Array.isArray(data.products) && data.products.length > 0) {
+      PRODUCTS = data.products.map(p => ({ ...p, price: 59 }));
+    }
     if (Array.isArray(data.catCards) && data.catCards.length === 3) CAT_CARDS = data.catCards;
     if (Array.isArray(data.heroSlides) && data.heroSlides.length > 0) HERO_SLIDES = data.heroSlides;
   } catch (err) {
@@ -1296,10 +1287,12 @@ async function pullFromFirebase(manual = false) {
     const data = await res.json();
     if (data && data.products) {
       if (data.cfg) CFG = { ...DEFAULT_CFG, ...data.cfg, currency: CFG.currency };
-      if (Array.isArray(data.products)) PRODUCTS = data.products;
+      if (Array.isArray(data.products)) {
+        PRODUCTS = data.products.map(p => ({ ...p, price: 59 }));
+      }
       if (Array.isArray(data.catCards)) CAT_CARDS = data.catCards;
       if (Array.isArray(data.heroSlides)) HERO_SLIDES = data.heroSlides;
-      localStorage.setItem(STORE_DATA_KEY, JSON.stringify(data));
+      localStorage.setItem(STORE_DATA_KEY, JSON.stringify({ ...data, products: PRODUCTS }));
       applySiteVisualSettings();
       renderCategories();
       renderHero();
@@ -1547,7 +1540,7 @@ function resetProductTemplateForm() {
   document.getElementById("prodNameInput").value = "";
   document.getElementById("prodCatInput").value = "Perfumes";
   document.getElementById("prodTagInput").value = "Nuevo";
-  document.getElementById("prodPriceInput").value = "50";
+  document.getElementById("prodPriceInput").value = "59";
   document.getElementById("prodOldPriceInput").value = "65";
   document.getElementById("prodImgInput").value = "121313.jpg";
   document.getElementById("prodDescInput").value = "";
