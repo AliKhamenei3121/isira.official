@@ -311,8 +311,6 @@
     .q { display: flex; gap: 6px; align-items: center; margin-top: 6px; }
     .q button { border: 1px solid var(--line); width: 24px; height: 24px; border-radius: 4px; display: grid; place-items: center; font-size: 12px; }
     .ft { padding: 18px; border-top: 1px solid var(--line); background: var(--soft); }
-    .bar { height: 5px; background: var(--line); margin: 6px 0 12px; border-radius: 3px; overflow: hidden; }
-    .bar i { display: block; height: 100%; background: var(--gold); width: 0%; transition: width .3s; }
     .row { display: flex; justify-content: space-between; margin: 5px 0; font-size: 13px; }
     .go { width: 100%; background: var(--acc); color: var(--bg); padding: 13px; letter-spacing: .12em; text-transform: uppercase; font-size: 12px; font-weight: 700; margin-top: 10px; border-radius: 25px; transition: all .2s; }
     .go:hover { background: var(--gold); color: #1a1216; }
@@ -703,8 +701,6 @@
   </div>
   <div class="items" id="items"></div>
   <div class="ft">
-    <small id="shipmsg"></small>
-    <div class="bar"><i id="bar"></i></div>
     <div class="row"><span>Subtotal</span><span id="sub">S/. 0.00</span></div>
     <div class="row"><span>Envío</span><span id="ship">S/. 0.00</span></div>
     <div class="row" style="font-size:16px; font-weight:700; color:var(--gold);"><span>Total</span><span id="tot">S/. 0.00</span></div>
@@ -898,21 +894,17 @@
           <h4>1. Barra Promocional, Envíos y WhatsApp</h4>
           <div class="adm-field">
             <label>Texto Barra Superior</label>
-            <input type="text" id="sitePromoInput" placeholder="ENVÍO GRATIS DESDE S/. 70.00">
+            <input type="text" id="sitePromoInput" placeholder="ENVÍOS SEGUROS A TODO EL PERÚ">
           </div>
           <div class="adm-row-2">
-            <div class="adm-field">
-              <label>Envío Gratis desde (S/.)</label>
-              <input type="number" step="1" id="siteFreeShipInput">
-            </div>
             <div class="adm-field">
               <label>Costo de Envío (S/.)</label>
               <input type="number" step="1" id="siteShipCostInput">
             </div>
-          </div>
-          <div class="adm-field">
-            <label>Número de WhatsApp de Pedidos (con código 51)</label>
-            <input type="text" id="siteWaInput" placeholder="51908732482">
+            <div class="adm-field">
+              <label>Número de WhatsApp de Pedidos (con código 51)</label>
+              <input type="text" id="siteWaInput" placeholder="51908732482">
+            </div>
           </div>
         </div>
 
@@ -1002,10 +994,9 @@ if (!localStorage.getItem(FIREBASE_URL_KEY) && DEFAULT_FIREBASE_URL) {
 const DEFAULT_CFG = {
   currency: "PEN",
   tasaUSD: 3.75,
-  envioGratisPEN: 70,
   tarifaEnvioPEN: 10,
   whatsapp: "51908732482",
-  promoText: "ENVÍO GRATIS DESDE S/. 70.00",
+  promoText: "ENVÍOS SEGUROS A TODO EL PERÚ",
   logoImg: "isidora.jpg"
 };
 
@@ -1248,7 +1239,6 @@ async function saveStoreCMS(showNotice = true) {
 
   const payload = {
     cfg: {
-      envioGratisPEN: Number(CFG.envioGratisPEN) || 70,
       tarifaEnvioPEN: Number(CFG.tarifaEnvioPEN) || 10,
       whatsapp: CFG.whatsapp,
       promoText: CFG.promoText,
@@ -1608,7 +1598,6 @@ async function restoreDefaultCatalog() {
 /* ===== EDITOR DE IMÁGENES Y TEXTOS DE TODA LA WEB ===== */
 function populateSiteSettingsEditor() {
   document.getElementById("sitePromoInput").value = CFG.promoText;
-  document.getElementById("siteFreeShipInput").value = CFG.envioGratisPEN;
   document.getElementById("siteShipCostInput").value = CFG.tarifaEnvioPEN;
   document.getElementById("siteWaInput").value = CFG.whatsapp;
 
@@ -1692,8 +1681,8 @@ async function handleHeroImageUpload(e, idx) {
 
 async function saveSiteSettingsFromAdmin() {
   CFG.promoText = document.getElementById("sitePromoInput").value.trim() || DEFAULT_CFG.promoText;
-  CFG.envioGratisPEN = parseFloat(document.getElementById("siteFreeShipInput").value) || 70;
-  CFG.tarifaEnvioPEN = parseFloat(document.getElementById("siteShipCostInput").value) || 10;
+  const parsedShip = parseFloat(document.getElementById("siteShipCostInput").value);
+  CFG.tarifaEnvioPEN = isNaN(parsedShip) ? DEFAULT_CFG.tarifaEnvioPEN : parsedShip;
   CFG.whatsapp = document.getElementById("siteWaInput").value.trim() || DEFAULT_CFG.whatsapp;
 
   HERO_SLIDES.forEach((s, idx) => {
@@ -1772,7 +1761,7 @@ function handleAIChat(e) {
       reply = `Explora nuestra colección de perfumes exclusivos en el catálogo.`;
     }
   } else if (q.includes("envio") || q.includes("envío") || q.includes("delivery") || q.includes("llega")) {
-    reply = `¡Tenemos <b>envío gratis</b> en pedidos desde <b>${formatPrice(CFG.envioGratisPEN)}</b>! En Lima entregamos el mismo día o al día siguiente, y hacemos envíos seguros a todo el Perú.`;
+    reply = `El costo de envío es de <b>${formatPrice(CFG.tarifaEnvioPEN)}</b>. En Lima entregamos el mismo día o al día siguiente, y hacemos envíos seguros a todo el Perú.`;
   } else if (q.includes("regalo") || q.includes("prime") || q.includes("disney") || q.includes("set")) {
     reply = `En la pestaña <b>Sets de regalo</b> encontrarás nuestras cartillas digitales y sets especiales con entrega inmediata.`;
   } else if (q.includes("pago") || q.includes("yape") || q.includes("plin")) {
@@ -2074,24 +2063,13 @@ function updateCartUI() {
     container.innerHTML = `<div style="text-align:center; padding: 40px; color:var(--mut);">Tu carrito está vacío.</div>`;
   }
 
-  const envio = subtotal >= CFG.envioGratisPEN || subtotal === 0 ? 0 : CFG.tarifaEnvioPEN;
+  const envio = subtotal === 0 ? 0 : CFG.tarifaEnvioPEN;
   const total = subtotal + envio;
 
   document.getElementById("sub").innerText = formatPrice(subtotal);
-  document.getElementById("ship").innerText = envio === 0 ? "¡Gratis!" : formatPrice(envio);
+  document.getElementById("ship").innerText = formatPrice(envio);
   document.getElementById("tot").innerText = formatPrice(total);
   document.getElementById("cc").innerText = totalItems;
-
-  const pct = Math.min(100, (subtotal / CFG.envioGratisPEN) * 100);
-  document.getElementById("bar").style.width = pct + "%";
-  
-  const msg = document.getElementById("shipmsg");
-  if (subtotal >= CFG.envioGratisPEN) {
-    msg.innerText = "¡Felicidades! Tienes Envío Gratis.";
-  } else {
-    const rest = CFG.envioGratisPEN - subtotal;
-    msg.innerText = `Agrega ${formatPrice(rest)} más para Envío Gratis.`;
-  }
 }
 
 function toggleCart(open) {
@@ -2146,11 +2124,11 @@ function checkout() {
     text += `• ${p.name} x${item.qty} - ${formatPrice(itemSub)}\n`;
   });
 
-  const envio = subtotal >= CFG.envioGratisPEN ? 0 : CFG.tarifaEnvioPEN;
+  const envio = CFG.tarifaEnvioPEN;
   const total = subtotal + envio;
 
   text += `\n*Subtotal:* ${formatPrice(subtotal)}`;
-  text += `\n*Envío:* ${envio === 0 ? 'Gratis' : formatPrice(envio)}`;
+  text += `\n*Envío:* ${formatPrice(envio)}`;
   text += `\n*TOTAL:* ${formatPrice(total)}`;
   text += `\n\n¡Hola! Quisiera coordinar el pago y envío de mi pedido.`;
 
