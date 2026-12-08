@@ -701,8 +701,6 @@
   </div>
   <div class="items" id="items"></div>
   <div class="ft">
-    <div class="row"><span>Subtotal</span><span id="sub">S/. 0.00</span></div>
-    <div class="row"><span>Envío</span><span id="ship">S/. 0.00</span></div>
     <div class="row" style="font-size:16px; font-weight:700; color:var(--gold);"><span>Total</span><span id="tot">S/. 0.00</span></div>
     <button class="go" onclick="checkout()">Finalizar pedido por WhatsApp</button>
   </div>
@@ -746,11 +744,11 @@
     <button onclick="toggleAIChat()" style="color:#fff; font-size:18px;">✕</button>
   </div>
   <div class="ai-msgs" id="aiMsgs">
-    <div class="msg-bot">¡Hola! Soy el asistente virtual de <b>ISIRA</b>. ¿Buscas alguna recomendación de perfume, información sobre envíos o ayuda con tus sets de regalo?</div>
+    <div class="msg-bot">¡Hola! Soy el asistente virtual de <b>ISIRA</b>. ¿Buscas alguna recomendación de perfume, información sobre entregas o ayuda con tus sets de regalo?</div>
   </div>
   <div class="ai-quick">
     <button onclick="sendQuickAI('Recomiéndame un perfume')">✨ Recomendar perfume</button>
-    <button onclick="sendQuickAI('¿Cuánto cuesta el envío?')">🚚 Envíos</button>
+    <button onclick="sendQuickAI('¿Cómo son las entregas?')">📦 Entregas</button>
     <button onclick="sendQuickAI('Sets de regalo')">🎁 Sets de regalo</button>
   </div>
   <form class="ai-input" onsubmit="handleAIChat(event)">
@@ -891,20 +889,14 @@
       <!-- TAB 3: EDITAR IMÁGENES Y TEXTOS DE TODA LA WEB -->
       <div class="adm-sec" id="tabSite">
         <div class="adm-card-box">
-          <h4>1. Barra Promocional, Envíos y WhatsApp</h4>
+          <h4>1. Barra Promocional y WhatsApp</h4>
           <div class="adm-field">
             <label>Texto Barra Superior</label>
             <input type="text" id="sitePromoInput" placeholder="ENVÍOS SEGUROS A TODO EL PERÚ">
           </div>
-          <div class="adm-row-2">
-            <div class="adm-field">
-              <label>Costo de Envío (S/.)</label>
-              <input type="number" step="1" id="siteShipCostInput">
-            </div>
-            <div class="adm-field">
-              <label>Número de WhatsApp de Pedidos (con código 51)</label>
-              <input type="text" id="siteWaInput" placeholder="51908732482">
-            </div>
+          <div class="adm-field">
+            <label>Número de WhatsApp de Pedidos (con código 51)</label>
+            <input type="text" id="siteWaInput" placeholder="51908732482">
           </div>
         </div>
 
@@ -939,13 +931,8 @@
         <div class="adm-card-box">
           <h4>☁️ Sincronización en la Nube (Para que todos los clientes vean tus cambios)</h4>
           <p style="font-size:13px; color:var(--mut); line-height:1.6; margin-bottom:14px;">
-            Para que cada precio o foto que edites desde tu celular se actualice automáticamente en todos los dispositivos de tus clientes:
+            Cada vez que presiones 6 veces sobre un producto para marcarlo como <b>Agotado</b> o edites el catálogo, se sincroniza automáticamente con Firebase para todos los dispositivos.
           </p>
-          <ol style="font-size:12px; color:var(--fg); line-height:1.7; padding-left:18px; margin-bottom:16px;">
-            <li>Entra gratis a <b>console.firebase.google.com</b> con tu cuenta de Google y crea un proyecto (ej. <i>isira-tienda</i>).</li>
-            <li>En el menú izquierdo entra a <b>Compilación → Realtime Database</b>, haz clic en <b>Crear base de datos</b> y elige <b>Modo de prueba</b>.</li>
-            <li>Copia el enlace que termina en <code>.firebaseio.com</code> y pégalo aquí abajo:</li>
-          </ol>
           <div class="adm-field">
             <label>URL de Firebase Realtime Database</label>
             <input type="url" id="firebaseUrlInput" placeholder="https://tu-proyecto-default-rtdb.firebaseio.com">
@@ -981,7 +968,7 @@ const ADMIN_CREDS = {
   pass: "ingeneriademinas"
 };
 
-const STORE_DATA_KEY = "isiraStoreCMS_v3";
+const STORE_DATA_KEY = "isiraStoreCMS_v4";
 const FIREBASE_URL_KEY = "isiraFirebaseUrl_v1";
 const ADMIN_SESSION_KEY = "isiraAdminLogged_v1";
 
@@ -994,7 +981,6 @@ if (!localStorage.getItem(FIREBASE_URL_KEY) && DEFAULT_FIREBASE_URL) {
 const DEFAULT_CFG = {
   currency: "PEN",
   tasaUSD: 3.75,
-  tarifaEnvioPEN: 10,
   whatsapp: "51908732482",
   promoText: "ENVÍOS SEGUROS A TODO EL PERÚ",
   logoImg: "isidora.jpg"
@@ -1100,6 +1086,7 @@ let cartState = [];
 let favState = [];
 let heroIndex = 0;
 let showingOnlyFavs = false;
+let isSyncingCloud = false;
 
 document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
 document.addEventListener('gesturechange', function (e) { e.preventDefault(); });
@@ -1108,6 +1095,7 @@ document.addEventListener('gestureend', function (e) { e.preventDefault(); });
 document.addEventListener("DOMContentLoaded", async () => {
   localStorage.removeItem("isiraReviews");
   localStorage.removeItem("isiraStoreCMS_v2");
+  localStorage.removeItem("isiraStoreCMS_v3");
 
   // Cargar datos guardados localmente primero
   loadStoreCMSFromLocal();
@@ -1130,9 +1118,16 @@ document.addEventListener("DOMContentLoaded", async () => {
   loadReviews();
   setInterval(nextHero, 6000);
 
-  // Si existe URL de Firebase conectada, sincronizar automáticamente
+  // Sincronización global con Firebase al abrir la página en cualquier dispositivo
   if (localStorage.getItem(FIREBASE_URL_KEY)) {
     await pullFromFirebase(false);
+    // Actualizar estado global cada 12 segundos y al volver a la pestaña
+    setInterval(() => {
+      if (!isSyncingCloud) pullFromFirebase(false);
+    }, 12000);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && !isSyncingCloud) pullFromFirebase(false);
+    });
   }
 
   // Verificar si Cindy dejó su sesión abierta
@@ -1152,17 +1147,20 @@ function persistState() {
 }
 
 /* =========================================================================
-   GESTO DE 6 TOQUES PARA MARCAR / DESMARCAR PRODUCTO COMO AGOTADO
+   GESTO DE 6 TOQUES PARA MARCAR / DESMARCAR AGOTADO PARA TODOS LOS DISPOSITIVOS
    ========================================================================= */
 const productTapTracker = {};
 
 function handleProductTap(e, id, allowQuickview = true) {
-  if (e && (e.target.closest(".heart") || e.target.closest(".add"))) return;
+  if (e) {
+    e.stopPropagation();
+    if (e.target.closest(".heart") || e.target.closest(".add")) return;
+  }
 
   const now = Date.now();
   let tracker = productTapTracker[id];
 
-  if (!tracker || (now - tracker.lastTap > 2400)) {
+  if (!tracker || (now - tracker.lastTap > 3000)) {
     tracker = { count: 0, lastTap: now, qvTimer: null };
     productTapTracker[id] = tracker;
   }
@@ -1190,32 +1188,67 @@ function handleProductTap(e, id, allowQuickview = true) {
           openQuickview(id);
         }
       }
-    }, 260);
+    }, 280);
   }
 }
 
 async function toggleProductSoldOut(id) {
-  const idx = PRODUCTS.findIndex(p => p.id === id);
-  if (idx === -1) return;
+  isSyncingCloud = true;
+  const fbUrl = (localStorage.getItem(FIREBASE_URL_KEY) || DEFAULT_FIREBASE_URL).trim().replace(/\/+$/, "");
 
-  PRODUCTS[idx].soldOut = !Boolean(PRODUCTS[idx].soldOut);
-  const isSoldOut = PRODUCTS[idx].soldOut;
-  const prodName = PRODUCTS[idx].name;
+  try {
+    // 1. Obtener estado más reciente de Firebase para no pisar cambios de otros dispositivos
+    if (fbUrl) {
+      try {
+        const res = await fetch(`${fbUrl}/isiraStore.json?t=${Date.now()}`, { cache: "no-store" });
+        if (res.ok) {
+          const remoteData = await res.json();
+          if (remoteData && Array.isArray(remoteData.products) && remoteData.products.length > 0) {
+            PRODUCTS = remoteData.products.map(p => ({ ...p, price: Number(p.price) || 59, oldPrice: 0, soldOut: Boolean(p.soldOut) }));
+            if (remoteData.cfg) CFG = { ...DEFAULT_CFG, ...remoteData.cfg, currency: CFG.currency };
+            if (Array.isArray(remoteData.catCards)) CAT_CARDS = remoteData.catCards;
+            if (Array.isArray(remoteData.heroSlides)) HERO_SLIDES = remoteData.heroSlides;
+          }
+        }
+      } catch (err) {
+        console.warn("No se pudo leer estado previo antes de alternar agotado:", err);
+      }
+    }
 
-  if (isSoldOut) {
-    cartState = cartState.filter(item => item.id !== id);
-    persistState();
+    const idx = PRODUCTS.findIndex(p => p.id === id);
+    if (idx === -1) return;
+
+    PRODUCTS[idx].soldOut = !Boolean(PRODUCTS[idx].soldOut);
+    const isSoldOut = PRODUCTS[idx].soldOut;
+    const prodName = PRODUCTS[idx].name;
+
+    if (isSoldOut) {
+      cartState = cartState.filter(item => item.id !== id);
+      persistState();
+    }
+
+    // 2. Actualizar interfaz inmediata y guardar en Firebase para todos los dispositivos
+    const synced = await saveStoreCMS(false);
+    if (document.getElementById("adminPanelModal").classList.contains("on")) {
+      renderAdminCatalogList();
+    }
+
+    if (synced) {
+      showToast(isSoldOut
+        ? `🌐 "${prodName}" marcado AGOTADO para todos`
+        : `🌐 "${prodName}" DISPONIBLE nuevamente para todos`);
+    } else {
+      showToast(isSoldOut
+        ? `🚫 "${prodName}" marcado AGOTADO (guardado local)`
+        : `✓ "${prodName}" DISPONIBLE nuevamente`);
+    }
+  } finally {
+    isSyncingCloud = false;
   }
-
-  await saveStoreCMS(false);
-  if (document.getElementById("adminPanelModal").classList.contains("on")) {
-    renderAdminCatalogList();
-  }
-  showToast(isSoldOut ? `🚫 "${prodName}" marcado como AGOTADO` : `✓ "${prodName}" DISPONIBLE nuevamente`);
 }
 
 /* =========================================================================
-   MOTOR CMS & SINCRONIZACIÓN (LOCAL + FIREBASE REST API)
+   MOTOR CMS & SINCRONIZACIÓN GLOBAL (LOCAL + FIREBASE REST API)
    ========================================================================= */
 function loadStoreCMSFromLocal() {
   try {
@@ -1224,7 +1257,7 @@ function loadStoreCMSFromLocal() {
     const data = JSON.parse(raw);
     if (data.cfg) CFG = { ...DEFAULT_CFG, ...data.cfg, currency: CFG.currency };
     if (Array.isArray(data.products) && data.products.length > 0) {
-      PRODUCTS = data.products.map(p => ({ ...p, price: 59, oldPrice: 0, soldOut: Boolean(p.soldOut) }));
+      PRODUCTS = data.products.map(p => ({ ...p, price: Number(p.price) || 59, oldPrice: 0, soldOut: Boolean(p.soldOut) }));
     }
     if (Array.isArray(data.catCards) && data.catCards.length === 3) CAT_CARDS = data.catCards;
     if (Array.isArray(data.heroSlides) && data.heroSlides.length > 0) HERO_SLIDES = data.heroSlides;
@@ -1239,7 +1272,6 @@ async function saveStoreCMS(showNotice = true) {
 
   const payload = {
     cfg: {
-      tarifaEnvioPEN: Number(CFG.tarifaEnvioPEN) || 10,
       whatsapp: CFG.whatsapp,
       promoText: CFG.promoText,
       logoImg: CFG.logoImg
@@ -1262,7 +1294,7 @@ async function saveStoreCMS(showNotice = true) {
   render();
   updateCartUI();
 
-  const fbUrl = (localStorage.getItem(FIREBASE_URL_KEY) || "").trim().replace(/\/+$/, "");
+  const fbUrl = (localStorage.getItem(FIREBASE_URL_KEY) || DEFAULT_FIREBASE_URL).trim().replace(/\/+$/, "");
   if (fbUrl) {
     try {
       const res = await fetch(`${fbUrl}/isiraStore.json`, {
@@ -1272,34 +1304,40 @@ async function saveStoreCMS(showNotice = true) {
       });
       if (res.ok) {
         updateCloudBadge(true);
-        if (showNotice) showToast("✓ Guardado y sincronizado en la nube");
-        return;
+        if (showNotice) showToast("✓ Guardado y sincronizado para todos");
+        return true;
       }
     } catch (err) {
       updateCloudBadge(false);
     }
   }
   if (showNotice) showToast("✓ Cambios guardados en la tienda");
+  return false;
 }
 
 async function pullFromFirebase(manual = false) {
-  const fbUrl = (localStorage.getItem(FIREBASE_URL_KEY) || "").trim().replace(/\/+$/, "");
+  const fbUrl = (localStorage.getItem(FIREBASE_URL_KEY) || DEFAULT_FIREBASE_URL).trim().replace(/\/+$/, "");
   if (!fbUrl) {
     if (manual) showToast("Primero pega tu URL de Firebase");
     return;
   }
   try {
-    const res = await fetch(`${fbUrl}/isiraStore.json`);
+    const res = await fetch(`${fbUrl}/isiraStore.json?t=${Date.now()}`, { cache: "no-store" });
     if (!res.ok) throw new Error("Error HTTP");
     const data = await res.json();
-    if (data && data.products) {
+    if (data && Array.isArray(data.products) && data.products.length > 0) {
       if (data.cfg) CFG = { ...DEFAULT_CFG, ...data.cfg, currency: CFG.currency };
-      if (Array.isArray(data.products)) {
-        PRODUCTS = data.products.map(p => ({ ...p, price: 59, oldPrice: 0, soldOut: Boolean(p.soldOut) }));
-      }
+      PRODUCTS = data.products.map(p => ({ ...p, price: Number(p.price) || 59, oldPrice: 0, soldOut: Boolean(p.soldOut) }));
       if (Array.isArray(data.catCards)) CAT_CARDS = data.catCards;
       if (Array.isArray(data.heroSlides)) HERO_SLIDES = data.heroSlides;
       localStorage.setItem(STORE_DATA_KEY, JSON.stringify({ ...data, products: PRODUCTS }));
+
+      // Limpiar del carrito productos que hayan sido marcados como agotados
+      const soldOutIds = new Set(PRODUCTS.filter(p => p.soldOut).map(p => p.id));
+      const beforeLen = cartState.length;
+      cartState = cartState.filter(item => !soldOutIds.has(item.id));
+      if (cartState.length !== beforeLen) persistState();
+
       applySiteVisualSettings();
       renderCategories();
       renderHero();
@@ -1446,7 +1484,7 @@ async function handleProductPhotoUpload(e) {
   }
 }
 
-/* ===== PLANTILLA VISUAL DE PRODUCTO EN VIVO (SIN DESCUENTOS NI TACHADOS) ===== */
+/* ===== PLANTILLA VISUAL DE PRODUCTO EN VIVO ===== */
 function buildProductCardHTML(p, isPreview = false) {
   const isSoldOut = Boolean(p.soldOut);
   return `
@@ -1456,7 +1494,7 @@ function buildProductCardHTML(p, isPreview = false) {
           ${isSoldOut ? `<span class="tag tag-sold">Agotado</span>` : (p.tag ? `<span class="tag">${escapeHTML(p.tag)}</span>` : '')}
         </div>
         <button class="heart ${!isPreview && favState.includes(p.id) ? 'on' : ''}" ${isPreview ? '' : `onclick="event.stopPropagation(); toggleFav(${p.id})"`} aria-label="Guardar en favoritos">♥</button>
-        <div class="ph" ${isPreview ? '' : `onclick="event.stopPropagation(); handleProductTap(event, ${p.id}, true)"`}>
+        <div class="ph" ${isPreview ? '' : `onclick="handleProductTap(event, ${p.id}, true)"`}>
           ${getProductVisualHTML(p, false)}
           ${isSoldOut ? `<div class="sold-out-overlay"><span class="sold-out-badge">Agotado</span></div>` : ''}
         </div>
@@ -1598,7 +1636,6 @@ async function restoreDefaultCatalog() {
 /* ===== EDITOR DE IMÁGENES Y TEXTOS DE TODA LA WEB ===== */
 function populateSiteSettingsEditor() {
   document.getElementById("sitePromoInput").value = CFG.promoText;
-  document.getElementById("siteShipCostInput").value = CFG.tarifaEnvioPEN;
   document.getElementById("siteWaInput").value = CFG.whatsapp;
 
   document.getElementById("admLogoPreview").src = CFG.logoImg;
@@ -1681,8 +1718,6 @@ async function handleHeroImageUpload(e, idx) {
 
 async function saveSiteSettingsFromAdmin() {
   CFG.promoText = document.getElementById("sitePromoInput").value.trim() || DEFAULT_CFG.promoText;
-  const parsedShip = parseFloat(document.getElementById("siteShipCostInput").value);
-  CFG.tarifaEnvioPEN = isNaN(parsedShip) ? DEFAULT_CFG.tarifaEnvioPEN : parsedShip;
   CFG.whatsapp = document.getElementById("siteWaInput").value.trim() || DEFAULT_CFG.whatsapp;
 
   HERO_SLIDES.forEach((s, idx) => {
@@ -1760,8 +1795,8 @@ function handleAIChat(e) {
     } else {
       reply = `Explora nuestra colección de perfumes exclusivos en el catálogo.`;
     }
-  } else if (q.includes("envio") || q.includes("envío") || q.includes("delivery") || q.includes("llega")) {
-    reply = `El costo de envío es de <b>${formatPrice(CFG.tarifaEnvioPEN)}</b>. En Lima entregamos el mismo día o al día siguiente, y hacemos envíos seguros a todo el Perú.`;
+  } else if (q.includes("entrega") || q.includes("delivery") || q.includes("llega")) {
+    reply = `Realizamos entregas rápidas en Lima el mismo día o al día siguiente, y coordinamos tu pedido directamente por WhatsApp.`;
   } else if (q.includes("regalo") || q.includes("prime") || q.includes("disney") || q.includes("set")) {
     reply = `En la pestaña <b>Sets de regalo</b> encontrarás nuestras cartillas digitales y sets especiales con entrega inmediata.`;
   } else if (q.includes("pago") || q.includes("yape") || q.includes("plin")) {
@@ -2032,14 +2067,14 @@ function changeQty(id, delta) {
 
 function updateCartUI() {
   const container = document.getElementById("items");
-  let subtotal = 0;
+  let total = 0;
   let totalItems = 0;
 
   container.innerHTML = cartState.map(item => {
     const p = PRODUCTS.find(prod => prod.id === item.id);
     if (!p || p.soldOut) return "";
     const itemSub = p.price * item.qty;
-    subtotal += itemSub;
+    total += itemSub;
     totalItems += item.qty;
 
     return `
@@ -2063,11 +2098,6 @@ function updateCartUI() {
     container.innerHTML = `<div style="text-align:center; padding: 40px; color:var(--mut);">Tu carrito está vacío.</div>`;
   }
 
-  const envio = subtotal === 0 ? 0 : CFG.tarifaEnvioPEN;
-  const total = subtotal + envio;
-
-  document.getElementById("sub").innerText = formatPrice(subtotal);
-  document.getElementById("ship").innerText = formatPrice(envio);
   document.getElementById("tot").innerText = formatPrice(total);
   document.getElementById("cc").innerText = totalItems;
 }
@@ -2112,25 +2142,20 @@ function checkout() {
 
   const orderCode = "IS-" + Math.floor(1000 + Math.random() * 9000);
   let text = `*NUEVO PEDIDO - ISIRA*\n*Código:* ${orderCode}\n\n`;
-  let subtotal = 0;
+  let total = 0;
   let productNames = [];
 
   validItems.forEach(item => {
     const p = PRODUCTS.find(prod => prod.id === item.id);
     if (!p) return;
     const itemSub = p.price * item.qty;
-    subtotal += itemSub;
+    total += itemSub;
     productNames.push(p.name);
     text += `• ${p.name} x${item.qty} - ${formatPrice(itemSub)}\n`;
   });
 
-  const envio = CFG.tarifaEnvioPEN;
-  const total = subtotal + envio;
-
-  text += `\n*Subtotal:* ${formatPrice(subtotal)}`;
-  text += `\n*Envío:* ${formatPrice(envio)}`;
   text += `\n*TOTAL:* ${formatPrice(total)}`;
-  text += `\n\n¡Hola! Quisiera coordinar el pago y envío de mi pedido.`;
+  text += `\n\n¡Hola! Quisiera coordinar el pago de mi pedido.`;
 
   lastPurchasedProducts = productNames.join(", ");
   document.getElementById("purchasedSummary").innerText = lastPurchasedProducts;
