@@ -36,10 +36,23 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    html { scroll-behavior: smooth; scroll-padding-top: 80px; max-width: 100%; overflow-x: hidden; touch-action: manipulation; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; max-width: 100%; overflow-x: hidden; touch-action: manipulation; }
     body { background: var(--bg); color: var(--fg); font: 15px/1.5 "Helvetica Neue", Arial, sans-serif; transition: background 0.3s, color 0.3s; max-width: 100%; overflow-x: hidden; width: 100%; position: relative; }
     button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; touch-action: manipulation; }
     input, select, textarea { touch-action: manipulation; }
+
+    /* Barra Promocional Superior */
+    .promo-bar {
+      background: linear-gradient(90deg, #2a1520, #4a2236, #2a1520);
+      color: var(--gold);
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-bottom: 1px solid rgba(201, 162, 75, 0.25);
+    }
 
     /* Header & Nav */
     header { border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--bg); z-index: 20; backdrop-filter: blur(8px); transition: background 0.3s, border-color 0.3s; width: 100%; }
@@ -310,7 +323,13 @@
     .it img { width: 56px; height: 70px; object-fit: cover; border-radius: 6px; }
     .q { display: flex; gap: 6px; align-items: center; margin-top: 6px; }
     .q button { border: 1px solid var(--line); width: 24px; height: 24px; border-radius: 4px; display: grid; place-items: center; font-size: 12px; }
-    .ft { padding: 18px; border-top: 1px solid var(--line); background: var(--soft); }
+    .ft { padding: 16px 18px; border-top: 1px solid var(--line); background: var(--soft); }
+    .cart-meta { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+    .cart-meta input, .cart-meta select {
+      width: 100%; border: 1px solid var(--line); background: var(--bg); color: var(--fg);
+      padding: 8px 12px; border-radius: 10px; font-size: 13px; outline: none;
+    }
+    .cart-meta input:focus, .cart-meta select:focus { border-color: var(--gold); }
     .row { display: flex; justify-content: space-between; margin: 5px 0; font-size: 13px; }
     .go { width: 100%; background: var(--acc); color: var(--bg); padding: 13px; letter-spacing: .12em; text-transform: uppercase; font-size: 12px; font-weight: 700; margin-top: 10px; border-radius: 25px; transition: all .2s; }
     .go:hover { background: var(--gold); color: #1a1216; }
@@ -339,12 +358,37 @@
       .brand .nm { font-size: 24px; }
     }
 
-    /* REDES SOCIALES FLOTANTES + ASISTENTE IA */
+    /* REDES SOCIALES FLOTANTES + ASISTENTE IA CON LOGO PERSONALIZADO */
     .floating-socials { position: fixed; right: 14px; bottom: 16px; display: flex; flex-direction: column; gap: 10px; z-index: 50; }
-    .fs-icon { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; color: #fff; box-shadow: 0 4px 16px rgba(0,0,0,0.25); transition: transform .2s; text-decoration: none; cursor: pointer; border: none; }
+    .fs-icon { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; color: #fff; box-shadow: 0 4px 16px rgba(0,0,0,0.28); transition: transform .22s, box-shadow .22s; text-decoration: none; cursor: pointer; border: none; }
     .fs-icon svg { width: 22px; height: 22px; }
-    .fs-icon:hover { transform: scale(1.08); }
-    .fs-icon.ai { background: linear-gradient(135deg, #3a2230, #c9a24b); border: 1.5px solid #fff3; }
+    .fs-icon:hover { transform: scale(1.09); }
+
+    /* Botón IA con imagen IA isira.jpg */
+    .fs-icon.ai {
+      background: linear-gradient(135deg, #2a1520, #c9a24b);
+      border: 2px solid var(--gold);
+      padding: 0;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 6px 20px rgba(201, 162, 75, 0.45);
+    }
+    .fs-icon.ai img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+    .fs-icon.ai::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.25);
+      pointer-events: none;
+    }
+
     .fs-icon.ig { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
     .fs-icon.tk { background: #000; }
     .fs-icon.wa { background: #25d366; position: relative; }
@@ -353,51 +397,85 @@
 
     @media(max-width: 767px) {
       .floating-socials { right: 10px; bottom: 16px; gap: 8px; }
-      .fs-icon { width: 42px; height: 42px; }
+      .fs-icon { width: 44px; height: 44px; }
       .fs-icon svg { width: 19px; height: 19px; }
     }
 
-    /* WIDGET CHAT ASISTENTE IA CON FONDO PERSONALIZADO */
+    /* PANEL / WIDGET CHAT ASISTENTE IA CON DISEÑO PREMIUM DE LA PÁGINA */
     .ai-chat-box {
-      position: fixed; right: 70px; bottom: 16px;
-      width: min(345px, calc(100vw - 24px));
+      position: fixed; right: 74px; bottom: 16px;
+      width: min(375px, calc(100vw - 24px));
       background: var(--bg); color: var(--fg);
-      border: 1.5px solid var(--gold); border-radius: 20px;
-      box-shadow: 0 15px 40px rgba(0,0,0,0.32);
+      border: 1.5px solid var(--gold); border-radius: 22px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.38);
       z-index: 95; display: none; flex-direction: column; overflow: hidden;
+      animation: aiPopIn .25s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    @keyframes aiPopIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
     .ai-chat-box.on { display: flex; }
+
     .ai-head {
-      background: linear-gradient(90deg, rgba(42,21,32,0.95), rgba(74,38,57,0.92));
-      color: #fff; padding: 13px 16px; display: flex; justify-content: space-between; align-items: center; font-size: 13px;
+      background: linear-gradient(120deg, #24111b 0%, #432032 60%, #2a1520 100%);
+      color: #fff; padding: 13px 16px;
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid rgba(201, 162, 75, 0.4);
     }
-    .ai-head b { font-family: Georgia, serif; letter-spacing: .06em; color: var(--gold); }
+    .ai-head-profile { display: flex; align-items: center; gap: 10px; }
+    .ai-head-avatar {
+      width: 38px; height: 38px; border-radius: 50%;
+      object-fit: cover; border: 1.5px solid var(--gold);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.35);
+      flex-shrink: 0;
+    }
+    .ai-head-info { display: flex; flex-direction: column; line-height: 1.2; }
+    .ai-head-info b { font: 500 14px Georgia, serif; letter-spacing: .08em; color: var(--gold); text-transform: uppercase; }
+    .ai-head-status { font-size: 10px; color: #e6dce1; display: flex; align-items: center; gap: 5px; margin-top: 2px; }
+    .ai-online-dot { width: 7px; height: 7px; border-radius: 50%; background: #25d366; box-shadow: 0 0 6px #25d366; display: inline-block; }
+
     .ai-msgs {
-      padding: 14px; max-height: 260px; overflow-y: auto;
+      padding: 14px; height: 295px; overflow-y: auto;
       display: flex; flex-direction: column; gap: 10px; font-size: 13px;
       background:
-        linear-gradient(180deg, rgba(250, 244, 247, 0.84), rgba(244, 234, 240, 0.88)),
+        linear-gradient(180deg, rgba(250, 244, 247, 0.88), rgba(244, 234, 240, 0.92)),
         url('gamoeeee.jpg') center/cover no-repeat;
     }
     body.dark-mode .ai-msgs {
       background:
-        linear-gradient(180deg, rgba(24, 14, 20, 0.82), rgba(20, 11, 17, 0.88)),
+        linear-gradient(180deg, rgba(22, 13, 18, 0.88), rgba(18, 10, 15, 0.92)),
         url('gamoeeee.jpg') center/cover no-repeat;
     }
-    .msg-bot, .msg-usr { padding: 9px 13px; border-radius: 14px; max-width: 86%; line-height: 1.4; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
-    .msg-bot { background: rgba(255, 255, 255, 0.94); border: 1px solid var(--line); align-self: flex-start; color: #1a1216; }
-    body.dark-mode .msg-bot { background: rgba(34, 21, 29, 0.92); color: #f3eef1; }
-    .msg-usr { background: var(--acc); color: var(--bg); align-self: flex-end; }
+
+    .ai-msg-row { display: flex; align-items: flex-end; gap: 8px; max-width: 90%; }
+    .ai-msg-row.bot { align-self: flex-start; }
+    .ai-msg-row.usr { align-self: flex-end; flex-direction: row-reverse; }
+    .ai-mini-av { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; border: 1px solid var(--gold); flex-shrink: 0; }
+
+    .msg-bot, .msg-usr { padding: 10px 14px; border-radius: 16px; line-height: 1.45; box-shadow: 0 3px 10px rgba(0,0,0,0.08); word-wrap: break-word; }
+    .msg-bot { background: rgba(255, 255, 255, 0.96); border: 1px solid var(--line); color: #1a1216; border-bottom-left-radius: 4px; }
+    body.dark-mode .msg-bot { background: rgba(34, 21, 29, 0.95); color: #f3eef1; border-color: #3b2732; }
+    .msg-usr { background: linear-gradient(135deg, #3a2230, #593349); color: #fff; border: 1px solid rgba(201,162,75,0.3); border-bottom-right-radius: 4px; }
+    body.dark-mode .msg-usr { background: linear-gradient(135deg, #c9a24b, #a88332); color: #1a1216; font-weight: 500; }
+
+    .ai-typing { font-size: 11px; color: var(--mut); font-style: italic; padding: 4px 10px; }
+
     .ai-quick { display: flex; gap: 6px; padding: 8px 12px; overflow-x: auto; background: var(--bg); border-top: 1px solid var(--line); }
     .ai-quick::-webkit-scrollbar { display: none; }
-    .ai-quick button { font-size: 11px; padding: 5px 10px; border-radius: 14px; border: 1px solid var(--line); background: var(--soft); white-space: nowrap; flex-shrink: 0; }
-    .ai-quick button:hover { border-color: var(--gold); }
-    .ai-input { display: flex; border-top: 1px solid var(--line); background: var(--bg); padding: 8px; gap: 6px; }
-    .ai-input input { flex: 1; border: 1px solid var(--line); background: var(--soft); color: var(--fg); border-radius: 20px; padding: 8px 12px; font-size: 16px; outline: none; min-width: 0; }
-    .ai-input button { background: var(--gold); color: #1a1216; font-weight: 700; font-size: 12px; padding: 0 14px; border-radius: 20px; }
+    .ai-quick button { font-size: 11px; padding: 6px 11px; border-radius: 16px; border: 1px solid var(--line); background: var(--soft); color: var(--fg); white-space: nowrap; flex-shrink: 0; transition: all .2s; font-weight: 500; }
+    .ai-quick button:hover { border-color: var(--gold); color: var(--gold); }
+
+    .ai-input { display: flex; border-top: 1px solid var(--line); background: var(--bg); padding: 9px 10px; gap: 7px; align-items: center; }
+    .ai-input input { flex: 1; border: 1px solid var(--line); background: var(--soft); color: var(--fg); border-radius: 22px; padding: 9px 14px; font-size: 15px; outline: none; min-width: 0; transition: border-color .2s; }
+    .ai-input input:focus { border-color: var(--gold); }
+    .ai-input button { background: linear-gradient(135deg, var(--gold), #b08935); color: #1a1216; font-weight: 700; font-size: 12px; padding: 9px 15px; border-radius: 22px; letter-spacing: .04em; transition: transform .15s; }
+    .ai-input button:hover { transform: scale(1.03); }
+    .ai-input button:disabled { opacity: 0.6; cursor: wait; }
 
     @media(max-width: 767px) {
-      .ai-chat-box { right: 12px; bottom: 70px; width: calc(100vw - 24px); }
+      .ai-chat-box { right: 12px; bottom: 72px; width: calc(100vw - 24px); }
+      .ai-msgs { height: 260px; }
     }
 
     /* Toast Notification */
@@ -504,7 +582,7 @@
     .adm-btn.danger { background: #b91c1c; color: #fff; padding: 7px 12px; font-size: 10px; }
     .adm-btn.sm { padding: 7px 13px; font-size: 10px; }
 
-    /* Plantilla Preview en Vivo (Idéntica a la tarjeta de la tienda) */
+    /* Plantilla Preview en Vivo */
     .tpl-preview-wrap {
       background: var(--soft); border: 1px solid var(--line);
       border-radius: 18px; padding: 16px;
@@ -542,6 +620,8 @@
   </style>
 </head>
 <body>
+
+<div class="promo-bar" id="promoBarText">ENVÍOS SEGUROS A TODO EL PERÚ</div>
 
 <header>
   <div class="top">
@@ -701,6 +781,15 @@
   </div>
   <div class="items" id="items"></div>
   <div class="ft">
+    <div class="cart-meta">
+      <input type="text" id="cartClientName" placeholder="Tu nombre (opcional)">
+      <input type="text" id="cartClientCity" placeholder="Distrito o ciudad de entrega (opcional)">
+      <select id="cartPayMethod">
+        <option value="Yape / Plin">Pago con Yape / Plin</option>
+        <option value="Transferencia Bancaria">Transferencia BCP / Interbank</option>
+        <option value="Contra entrega (Lima)">Contra entrega (Lima)</option>
+      </select>
+    </div>
     <div class="row" style="font-size:16px; font-weight:700; color:var(--gold);"><span>Total</span><span id="tot">S/. 0.00</span></div>
     <button class="go" onclick="checkout()">Finalizar pedido por WhatsApp</button>
   </div>
@@ -737,30 +826,40 @@
   </div>
 </div>
 
-<!-- WIDGET DE CHAT / ASISTENTE IA INTEGRADO -->
+<!-- PANEL / WIDGET DE CHAT ASISTENTE IA INTEGRADO -->
 <div class="ai-chat-box" id="aiChatBox">
   <div class="ai-head">
-    <span><b>✦ Asistente ISIRA</b> • En línea</span>
-    <button onclick="toggleAIChat()" style="color:#fff; font-size:18px;">✕</button>
+    <div class="ai-head-profile">
+      <img src="IA isira.jpg" alt="Asistente ISIRA" class="ai-head-avatar">
+      <div class="ai-head-info">
+        <b>✦ Asesora ISIRA</b>
+        <span class="ai-head-status"><span class="ai-online-dot"></span> Experta en Perfumería • En línea</span>
+      </div>
+    </div>
+    <button onclick="toggleAIChat()" style="color:#fff; font-size:18px; padding:4px;" aria-label="Cerrar chat">✕</button>
   </div>
   <div class="ai-msgs" id="aiMsgs">
-    <div class="msg-bot">¡Hola! Soy el asistente virtual de <b>ISIRA</b>. ¿Buscas alguna recomendación de perfume, información sobre entregas o ayuda con tus sets de regalo?</div>
+    <div class="ai-msg-row bot">
+      <img src="IA isira.jpg" alt="IA ISIRA" class="ai-mini-av">
+      <div class="msg-bot">¡Hola! Soy tu asesora personal de <b>ISIRA</b> ✨. Puedo ayudarte a elegir el perfume ideal según tu estilo o la ocasión, explicarte nuestras notas aromáticas, métodos de pago o envíos. ¿Qué aroma te gustaría descubrir hoy?</div>
+    </div>
   </div>
   <div class="ai-quick">
-    <button onclick="sendQuickAI('Recomiéndame un perfume')">✨ Recomendar perfume</button>
-    <button onclick="sendQuickAI('¿Cómo son las entregas?')">📦 Entregas</button>
-    <button onclick="sendQuickAI('Sets de regalo')">🎁 Sets de regalo</button>
+    <button onclick="sendQuickAI('Recomiéndame un perfume dulce y elegante')">✨ Perfume dulce</button>
+    <button onclick="sendQuickAI('Busco un perfume intenso para la noche')">🌙 Aroma intenso</button>
+    <button onclick="sendQuickAI('¿Cómo son los envíos y pagos?')">📦 Envíos y pagos</button>
+    <button onclick="sendQuickAI('¿Qué sets de regalo tienen?')">🎁 Sets de regalo</button>
   </div>
   <form class="ai-input" onsubmit="handleAIChat(event)">
-    <input type="text" id="aiUserInput" placeholder="Escribe tu consulta..." autocomplete="off">
-    <button type="submit">Enviar</button>
+    <input type="text" id="aiUserInput" placeholder="Pregúntame sobre perfumes o pedidos..." autocomplete="off">
+    <button type="submit" id="aiSendBtn">Enviar</button>
   </form>
 </div>
 
-<!-- REDES SOCIALES FLOTANTES + BOTÓN ASISTENTE IA -->
+<!-- REDES SOCIALES FLOTANTES + BOTÓN ASISTENTE IA CON LOGO IA isira.jpg -->
 <div class="floating-socials">
-  <button class="fs-icon ai" onclick="toggleAIChat()" aria-label="Asistente Virtual ISIRA" title="Asistente Virtual">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+  <button class="fs-icon ai" onclick="toggleAIChat()" aria-label="Asistente Virtual ISIRA" title="Asesora Virtual ISIRA">
+    <img src="IA isira.jpg" alt="Asistente IA ISIRA">
   </button>
   <a class="fs-icon ig" href="https://www.instagram.com/isiraoffical/?hl=es" target="_blank" aria-label="Instagram">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
@@ -962,6 +1061,12 @@
 <div class="toast" id="toast"></div>
 
 <script>
+/* ===== CONFIGURACIÓN DE GEMINI AI (ASISTENTE ISIRA) ===== */
+const GEMINI_API_KEY = "AQ.Ab8RN6J3rezNOeYlBt3KSEyiX44bevDBQfXn7gaIn5q1hc8vTw";
+const GEMINI_MODEL = "gemini-2.5-flash";
+const AI_AVATAR_IMG = "IA isira.jpg";
+let aiChatHistory = [];
+
 /* ===== CREDENCIALES Y CLAVES DE ALMACENAMIENTO ===== */
 const ADMIN_CREDS = {
   user: "Cindy1",
@@ -988,7 +1093,7 @@ const DEFAULT_CFG = {
 
 let CFG = { ...DEFAULT_CFG };
 
-const CATEGORIES = ["Todos", "Perfumes"];
+const CATEGORIES = ["Todos", "Perfumes", "Sets de regalo", "Tecnología"];
 
 const DEFAULT_CAT_CARDS = [
   { name: "Perfumes", img: "alashombre.jpg" },
@@ -1023,7 +1128,7 @@ const DEFAULT_HERO_SLIDES = [
 let HERO_SLIDES = JSON.parse(JSON.stringify(DEFAULT_HERO_SLIDES));
 
 const PRIME_OVERLAY_SVG = `
-<svg class="gift-overlay-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+<svg class="gift-overlay-svg" xmlns="http://www.w3.org/200/svg" viewBox="0 0 600 800">
   <rect x="28" y="28" width="544" height="744" rx="28" fill="none" stroke="#00a8e1" stroke-opacity="0.45" stroke-width="2"/>
   <text x="300" y="130" text-anchor="middle" fill="#c9a24b" font-family="Georgia, serif" font-size="20" letter-spacing="8">ISIRA GIFT CARD</text>
   <text x="300" y="340" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="68" letter-spacing="-1">prime</text>
@@ -1047,7 +1152,7 @@ const DISNEY_OVERLAY_SVG = `
   <text x="300" y="665" text-anchor="middle" fill="#dbeafe" font-family="Arial, sans-serif" font-size="16" letter-spacing="2">4K UHD • ENTREGA INMEDIATA</text>
 </svg>`;
 
-/* ===== CATÁLOGO BASE DE PRODUCTOS (TODOS A S/. 59.00 SIN DESCUENTOS) ===== */
+/* ===== CATÁLOGO BASE DE PRODUCTOS ===== */
 const DEFAULT_PRODUCTS = [
   { id: 1, name: "Isira Elixir Noir 100ml", cat: "Perfumes", price: 59, oldPrice: 0, tag: "Nuevo", soldOut: false, img: "prodcuto1.jpeg", desc: "Una fragancia oriental con notas de vainilla negra y jazmín silvestre." },
   { id: 2, name: "Velvet Rose EDP 50ml", cat: "Perfumes", price: 59, oldPrice: 0, tag: "Popular", soldOut: false, img: "producto2.jpeg", desc: "Rosas frescas combinadas con un toque dulce de pimienta rosa." },
@@ -1097,7 +1202,6 @@ document.addEventListener("DOMContentLoaded", async () => {
   localStorage.removeItem("isiraStoreCMS_v2");
   localStorage.removeItem("isiraStoreCMS_v3");
 
-  // Cargar datos guardados localmente primero
   loadStoreCMSFromLocal();
 
   try {
@@ -1118,10 +1222,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   loadReviews();
   setInterval(nextHero, 6000);
 
-  // Sincronización global con Firebase al abrir la página en cualquier dispositivo
   if (localStorage.getItem(FIREBASE_URL_KEY)) {
     await pullFromFirebase(false);
-    // Actualizar estado global cada 12 segundos y al volver a la pestaña
     setInterval(() => {
       if (!isSyncingCloud) pullFromFirebase(false);
     }, 12000);
@@ -1130,7 +1232,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
   }
 
-  // Verificar si Cindy dejó su sesión abierta
   if (sessionStorage.getItem(ADMIN_SESSION_KEY) === "true") {
     document.getElementById("adminFabBtn").classList.add("show");
   }
@@ -1197,7 +1298,6 @@ async function toggleProductSoldOut(id) {
   const fbUrl = (localStorage.getItem(FIREBASE_URL_KEY) || DEFAULT_FIREBASE_URL).trim().replace(/\/+$/, "");
 
   try {
-    // 1. Obtener estado más reciente de Firebase para no pisar cambios de otros dispositivos
     if (fbUrl) {
       try {
         const res = await fetch(`${fbUrl}/isiraStore.json?t=${Date.now()}`, { cache: "no-store" });
@@ -1211,7 +1311,7 @@ async function toggleProductSoldOut(id) {
           }
         }
       } catch (err) {
-        console.warn("No se pudo leer estado previo antes de alternar agotado:", err);
+        console.warn("No se pudo leer estado previo:", err);
       }
     }
 
@@ -1227,7 +1327,6 @@ async function toggleProductSoldOut(id) {
       persistState();
     }
 
-    // 2. Actualizar interfaz inmediata y guardar en Firebase para todos los dispositivos
     const synced = await saveStoreCMS(false);
     if (document.getElementById("adminPanelModal").classList.contains("on")) {
       renderAdminCatalogList();
@@ -1332,7 +1431,6 @@ async function pullFromFirebase(manual = false) {
       if (Array.isArray(data.heroSlides)) HERO_SLIDES = data.heroSlides;
       localStorage.setItem(STORE_DATA_KEY, JSON.stringify({ ...data, products: PRODUCTS }));
 
-      // Limpiar del carrito productos que hayan sido marcados como agotados
       const soldOutIds = new Set(PRODUCTS.filter(p => p.soldOut).map(p => p.id));
       const beforeLen = cartState.length;
       cartState = cartState.filter(item => !soldOutIds.has(item.id));
@@ -1370,6 +1468,8 @@ function updateCloudBadge(connected) {
 function applySiteVisualSettings() {
   const logoEl = document.getElementById("headerLogoImg");
   if (logoEl && CFG.logoImg) logoEl.src = CFG.logoImg;
+  const promoEl = document.getElementById("promoBarText");
+  if (promoEl && CFG.promoText) promoEl.innerText = CFG.promoText;
 }
 
 /* =========================================================================
@@ -1637,10 +1737,8 @@ async function restoreDefaultCatalog() {
 function populateSiteSettingsEditor() {
   document.getElementById("sitePromoInput").value = CFG.promoText;
   document.getElementById("siteWaInput").value = CFG.whatsapp;
-
   document.getElementById("admLogoPreview").src = CFG.logoImg;
 
-  // Categorías
   const catEd = document.getElementById("admCatImagesEditor");
   catEd.innerHTML = CAT_CARDS.map((c, idx) => `
     <div class="img-mini-row">
@@ -1655,7 +1753,6 @@ function populateSiteSettingsEditor() {
     </div>
   `).join("");
 
-  // Hero slides
   const heroEd = document.getElementById("admHeroSlidesEditor");
   heroEd.innerHTML = HERO_SLIDES.map((s, idx) => `
     <div style="border:1px solid var(--line); border-radius:12px; padding:12px; margin-bottom:12px; background:var(--bg);">
@@ -1765,9 +1862,15 @@ function toggleCurrency() {
   showToast(`Moneda cambiada a ${CFG.currency === "PEN" ? "Soles (S/.)" : "Dólares ($)"}`);
 }
 
-/* ===== ASISTENTE IA INTEGRADO ===== */
+/* =========================================================================
+   ASISTENTE VIRTUAL ISIRA CON INTELIGENCIA ARTIFICIAL (GEMINI API)
+   ========================================================================= */
 function toggleAIChat() {
-  document.getElementById("aiChatBox").classList.toggle("on");
+  const box = document.getElementById("aiChatBox");
+  box.classList.toggle("on");
+  if (box.classList.contains("on")) {
+    setTimeout(() => document.getElementById("aiUserInput").focus(), 120);
+  }
 }
 
 function sendQuickAI(text) {
@@ -1775,38 +1878,124 @@ function sendQuickAI(text) {
   handleAIChat(new Event("submit"));
 }
 
-function handleAIChat(e) {
+function formatAIText(raw) {
+  let safe = escapeHTML(raw);
+  safe = safe.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>');
+  safe = safe.replace(/\n/g, '<br>');
+  return safe;
+}
+
+function buildIsiraSystemPrompt() {
+  const catalogSummary = PRODUCTS.map(p => {
+    const status = p.soldOut ? "AGOTADO" : `DISPONIBLE a ${formatPrice(p.price)}`;
+    return `- ${p.name} [Categoría: ${p.cat}] (${status}): ${p.desc || ""}`;
+  }).join("\n");
+
+  return `Eres la Asesora Virtual Oficial de ISIRA ("Alta Perfumería & Tecnología"), una boutique elegante en Perú.
+Tu personalidad: cálida, sofisticada, cercana, amable y experta en perfumería de alta gama, regalos y atención al cliente.
+Tu misión:
+1. Asesorar al cliente para elegir su perfume ideal según sus gustos (dulce, floral, amaderado, intenso, fresco, uso diario, citas o regalos) recomendando productos reales del catálogo de ISIRA.
+2. Responder cualquier duda sobre envíos (entregas rápidas en Lima el mismo día o día siguiente y envíos seguros a todo el Perú), métodos de pago (Yape, Plin, transferencia BCP/Interbank y pago contra entrega en zonas seleccionadas de Lima) y proceso de compra (agregar al carrito y finalizar pedido por WhatsApp).
+3. Si un producto aparece como AGOTADO, indícalo con amabilidad y sugiere alternativas disponibles del catálogo.
+4. Mantén tus respuestas claras, concisas (máximo 3-4 oraciones o una lista corta con viñetas) y elegantes. Nunca inventes productos ni precios que no estén en el catálogo.
+
+CATÁLOGO ACTUAL EN TIEMPO REAL DE ISIRA:
+${catalogSummary}`;
+}
+
+async function handleAIChat(e) {
   e.preventDefault();
   const input = document.getElementById("aiUserInput");
+  const sendBtn = document.getElementById("aiSendBtn");
   const text = input.value.trim();
   if (!text) return;
 
   const msgs = document.getElementById("aiMsgs");
-  msgs.innerHTML += `<div class="msg-usr">${escapeHTML(text)}</div>`;
+  msgs.innerHTML += `
+    <div class="ai-msg-row usr">
+      <div class="msg-usr">${escapeHTML(text)}</div>
+    </div>
+  `;
   input.value = "";
+  msgs.scrollTop = msgs.scrollHeight;
 
-  const q = text.toLowerCase();
-  let reply = "Con gusto te ayudo. Puedes explorar nuestros perfumes exclusivos, sets de regalo digitales o escribirnos por WhatsApp.";
+  const typingId = "aiTyping_" + Date.now();
+  msgs.innerHTML += `
+    <div class="ai-msg-row bot" id="${typingId}">
+      <img src="${AI_AVATAR_IMG}" alt="IA ISIRA" class="ai-mini-av">
+      <div class="msg-bot ai-typing">Asesora ISIRA está escribiendo...</div>
+    </div>
+  `;
+  msgs.scrollTop = msgs.scrollHeight;
+  sendBtn.disabled = true;
 
-  if (q.includes("perfume") || q.includes("recom") || q.includes("aroma") || q.includes("dulce") || q.includes("intenso")) {
-    const perfumes = PRODUCTS.filter(p => p.cat === "Perfumes" && !p.soldOut).slice(0, 2);
-    if (perfumes.length >= 2) {
-      reply = `Te recomiendo <b>${escapeHTML(perfumes[0].name)}</b> (${formatPrice(perfumes[0].price)}) o <b>${escapeHTML(perfumes[1].name)}</b> (${formatPrice(perfumes[1].price)}).`;
+  aiChatHistory.push({ role: "user", parts: [{ text }] });
+  if (aiChatHistory.length > 10) aiChatHistory = aiChatHistory.slice(-10);
+
+  let replyHTML = "";
+
+  try {
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`;
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        systemInstruction: {
+          parts: [{ text: buildIsiraSystemPrompt() }]
+        },
+        contents: aiChatHistory,
+        generationConfig: {
+          temperature: 0.7,
+          maxOutputTokens: 350
+        }
+      })
+    });
+
+    if (!response.ok) throw new Error("API status " + response.status);
+    const data = await response.json();
+    const rawReply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+
+    if (!rawReply) throw new Error("Respuesta vacía");
+
+    aiChatHistory.push({ role: "model", parts: [{ text: rawReply }] });
+    replyHTML = formatAIText(rawReply);
+  } catch (err) {
+    // Respaldo inteligente local en caso de fallo de conexión
+    const q = text.toLowerCase();
+    const disponibles = PRODUCTS.filter(p => p.cat === "Perfumes" && !p.soldOut);
+    if (q.includes("dulce") || q.includes("flor") || q.includes("mujer")) {
+      const p = disponibles.find(x => x.name.includes("Velvet") || x.name.includes("Rose")) || disponibles[0];
+      replyHTML = p
+        ? `Para un toque dulce y envolvente te recomiendo <b>${escapeHTML(p.name)}</b> (${formatPrice(p.price)}). ${escapeHTML(p.desc)}`
+        : "Contamos con fragancias florales y dulces exclusivas en nuestro catálogo.";
+    } else if (q.includes("intenso") || q.includes("noche") || q.includes("oud")) {
+      const p = disponibles.find(x => x.name.includes("Noir") || x.name.includes("Oud")) || disponibles[0];
+      replyHTML = p
+        ? `Si buscas presencia e intensidad, <b>${escapeHTML(p.name)}</b> (${formatPrice(p.price)}) es ideal: ${escapeHTML(p.desc)}`
+        : "Tenemos aromas intensos y duraderos listos para entrega.";
+    } else if (q.includes("env") || q.includes("pago") || q.includes("yape") || q.includes("plin")) {
+      replyHTML = "Realizamos entregas rápidas en Lima y envíos seguros a todo el Perú. Aceptamos <b>Yape, Plin, transferencia BCP/Interbank</b> y pago contra entrega en zonas seleccionadas.";
+    } else if (q.includes("regalo") || q.includes("prime") || q.includes("disney")) {
+      replyHTML = "En la sección <b>Sets de regalo</b> tenemos opciones ideales con entrega inmediata al finalizar tu pedido por WhatsApp.";
     } else {
-      reply = `Explora nuestra colección de perfumes exclusivos en el catálogo.`;
+      const top = disponibles.slice(0, 2);
+      replyHTML = top.length >= 2
+        ? `Con gusto te asesoro ✨. Entre nuestros favoritos disponibles están <b>${escapeHTML(top[0].name)}</b> y <b>${escapeHTML(top[1].name)}</b> (${formatPrice(top[0].price)}). ¿Prefieres un aroma dulce, fresco o intenso?`
+        : "Estoy aquí para ayudarte con tu elección de perfumes, envíos o pedidos en ISIRA.";
     }
-  } else if (q.includes("entrega") || q.includes("delivery") || q.includes("llega")) {
-    reply = `Realizamos entregas rápidas en Lima el mismo día o al día siguiente, y coordinamos tu pedido directamente por WhatsApp.`;
-  } else if (q.includes("regalo") || q.includes("prime") || q.includes("disney") || q.includes("set")) {
-    reply = `En la pestaña <b>Sets de regalo</b> encontrarás nuestras cartillas digitales y sets especiales con entrega inmediata.`;
-  } else if (q.includes("pago") || q.includes("yape") || q.includes("plin")) {
-    reply = "Aceptamos Yape, Plin, transferencia BCP/Interbank y pago contra entrega en zonas seleccionadas de Lima.";
-  }
+  } finally {
+    const typingEl = document.getElementById(typingId);
+    if (typingEl) typingEl.remove();
 
-  setTimeout(() => {
-    msgs.innerHTML += `<div class="msg-bot">${reply}</div>`;
+    msgs.innerHTML += `
+      <div class="ai-msg-row bot">
+        <img src="${AI_AVATAR_IMG}" alt="IA ISIRA" class="ai-mini-av">
+        <div class="msg-bot">${replyHTML}</div>
+      </div>
+    `;
     msgs.scrollTop = msgs.scrollHeight;
-  }, 300);
+    sendBtn.disabled = false;
+  }
 }
 
 /* ===== GESTIÓN DE OPINIONES REALES ===== */
@@ -2140,8 +2329,16 @@ function checkout() {
     return;
   }
 
+  const clientName = document.getElementById("cartClientName").value.trim();
+  const clientCity = document.getElementById("cartClientCity").value.trim();
+  const payMethod = document.getElementById("cartPayMethod").value;
+
   const orderCode = "IS-" + Math.floor(1000 + Math.random() * 9000);
-  let text = `*NUEVO PEDIDO - ISIRA*\n*Código:* ${orderCode}\n\n`;
+  let text = `*NUEVO PEDIDO - ISIRA*\n*Código:* ${orderCode}\n`;
+  if (clientName) text += `*Cliente:* ${clientName}\n`;
+  if (clientCity) text += `*Entrega:* ${clientCity}\n`;
+  text += `*Método de pago:* ${payMethod}\n\n`;
+
   let total = 0;
   let productNames = [];
 
@@ -2155,11 +2352,12 @@ function checkout() {
   });
 
   text += `\n*TOTAL:* ${formatPrice(total)}`;
-  text += `\n\n¡Hola! Quisiera coordinar el pago de mi pedido.`;
+  text += `\n\n¡Hola! Quisiera coordinar el pago y envío de mi pedido.`;
 
   lastPurchasedProducts = productNames.join(", ");
   document.getElementById("purchasedSummary").innerText = lastPurchasedProducts;
   document.getElementById("generatedOrderCode").innerText = orderCode;
+  if (clientName) document.getElementById("ppName").value = clientName;
 
   window.open(`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(text)}`, "_blank");
 
