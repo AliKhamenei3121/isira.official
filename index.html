@@ -93,11 +93,6 @@
       letter-spacing: 0.28em;
     }
 
-    .div-tab.trade-brand {
-      font: 800 11.5px/1 "Montserrat", sans-serif;
-      letter-spacing: 0.16em;
-    }
-
     .div-tab:hover {
       color: var(--fg);
     }
@@ -309,7 +304,6 @@
       .header-utility { padding: 0 3vw; height: 40px; }
       .div-tab { padding: 0 12px; }
       .div-tab.main-brand { font-size: 11px; letter-spacing: 0.2em; }
-      .div-tab.trade-brand { font-size: 10px; letter-spacing: 0.1em; }
       .curr-btn { padding: 3px 8px; font-size: 9.5px; }
       .ic { width: 30px; height: 30px; }
 
@@ -426,306 +420,6 @@
     }
 
     /* =========================================================================
-       SECCIÓN EXCLUSIVA: ISIRA TRADE
-       ========================================================================= */
-    .trade-view {
-      display: none;
-      background: #ffffff;
-      color: #111114;
-      min-height: 85vh;
-      animation: fadeTrade 0.35s ease;
-    }
-    .trade-view.on { display: block; }
-    @keyframes fadeTrade {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .trade-hero {
-      position: relative;
-      padding: 68px 7vw;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 40px;
-      align-items: center;
-      overflow: hidden;
-      background: #0a0a0d;
-      color: #ffffff;
-    }
-
-    .trade-hero-vid {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: 0;
-      opacity: 0.88;
-      pointer-events: none;
-    }
-
-    .trade-hero-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      background: linear-gradient(105deg, rgba(10, 10, 13, 0.62) 0%, rgba(12, 12, 16, 0.25) 55%, rgba(10, 10, 13, 0.52) 100%);
-      pointer-events: none;
-    }
-
-    .trade-hero-content { position: relative; z-index: 2; }
-
-    .trade-pill-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 16px;
-      border-radius: 30px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      color: #ffffff;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      margin-bottom: 18px;
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-    }
-
-    .trade-hero h1 {
-      font: 500 clamp(30px, 4.5vw, 54px)/1.08 "Cormorant Garamond", Georgia, serif;
-      color: #ffffff;
-      margin-bottom: 16px;
-      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.65);
-    }
-    .trade-hero h1 span {
-      color: #e4e4e7;
-      font-style: italic;
-      font-weight: 600;
-    }
-    .trade-hero p {
-      color: #f4f4f6;
-      font-size: 14.5px;
-      line-height: 1.7;
-      max-width: 520px;
-      margin-bottom: 28px;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
-    }
-
-    .trade-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      max-width: 540px;
-    }
-    .t-stat {
-      position: relative;
-      background: rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      border-top: 2px solid #ffffff;
-      border-radius: 14px;
-      padding: 16px 15px;
-      text-align: left;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
-      transition: transform 0.25s ease, background 0.25s ease;
-    }
-    .t-stat:hover {
-      transform: translateY(-3px);
-      background: rgba(255, 255, 255, 0.18);
-    }
-    .t-stat b {
-      display: block;
-      font-size: 22px;
-      line-height: 1.1;
-      color: #ffffff;
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-weight: 700;
-      margin-bottom: 4px;
-      letter-spacing: 0.01em;
-    }
-    .t-stat span {
-      display: block;
-      font-size: 11px;
-      line-height: 1.35;
-      color: rgba(255, 255, 255, 0.88);
-      font-weight: 500;
-    }
-
-    .trade-collage {
-      position: relative;
-      z-index: 2;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-    .trade-collage img {
-      width: 100%;
-      aspect-ratio: 3/4;
-      object-fit: cover;
-      border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      box-shadow: 0 20px 45px rgba(0,0,0,0.65);
-    }
-    .trade-collage img:nth-child(2) { transform: translateY(18px); }
-
-    @media(max-width: 767px) {
-      .trade-hero { grid-template-columns: 1fr; padding: 38px 5vw; gap: 28px; text-align: center; }
-      .trade-stats { margin: 0 auto; gap: 8px; }
-      .t-stat { padding: 12px 10px; text-align: center; }
-      .t-stat b { font-size: 17px; }
-      .t-stat span { font-size: 10px; }
-      .trade-collage img:nth-child(2) { transform: translateY(10px); }
-    }
-
-    .trade-sec {
-      padding: 60px 5vw 70px;
-      max-width: 1320px;
-      margin: 0 auto;
-      background: #ffffff;
-      color: #111114;
-    }
-    .trade-sec-head { text-align: center; margin-bottom: 42px; }
-    .trade-sec-head span {
-      color: #6b6b73;
-      font-size: 10.5px;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      font-weight: 700;
-      display: block;
-      margin-bottom: 8px;
-    }
-    .trade-sec-head h2 {
-      font: 500 clamp(26px, 3.8vw, 42px)/1.18 "Cormorant Garamond", Georgia, serif;
-      color: #111114;
-    }
-    .trade-sec-head h2::after {
-      content: "";
-      display: block;
-      width: 46px;
-      height: 2px;
-      background: #111114;
-      margin: 14px auto 0;
-    }
-    .trade-sec-head p {
-      color: #5f5f67;
-      font-size: 14px;
-      max-width: 600px;
-      margin: 14px auto 0;
-    }
-
-    .trade-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
-      gap: 26px;
-    }
-    .t-card {
-      background: #ffffff;
-      border: 1px solid #e6e4e7;
-      border-radius: 20px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-      position: relative;
-      box-shadow: 0 6px 24px rgba(17, 17, 20, 0.04);
-    }
-    .t-card:hover {
-      transform: translateY(-6px);
-      border-color: #111114;
-      box-shadow: 0 20px 44px rgba(17, 17, 20, 0.11);
-    }
-    .t-card-media {
-      position: relative;
-      aspect-ratio: 16/11;
-      overflow: hidden;
-      background: #f5f4f6;
-    }
-    .t-card-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.5s ease;
-    }
-    .t-card:hover .t-card-media img { transform: scale(1.06); }
-    .t-card-badge {
-      position: absolute;
-      top: 14px;
-      left: 14px;
-      background: #111114;
-      color: #ffffff;
-      font-size: 9.5px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      padding: 5px 12px;
-      border-radius: 20px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-    }
-    .t-card-units {
-      position: absolute;
-      bottom: 12px;
-      right: 12px;
-      background: rgba(255, 255, 255, 0.95);
-      color: #111114;
-      border: 1px solid #e6e4e7;
-      font-size: 10.5px;
-      font-weight: 800;
-      padding: 4px 12px;
-      border-radius: 20px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
-    }
-    .t-card-body { padding: 22px; }
-    .t-card-route {
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-      color: #6b6b73;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-    .t-card-body h3 { font: 600 23px "Cormorant Garamond", Georgia, serif; color: #111114; margin-bottom: 8px; }
-    .t-card-body p { font-size: 13px; color: #5c5c64; line-height: 1.55; margin-bottom: 14px; }
-    .t-card-specs {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 12px;
-      color: #27272a;
-      border-top: 1px solid #efedf0;
-      padding-top: 12px;
-    }
-    .t-card-specs li::before { content: "✓ "; color: #111114; font-weight: 800; }
-
-    .t-card-foot {
-      padding: 16px 22px 22px;
-      border-top: 1px solid #efedf0;
-      background: #fafafa;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .t-price-box small { display: block; font-size: 9.5px; color: #71717a; text-transform: uppercase; letter-spacing: 0.08em; }
-    .t-price-box b { font-size: 20px; color: #111114; font-weight: 800; }
-    .t-quote-btn {
-      background: #111114;
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 10.5px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      padding: 12px 20px;
-      border-radius: 24px;
-      transition: all 0.25s;
-      white-space: nowrap;
-    }
-    .t-quote-btn:hover { background: #27272a; transform: translateY(-1px); box-shadow: 0 6px 16px rgba(17,17,20,0.2); }
-
-    /* =========================================================================
        SECCIONES DE CATÁLOGO PRINCIPAL ISIRA
        ========================================================================= */
     .sec { padding: 44px 5vw; width: 100%; }
@@ -763,20 +457,46 @@
     .p:hover { transform: translateY(-6px); box-shadow: 0 18px 38px rgba(0,0,0,0.1); border-color: var(--fg); }
 
     .ph { aspect-ratio: 3/4; background: var(--soft); border-radius: 12px; overflow: hidden; position: relative; cursor: pointer; margin-bottom: 12px; }
-    .ph img.prod-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease, filter 0.3s ease; display: block; }
+    .ph img.prod-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease, filter 0.3s ease, opacity 0.3s ease; display: block; }
     .p:hover .ph img.prod-img { transform: scale(1.06); }
     .ph::after { content: "Vista rápida"; position: absolute; left: 50%; bottom: 12px; transform: translate(-50%, 10px); background: rgba(255,255,255,0.95); color: #111114; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; padding: 6px 14px; border-radius: 20px; opacity: 0; transition: all 0.25s; pointer-events: none; white-space: nowrap; font-weight: 700; box-shadow: 0 4px 12px rgba(0,0,0,0.12); z-index: 3; }
     .p:hover .ph::after { opacity: 1; transform: translate(-50%, 0); }
 
+    /* ESTADO AGOTADO SUAVE Y NÍTIDO (MENOS NEGRO) */
     .p.sold-out .ph img.prod-img,
-    .p.sold-out .gift-card-wrap { filter: grayscale(85%) brightness(0.68); }
+    .p.sold-out .gift-card-wrap {
+      filter: grayscale(35%) brightness(0.96);
+      opacity: 0.84;
+    }
     .p.sold-out .ph::after { display: none; }
-    .sold-out-overlay { position: absolute; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; background: rgba(12, 12, 14, 0.4); pointer-events: none; }
-    .sold-out-badge { background: #111114; color: #ffffff; border: 1.5px solid #ffffff; padding: 7px 16px; border-radius: 24px; font-size: 11px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; box-shadow: 0 6px 20px rgba(0,0,0,0.45); }
-    .add.sold-out-btn { background: var(--line); color: var(--mut); cursor: not-allowed; opacity: 0.85; }
-    .add.sold-out-btn:hover { background: var(--line); color: var(--mut); transform: none; }
+    .sold-out-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.14);
+      pointer-events: none;
+    }
+    .sold-out-badge {
+      background: rgba(17, 17, 20, 0.82);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      padding: 6px 15px;
+      border-radius: 24px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.22);
+    }
+    .add.sold-out-btn { background: var(--soft); border: 1px solid var(--line); color: var(--mut); cursor: not-allowed; opacity: 0.9; }
+    .add.sold-out-btn:hover { background: var(--soft); color: var(--mut); transform: none; }
 
-    .gift-card-wrap { position: relative; width: 100%; height: 100%; overflow: hidden; background: #070b14; transition: filter 0.3s ease; }
+    .gift-card-wrap { position: relative; width: 100%; height: 100%; overflow: hidden; background: #070b14; transition: filter 0.3s ease, opacity 0.3s ease; }
     .gift-card-wrap .gift-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
     .p:hover .gift-card-wrap .gift-bg { transform: scale(1.07); }
     .gift-card-wrap .gift-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4, 8, 18, 0.55) 0%, rgba(4, 8, 18, 0.48) 50%, rgba(4, 8, 18, 0.78) 100%); }
@@ -784,7 +504,7 @@
 
     .tags-wrap { position: absolute; top: 20px; left: 20px; z-index: 6; display: flex; flex-direction: column; gap: 5px; align-items: flex-start; pointer-events: none; }
     .tag { background: #111114; color: #ffffff; border: 1px solid rgba(255,255,255,0.28); font-size: 9px; letter-spacing: 0.08em; padding: 3px 10px; border-radius: 20px; font-weight: 700; text-transform: uppercase; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
-    .tag.tag-sold { background: #111114; border: 1px solid #ffffff; color: #ffffff; }
+    .tag.tag-sold { background: rgba(17, 17, 20, 0.78); border: 1px solid rgba(255, 255, 255, 0.65); color: #ffffff; }
 
     .heart { position: absolute; top: 20px; right: 20px; z-index: 6; font-size: 16px; background: #ffffff; color: #111114; border-radius: 50%; width: 32px; height: 32px; display: grid; place-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.12); transition: transform 0.2s, color 0.2s; }
     .heart:hover { transform: scale(1.15); }
@@ -1240,8 +960,7 @@
 <header>
   <div class="header-utility">
     <div class="division-switcher">
-      <button class="div-tab main-brand active" id="tabIsiraMain" onclick="setBrandDivision('ISIRA')">ISIRA</button>
-      <button class="div-tab trade-brand" id="tabIsiraTrade" onclick="setBrandDivision('TRADE')">ISIRA TRADE</button>
+      <button class="div-tab main-brand active" id="tabIsiraMain" onclick="filterCat('Todos')">ISIRA</button>
     </div>
 
     <div class="utility-actions">
@@ -1271,7 +990,7 @@
       </a>
     </div>
 
-    <a class="signature-logo" onclick="setBrandDivision('ISIRA'); filterCat('Todos')">
+    <a class="signature-logo" onclick="filterCat('Todos')">
       <span class="signature-script" id="signatureBrandText">Isira</span>
       <span class="signature-sub" id="signatureSubText">PERÚ</span>
     </a>
@@ -1288,7 +1007,7 @@
 </header>
 
 <!-- =========================================================================
-     VISTA 1: TIENDA PRINCIPAL ISIRA
+     TIENDA PRINCIPAL ISIRA
      ========================================================================= -->
 <main id="isiraRetailView">
   <section class="hero" id="hero">
@@ -1383,53 +1102,16 @@
   </section>
 </main>
 
-<!-- =========================================================================
-     VISTA 2: ISIRA TRADE
-     ========================================================================= -->
-<section class="trade-view" id="isiraTradeView">
-  <div class="trade-hero">
-    <video autoplay muted loop playsinline webkit-playsinline class="trade-hero-vid">
-      <source src="From Klickpin.com- Try Elegant clean girl makeup looks for your next Pinterest save using practical inspiration that still feels highly aesthetic-.mp4" type="video/mp4">
-    </video>
-    <div class="trade-hero-overlay"></div>
-
-    <div class="trade-hero-content">
-      <div class="trade-pill-badge">✦ DIVISIÓN COMERCIAL • TODO EL PERÚ & EXPORTACIÓN</div>
-      <h1>ISIRA <span>TRADE</span><br>Distribución & Lotes</h1>
-      <p>Abastece tu tienda, boutique o emprendimiento en las 24 regiones del Perú y mercados internacionales con fragancias de alta rotación, empaque sellado y márgenes preferenciales de fábrica.</p>
-      <div class="trade-stats">
-        <div class="t-stat"><b>24 Regiones</b><span>Envíos Shalom, Olva & Aéreo</span></div>
-        <div class="t-stat"><b>Hasta 45%</b><span>Margen para distribuidores</span></div>
-        <div class="t-stat"><b>24 - 48h</b><span>Despacho embalado seguro</span></div>
-      </div>
-    </div>
-    <div class="trade-collage">
-      <img src="4foto.jpg" alt="Lotes ISIRA">
-      <img src="vicotir4.jpg" alt="Exportación ISIRA">
-    </div>
-  </div>
-
-  <div class="trade-sec">
-    <div class="trade-sec-head">
-      <span>PLANTILLAS DE PEDIDOS POR VOLUMEN</span>
-      <h2>Packs de Distribución y Exportación</h2>
-      <p>Selecciona la plantilla que mejor se adapte a tu negocio en Lima, provincias del Perú o envío internacional y cotiza directamente con un clic.</p>
-    </div>
-
-    <div class="trade-grid" id="tradeTemplatesGrid"></div>
-  </div>
-</section>
-
 <footer>
   <div>
     <h4>ISIRA PERÚ</h4>
-    <p onclick="setBrandDivision('ISIRA'); filterCat('Todos')">Catálogo Principal</p>
-    <p onclick="setBrandDivision('ISIRA'); filterCat('Perfumes')">Perfumes</p>
-    <p onclick="setBrandDivision('TRADE')">ISIRA TRADE (Envíos Perú)</p>
+    <p onclick="filterCat('Todos')">Catálogo Principal</p>
+    <p onclick="filterCat('Perfumes')">Perfumes</p>
+    <p onclick="filterCat('Sets de regalo')">Sets de regalo</p>
   </div>
   <div>
     <h4>Ayuda</h4>
-    <p onclick="setBrandDivision('ISIRA'); document.getElementById('opiniones').scrollIntoView({behavior:'smooth'})">Opiniones</p>
+    <p onclick="document.getElementById('opiniones').scrollIntoView({behavior:'smooth'})">Opiniones</p>
     <p onclick="openWhatsAppContact(event)">Contacto</p>
   </div>
   <div>
@@ -1513,13 +1195,13 @@
   <div class="ai-msgs" id="aiMsgs">
     <div class="ai-msg-row bot">
       <img src="IA isira.jpg" alt="IA ISIRA" class="ai-mini-av">
-      <div class="msg-bot">¡Hola! Bienvenida/o a <b>ISIRA Perú</b> ✨. Soy tu asesora virtual. Puedo charlar contigo sobre cualquier tema, ayudarte a elegir el perfume perfecto según tu estilo o cotizar lotes para todo el Perú en <b>ISIRA TRADE</b>. ¿Cómo estás hoy?</div>
+      <div class="msg-bot">¡Hola! Bienvenida/o a <b>ISIRA Perú</b> ✨. Soy tu asesora virtual. Puedo charlar contigo sobre cualquier tema o ayudarte a elegir el perfume perfecto según tu estilo. ¿Cómo estás hoy?</div>
     </div>
   </div>
   <div class="ai-quick">
     <button onclick="sendQuickAI('Hola, ¿cómo estás?')">👋 Saludar</button>
     <button onclick="sendQuickAI('Recomiéndame un perfume dulce y femenino')">✨ Perfume dulce</button>
-    <button onclick="sendQuickAI('Quiero información de envíos a provincia en ISIRA TRADE')">📦 Envíos Perú</button>
+    <button onclick="sendQuickAI('¿Qué fragancias tienen disponibles ahora?')">🌸 Disponibles</button>
     <button onclick="sendQuickAI('¿Qué medios de pago aceptan?')">💳 Pagos</button>
   </div>
   <form class="ai-input" onsubmit="handleAIChat(event)">
@@ -1716,81 +1398,11 @@
 <div class="toast" id="toast"></div>
 
 <script>
-/* ===== CONFIGURACIÓN DE IA (MODELO ACTUALIZADO GEMINI-3.5-FLASH-LITE) ===== */
+/* ===== CONFIGURACIÓN DE IA (MODELO GEMINI-3.5-FLASH-LITE) ===== */
 const GEMINI_API_KEY = "AQ.Ab8RN6J3rezNOeYlBt3KSEyiX44bevDBQfXn7gaIn5q1hc8vTw";
 const GEMINI_MODELS = ["gemini-3.5-flash-lite", "gemini-2.5-flash-lite", "gemini-2.0-flash"];
 const AI_AVATAR_IMG = "IA isira.jpg";
 let aiChatHistory = [];
-
-/* ===== PLANTILLAS DE EXPORTACIÓN Y ENVÍOS A TODO EL PERÚ (ISIRA TRADE) ===== */
-const TRADE_TEMPLATES = [
-  {
-    id: "TR-01",
-    badge: "Envíos Todo el Perú",
-    units: "12 Unidades",
-    route: "Lima & Provincias • Shalom / Olva",
-    title: "Pack Emprendedor Inicial",
-    desc: "Caja surtida con nuestras 12 fragancias más vendidas listas para reventa inmediata en boutique o redes sociales.",
-    img: "prodcuto1.jpeg",
-    pricePen: 480,
-    specs: ["S/. 40.00 por unidad (Precio tienda S/. 59)", "Frascos sellados en caja de lujo", "Envío asegurado a las 24 regiones"]
-  },
-  {
-    id: "TR-02",
-    badge: "Más Solicitado",
-    units: "24 Unidades",
-    route: "Distribución Regional • Perú",
-    title: "Lote Boutique Norte & Sur",
-    desc: "Surtido equilibrado de aromas dulces, florales y amaderados de alta rotación para tiendas físicas y distribuidores.",
-    img: "4foto.jpg",
-    pricePen: 888,
-    specs: ["S/. 37.00 por unidad", "Incluye bolsas de regalo ISIRA", "Catálogo digital sin marca de agua"]
-  },
-  {
-    id: "TR-03",
-    badge: "Alta Rentabilidad",
-    units: "50 Unidades",
-    route: "Mayorista Nacional • Carga Aérea / Terrestre",
-    title: "Caja Mayorista Élite Perú",
-    desc: "Abastecimiento completo con selección personalizada de tus aromas favoritos de la colección ISIRA.",
-    img: "mujeralas.jpg",
-    pricePen: 1700,
-    specs: ["S/. 34.00 por unidad (Margen +70%)", "Prioridad de despacho en 24 horas", "Asesoría comercial dedicada"]
-  },
-  {
-    id: "TR-04",
-    badge: "Exportación Internacional",
-    units: "100 Unidades",
-    route: "Exportación Directa • Latinoamérica & USA",
-    title: "Contenedor Exportación Global",
-    desc: "Lote preparado bajo estándares de exportación internacional con embalaje reforzado y documentación comercial.",
-    img: "alashombre.jpg",
-    pricePen: 3100,
-    specs: ["S/. 31.00 por unidad", "Embalaje export-grade anti-impacto", "Coordinación courier internacional"]
-  },
-  {
-    id: "TR-05",
-    badge: "Corporativo & Eventos",
-    units: "30 Sets",
-    route: "Lima & Todo el Perú",
-    title: "Lote Sets de Regalo & Detalles",
-    desc: "Ideal para empresas, campañas corporativas, agencias y regalos ejecutivos en cualquier ciudad del Perú.",
-    img: "victoria2.jpg",
-    pricePen: 1140,
-    specs: ["Presentación lista para entregar", "Personalización de tarjeta de saludo", "Facturación y boleta electrónica"]
-  },
-  {
-    id: "TR-06",
-    badge: "Línea Femenina Top",
-    units: "20 Unidades",
-    route: "Envíos Nacionales • Perú",
-    title: "Pack Best-Sellers Velvet & Rose",
-    desc: "Selección exclusiva de Velvet Rose, Rose Gold Couture y Crystal Aura, los favoritos del público femenino.",
-    img: "perfume3.jpeg",
-    pricePen: 760,
-    specs: ["S/. 38.00 por unidad", "Alta fijación y presentación premium", "Envío rápido a agencia o domicilio"]
-  }
-];
 
 /* ===== CREDENCIALES Y CLAVES DE ALMACENAMIENTO ===== */
 const ADMIN_CREDS = { user: "Cindy1", pass: "ingeneriademinas" };
@@ -1904,7 +1516,6 @@ const FAV_STORAGE_KEY = "isiraFavs_v1";
 let reviewsData = [];
 let lastPurchasedProducts = "";
 let currentCategory = "Todos";
-let activeDivision = "ISIRA";
 let cartState = [];
 let favState = [];
 let heroIndex = 0;
@@ -1937,7 +1548,6 @@ document.addEventListener("DOMContentLoaded", async () => {
   renderCategories();
   renderHero();
   render();
-  renderTradeTemplates();
   updateCartUI();
   loadReviews();
   setInterval(nextHero, 6000);
@@ -1964,73 +1574,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 function persistState() {
   localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cartState));
   localStorage.setItem(FAV_STORAGE_KEY, JSON.stringify(favState));
-}
-
-/* =========================================================================
-   CAMBIO DE SECCIÓN: ISIRA (RETAIL) <-> ISIRA TRADE
-   ========================================================================= */
-function setBrandDivision(div) {
-  activeDivision = div;
-  const isTrade = div === "TRADE";
-
-  document.getElementById("tabIsiraMain").classList.toggle("active", !isTrade);
-  document.getElementById("tabIsiraTrade").classList.toggle("active", isTrade);
-
-  const sigMain = document.getElementById("signatureBrandText");
-  const sigSub = document.getElementById("signatureSubText");
-  if (sigMain && sigSub) {
-    sigMain.innerText = isTrade ? "Isira Trade" : "Isira";
-    sigSub.innerText = isTrade ? "DISTRIBUCIÓN PERÚ" : "PERÚ";
-  }
-
-  document.getElementById("isiraRetailView").style.display = isTrade ? "none" : "block";
-  document.getElementById("isiraTradeView").classList.toggle("on", isTrade);
-  document.getElementById("nav").style.display = isTrade ? "none" : "flex";
-  document.getElementById("headerSearchWrap").style.display = isTrade ? "none" : "flex";
-
-  window.scrollTo({ top: 0, behavior: "smooth" });
-  if (isTrade) {
-    renderTradeTemplates();
-    showToast("ISIRA TRADE • Envíos a todo el Perú y Exportación");
-  }
-}
-
-function renderTradeTemplates() {
-  const grid = document.getElementById("tradeTemplatesGrid");
-  if (!grid) return;
-  grid.innerHTML = TRADE_TEMPLATES.map(t => `
-    <article class="t-card">
-      <div>
-        <div class="t-card-media">
-          <img src="${t.img}" alt="${escapeHTML(t.title)}" loading="lazy">
-          <span class="t-card-badge">${escapeHTML(t.badge)}</span>
-          <span class="t-card-units">${escapeHTML(t.units)}</span>
-        </div>
-        <div class="t-card-body">
-          <div class="t-card-route">✦ ${escapeHTML(t.route)}</div>
-          <h3>${escapeHTML(t.title)}</h3>
-          <p>${escapeHTML(t.desc)}</p>
-          <ul class="t-card-specs">
-            ${t.specs.map(s => `<li>${escapeHTML(s)}</li>`).join("")}
-          </ul>
-        </div>
-      </div>
-      <div class="t-card-foot">
-        <div class="t-price-box">
-          <small>Inversión del Lote</small>
-          <b>${formatPrice(t.pricePen)}</b>
-        </div>
-        <button class="t-quote-btn" onclick="quoteTradeTemplate('${t.id}')">Pedir Lote</button>
-      </div>
-    </article>
-  `).join("");
-}
-
-function quoteTradeTemplate(id) {
-  const tpl = TRADE_TEMPLATES.find(item => item.id === id);
-  if (!tpl) return;
-  const msg = `*COTIZACIÓN ISIRA TRADE - ENVÍO PERÚ / EXPORTACIÓN*\n\n• *Plantilla:* ${tpl.title} (${tpl.units})\n• *Modalidad:* ${tpl.route}\n• *Inversión referencial:* ${formatPrice(tpl.pricePen)}\n\n¡Hola! Quisiera coordinar este lote y confirmar mi ciudad de destino.`;
-  window.open(`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank");
 }
 
 function openAccountOrAdmin() {
@@ -2283,7 +1826,6 @@ function handleBrandTap(e) {
     }
     return;
   }
-  setBrandDivision("ISIRA");
   filterCat("Todos");
 }
 
@@ -2458,7 +2000,7 @@ function renderAdminCatalogList() {
   const listEl = document.getElementById("admProdList");
   listEl.innerHTML = PRODUCTS.map(p => `
     <div class="adm-prod-item">
-      <img src="${p.img}" alt="${escapeHTML(p.name)}" style="${p.soldOut ? 'filter:grayscale(85%) brightness(0.7);' : ''}">
+      <img src="${p.img}" alt="${escapeHTML(p.name)}" style="${p.soldOut ? 'filter:grayscale(35%) brightness(0.95); opacity:0.84;' : ''}">
       <div style="min-width:0;">
         <div style="font-size:10px; text-transform:uppercase; color:var(--mut); font-weight:700;">${escapeHTML(p.cat)} ${p.soldOut ? '• <span style="color:#ef4444;">AGOTADO</span>' : (p.tag ? `• ${escapeHTML(p.tag)}` : '')}</div>
         <div style="font-weight:700; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHTML(p.name)}</div>
@@ -2614,7 +2156,6 @@ function toggleCurrency() {
   CFG.currency = CFG.currency === "PEN" ? "USD" : "PEN";
   document.getElementById("currencyBtn").innerText = CFG.currency === "PEN" ? "S/. PEN" : "$ USD";
   render();
-  renderTradeTemplates();
   updateCartUI();
   showToast(`Moneda cambiada a ${CFG.currency === "PEN" ? "Soles (S/.)" : "Dólares ($)"}`);
 }
@@ -2648,21 +2189,16 @@ function buildIsiraSystemPrompt() {
     return `- ${p.name} [${p.cat}] (${status}): ${p.desc || ""}`;
   }).join("\n");
 
-  const tradeSummary = TRADE_TEMPLATES.map(t => `- ${t.title} (${t.units}): ${formatPrice(t.pricePen)} — ${t.route}`).join("\n");
-
-  return `Eres ISIRA AI, una inteligencia artificial impulsada por Google Gemini que trabaja como asesora comercial y anfitriona oficial de ISIRA Perú e ISIRA TRADE.
+  return `Eres ISIRA AI, una inteligencia artificial impulsada por Google Gemini que trabaja como asesora comercial y anfitriona oficial de ISIRA Perú.
 1. Eres 100% libre y conversacional como Gemini: si te preguntan qué IA eres, responde con naturalidad que eres ISIRA AI impulsada por tecnología Gemini de Google. Si te hablan de cualquier tema general, la vida, ideas, consejos o saludos, conversa de forma inteligente, cercana, fluida y natural.
-2. Cuando te pregunten por perfumes, regalos, envíos o lotes mayoristas para todo el Perú (ISIRA TRADE), asesora con los precios y productos exactos del catálogo.
+2. Cuando te pregunten por perfumes, regalos o compras en ISIRA Perú, asesora con los precios y productos exactos del catálogo.
 
 CATÁLOGO ACTUAL DE ISIRA PERÚ:
 ${catalogSummary}
 
-LOTES MAYORISTAS Y EXPORTACIÓN (ISIRA TRADE - TODO EL PERÚ):
-${tradeSummary}
-
 Datos de tienda:
 - Pagos: Yape, Plin, transferencia BCP/Interbank y contra entrega en Lima.
-- Envíos: Lima y las 24 regiones del Perú (Shalom, Olva Courier o carga aérea).`;
+- Envíos: Lima y todo el Perú.`;
 }
 
 async function callGeminiWithFallback(contentsPayload, systemText) {
@@ -2732,7 +2268,7 @@ async function handleAIChat(e) {
     aiChatHistory.push({ role: "model", parts: [{ text: rawReply }] });
     replyHTML = formatAIText(rawReply);
   } catch (err) {
-    replyHTML = `Tuve un pequeño inconveniente de conexión (${escapeHTML(err.message)}), pero dime qué perfume o lote de <b>ISIRA Perú</b> buscas y te ayudo al instante ✨.`;
+    replyHTML = `Tuve un pequeño inconveniente de conexión (${escapeHTML(err.message)}), pero dime qué perfume o producto de <b>ISIRA Perú</b> buscas y te ayudo al instante ✨.`;
   } finally {
     const typingEl = document.getElementById(typingId);
     if (typingEl) typingEl.remove();
@@ -2884,7 +2420,6 @@ function prevHero() { heroIndex = (heroIndex - 1 + HERO_SLIDES.length) % HERO_SL
 function setHero(i) { heroIndex = i; renderHero(); }
 
 function filterCat(cat) {
-  if (activeDivision === "TRADE") setBrandDivision("ISIRA");
   currentCategory = cat;
   showingOnlyFavs = false;
   document.getElementById("stitle").innerText = cat === "Todos" ? "Todos los Productos" : cat;
@@ -2895,7 +2430,6 @@ function filterCat(cat) {
 }
 
 function toggleFavFilter() {
-  if (activeDivision === "TRADE") setBrandDivision("ISIRA");
   showingOnlyFavs = !showingOnlyFavs;
   document.getElementById("stitle").innerText = showingOnlyFavs ? "Mis Favoritos" : (currentCategory === "Todos" ? "Todos los Productos" : currentCategory);
   renderNav();
