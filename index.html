@@ -330,7 +330,7 @@
     }
 
     /* =========================================================================
-       HERO BANNER PRINCIPAL (VIDEO NÍTIDO + ESTÉTICA EDITORIAL BLANCO & NEGRO)
+       HERO BANNER PRINCIPAL
        ========================================================================= */
     .hero {
       min-height: 62vh;
@@ -427,7 +427,6 @@
 
     /* =========================================================================
        SECCIÓN EXCLUSIVA: ISIRA TRADE
-       (HERO NEGRO CON VIDEO NÍTIDO + SECCIÓN INFERIOR BLANCA PROFESIONAL)
        ========================================================================= */
     .trade-view {
       display: none;
@@ -475,7 +474,6 @@
 
     .trade-hero-content { position: relative; z-index: 2; }
 
-    /* Etiqueta limpia sin tono amarillo */
     .trade-pill-badge {
       display: inline-flex;
       align-items: center;
@@ -514,7 +512,6 @@
       text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
     }
 
-    /* LOS 3 CUADROS DE MÉTRICAS REDISEÑADOS (EDITORIAL GLASSMORPHISM) */
     .trade-stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -582,7 +579,6 @@
       .trade-collage img:nth-child(2) { transform: translateY(10px); }
     }
 
-    /* SECCIÓN INFERIOR BLANCA Y PROFESIONAL PARA PRODUCTOS / LOTES DE ISIRA TRADE */
     .trade-sec {
       padding: 60px 5vw 70px;
       max-width: 1320px;
@@ -1241,7 +1237,6 @@
 </head>
 <body>
 
-<!-- HEADER EDITORIAL ESTILO VICTORIA'S SECRET -->
 <header>
   <div class="header-utility">
     <div class="division-switcher">
@@ -1389,7 +1384,7 @@
 </main>
 
 <!-- =========================================================================
-     VISTA 2: ISIRA TRADE (ARRIBA NEGRO CON VIDEO / ABAJO BLANCO LIMPIO)
+     VISTA 2: ISIRA TRADE
      ========================================================================= -->
 <section class="trade-view" id="isiraTradeView">
   <div class="trade-hero">
@@ -1518,7 +1513,7 @@
   <div class="ai-msgs" id="aiMsgs">
     <div class="ai-msg-row bot">
       <img src="IA isira.jpg" alt="IA ISIRA" class="ai-mini-av">
-      <div class="msg-bot">¡Hola! Bienvenida/o a <b>ISIRA Perú</b> ✨. Soy tu asesora virtual. Puedo charlar contigo, ayudarte a elegir el perfume perfecto según tu estilo o cotizar lotes para todo el Perú en <b>ISIRA TRADE</b>. ¿Cómo estás hoy?</div>
+      <div class="msg-bot">¡Hola! Bienvenida/o a <b>ISIRA Perú</b> ✨. Soy tu asesora virtual. Puedo charlar contigo sobre cualquier tema, ayudarte a elegir el perfume perfecto según tu estilo o cotizar lotes para todo el Perú en <b>ISIRA TRADE</b>. ¿Cómo estás hoy?</div>
     </div>
   </div>
   <div class="ai-quick">
@@ -1721,9 +1716,9 @@
 <div class="toast" id="toast"></div>
 
 <script>
-/* ===== CONFIGURACIÓN DE IA ===== */
+/* ===== CONFIGURACIÓN DE IA (MODELO ACTUALIZADO GEMINI-3.5-FLASH-LITE) ===== */
 const GEMINI_API_KEY = "AQ.Ab8RN6J3rezNOeYlBt3KSEyiX44bevDBQfXn7gaIn5q1hc8vTw";
-const GEMINI_MODEL = "gemini-2.5-flash";
+const GEMINI_MODELS = ["gemini-3.5-flash-lite", "gemini-2.5-flash-lite", "gemini-2.0-flash"];
 const AI_AVATAR_IMG = "IA isira.jpg";
 let aiChatHistory = [];
 
@@ -1825,7 +1820,6 @@ const DEFAULT_CAT_CARDS = [
 ];
 let CAT_CARDS = JSON.parse(JSON.stringify(DEFAULT_CAT_CARDS));
 
-/* CARRUSEL PRINCIPAL DE 3 DIAPOSITIVAS CORREGIDAS PARA ALTA PERFUMERÍA */
 const DEFAULT_HERO_SLIDES = [
   {
     title: "El Arte de la Fragancia",
@@ -2626,7 +2620,7 @@ function toggleCurrency() {
 }
 
 /* =========================================================================
-   ASISTENTE VIRTUAL ISIRA AI
+   ASISTENTE VIRTUAL ISIRA AI (CONECTADO A GEMINI-3.5-FLASH-LITE)
    ========================================================================= */
 function toggleAIChat() {
   const box = document.getElementById("aiChatBox");
@@ -2657,14 +2651,49 @@ function buildIsiraSystemPrompt() {
   const tradeSummary = TRADE_TEMPLATES.map(t => `- ${t.title} (${t.units}): ${formatPrice(t.pricePen)} — ${t.route}`).join("\n");
 
   return `Eres ISIRA AI, una inteligencia artificial impulsada por Google Gemini que trabaja como asesora comercial y anfitriona oficial de ISIRA Perú e ISIRA TRADE.
-1. Eres libre y conversacional como Gemini: conversa sobre cualquier tema con calidez, naturalidad y buen criterio.
-2. Cuando te pregunten por perfumes, regalos, envíos o lotes para todo el Perú (ISIRA TRADE), asesora con precios exactos del catálogo.
+1. Eres 100% libre y conversacional como Gemini: si te preguntan qué IA eres, responde con naturalidad que eres ISIRA AI impulsada por tecnología Gemini de Google. Si te hablan de cualquier tema general, la vida, ideas, consejos o saludos, conversa de forma inteligente, cercana, fluida y natural.
+2. Cuando te pregunten por perfumes, regalos, envíos o lotes mayoristas para todo el Perú (ISIRA TRADE), asesora con los precios y productos exactos del catálogo.
 
 CATÁLOGO ACTUAL DE ISIRA PERÚ:
 ${catalogSummary}
 
 LOTES MAYORISTAS Y EXPORTACIÓN (ISIRA TRADE - TODO EL PERÚ):
-${tradeSummary}`;
+${tradeSummary}
+
+Datos de tienda:
+- Pagos: Yape, Plin, transferencia BCP/Interbank y contra entrega en Lima.
+- Envíos: Lima y las 24 regiones del Perú (Shalom, Olva Courier o carga aérea).`;
+}
+
+async function callGeminiWithFallback(contentsPayload, systemText) {
+  let lastErr = null;
+  for (const modelName of GEMINI_MODELS) {
+    try {
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`;
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": GEMINI_API_KEY
+        },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: systemText }] },
+          contents: contentsPayload,
+          generationConfig: { temperature: 0.9, maxOutputTokens: 600 }
+        })
+      });
+
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data?.error?.message || `HTTP ${response.status}`);
+      }
+      const rawReply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (rawReply) return rawReply;
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+  throw lastErr || new Error("No se pudo obtener respuesta de Gemini");
 }
 
 async function handleAIChat(e) {
@@ -2699,26 +2728,7 @@ async function handleAIChat(e) {
   let replyHTML = "";
 
   try {
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`;
-    const response = await fetch(endpoint, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-goog-api-key": GEMINI_API_KEY
-      },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: buildIsiraSystemPrompt() }] },
-        contents: aiChatHistory,
-        generationConfig: { temperature: 0.9, maxOutputTokens: 600 }
-      })
-    });
-
-    const data = await response.json();
-    if (!response.ok) throw new Error(data?.error?.message || ("Error HTTP " + response.status));
-
-    const rawReply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-    if (!rawReply) throw new Error("Respuesta vacía");
-
+    const rawReply = await callGeminiWithFallback(aiChatHistory, buildIsiraSystemPrompt());
     aiChatHistory.push({ role: "model", parts: [{ text: rawReply }] });
     replyHTML = formatAIText(rawReply);
   } catch (err) {
