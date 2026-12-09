@@ -3,28 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>ISIRA | Alta Perfumería & Comercio Nacional</title>
+  <title>ISIRA | Alta Perfumería & Comercio Nacional Perú</title>
   <link rel="icon" id="faviconLink" href="isidora.jpg" type="image/jpeg">
   <link rel="apple-touch-icon" id="appleIconLink" href="isidora.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     :root {
       --bg: #ffffff;
       --fg: #111114;
       --mut: #6b6b73;
-      --line: #e9e6e8;
-      --soft: #f8f5f6;
-      --blush: #f7ebef;
+      --line: #eae6e8;
+      --soft: #f9f6f7;
+      --blush: #f8edf1;
       --acc: #111114;
       --gold: #c8a45c;
-      --gold-dark: #a6833c;
+      --gold-dark: #9e7b36;
       --card: #fcfafb;
       box-sizing: border-box;
       padding-top: env(safe-area-inset-top, 0px);
       padding-bottom: env(safe-area-inset-bottom, 0px);
     }
 
-    /* MODO NOCHE EDITORIAL (OBSIDIANA & CHAMPAGNE) */
     body.dark-mode {
       --bg: #0c0c0e;
       --fg: #f5f3f4;
@@ -34,18 +36,18 @@
       --blush: #1d181b;
       --acc: #c8a45c;
       --gold: #d9b66c;
-      --gold-dark: #b89448;
+      --gold-dark: #c8a45c;
       --card: #131317;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    html { scroll-behavior: smooth; scroll-padding-top: 100px; max-width: 100%; overflow-x: hidden; touch-action: manipulation; }
-    body { background: var(--bg); color: var(--fg); font: 15px/1.5 "Helvetica Neue", Arial, sans-serif; transition: background 0.3s, color 0.3s; max-width: 100%; overflow-x: hidden; width: 100%; position: relative; }
+    html { scroll-behavior: smooth; scroll-padding-top: 120px; max-width: 100%; overflow-x: hidden; touch-action: manipulation; }
+    body { background: var(--bg); color: var(--fg); font: 15px/1.5 "Montserrat", "Helvetica Neue", Arial, sans-serif; transition: background 0.3s, color 0.3s; max-width: 100%; overflow-x: hidden; width: 100%; position: relative; }
     button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; touch-action: manipulation; }
     input, select, textarea { touch-action: manipulation; }
 
     /* =========================================================================
-       HEADER ÚNICO UNIFICADO ESTILO VICTORIA'S SECRET (SIN DUPLICADOS)
+       HEADER EDITORIAL ESTILO VICTORIA'S SECRET (FOTO 3)
        ========================================================================= */
     header {
       position: sticky;
@@ -57,52 +59,25 @@
       width: 100%;
     }
 
-    .header-main {
+    /* Franja superior: Pestañas ISIRA | ISIRA TRADE a la izquierda + utilidades a la derecha */
+    .header-utility {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: stretch;
       padding: 0 4vw;
-      min-height: 64px;
-      gap: 12px;
+      height: 44px;
+      background: var(--soft);
+      border-bottom: 1px solid var(--line);
     }
 
-    .header-left {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      min-width: 0;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
-      text-decoration: none;
-      color: inherit;
-      flex-shrink: 0;
-      user-select: none;
-    }
-    .brand-img {
-      height: 40px;
-      width: 40px;
-      object-fit: cover;
-      border-radius: 50%;
-      border: 1.5px solid var(--gold);
-      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
-    }
-
-    /* Switcher de División integrado en la misma barra */
     .division-switcher {
       display: flex;
       align-items: stretch;
-      height: 64px;
-      border-left: 1px solid var(--line);
-      padding-left: 8px;
-      gap: 4px;
+      height: 100%;
     }
+
     .div-tab {
-      padding: 0 18px;
+      padding: 0 22px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -111,88 +86,59 @@
       transition: all 0.25s ease;
       text-transform: uppercase;
       white-space: nowrap;
-      position: relative;
+      background: transparent;
     }
+
     .div-tab.main-brand {
-      font: 400 16px/1 Georgia, "Times New Roman", serif;
-      letter-spacing: 0.24em;
+      font: 600 12px/1 "Cormorant Garamond", Georgia, serif;
+      letter-spacing: 0.28em;
     }
+
     .div-tab.trade-brand {
-      font: 900 13px/1 "Arial Black", "Helvetica Neue", sans-serif;
-      letter-spacing: 0.12em;
+      font: 800 11.5px/1 "Montserrat", sans-serif;
+      letter-spacing: 0.16em;
     }
-    .div-tab:hover { color: var(--fg); }
+
+    .div-tab:hover {
+      color: var(--fg);
+    }
+
     .div-tab.active {
+      background: var(--bg);
       color: var(--fg);
       border-bottom-color: var(--fg);
     }
+
     body.dark-mode .div-tab.active {
       color: var(--gold);
       border-bottom-color: var(--gold);
     }
-    .div-tab.trade-brand.active {
-      color: #0d7a5f;
-      border-bottom-color: #0d7a5f;
-    }
-    body.dark-mode .div-tab.trade-brand.active {
-      color: #34d399;
-      border-bottom-color: #34d399;
-    }
 
-    .header-right {
+    .utility-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
-      justify-content: flex-end;
-      min-width: 0;
+      gap: 4px;
     }
-
-    .search {
-      display: flex;
-      align-items: center;
-      background: var(--soft);
-      border: 1px solid var(--line);
-      border-radius: 30px;
-      padding: 6px 12px;
-      gap: 7px;
-      transition: all 0.25s;
-    }
-    .search svg { color: var(--mut); flex: none; }
-    .search input {
-      border: 0;
-      background: none;
-      outline: 0;
-      color: var(--fg);
-      width: 120px;
-      font-size: 13px;
-      transition: width 0.25s;
-    }
-    .search:focus-within {
-      border-color: var(--gold);
-      background: var(--bg);
-      box-shadow: 0 0 0 3px rgba(200, 164, 92, 0.14);
-    }
-    .search:focus-within input { width: 165px; }
 
     .curr-btn {
-      background: var(--soft);
+      background: var(--bg);
       border: 1px solid var(--line);
       color: var(--fg);
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 700;
-      padding: 6px 10px;
+      padding: 4px 10px;
       border-radius: 20px;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       transition: all 0.2s;
       white-space: nowrap;
-      flex-shrink: 0;
+      margin-right: 4px;
     }
-    .curr-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .curr-btn:hover { border-color: var(--gold); color: var(--gold-dark); }
 
     .ic {
       position: relative;
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       transition: background 0.2s, color 0.2s;
       color: var(--fg);
@@ -200,7 +146,7 @@
       place-items: center;
       flex-shrink: 0;
     }
-    .ic:hover { background: var(--soft); color: var(--gold); }
+    .ic:hover { background: rgba(200, 164, 92, 0.14); color: var(--gold-dark); }
     .badge {
       position: absolute;
       top: 1px;
@@ -210,19 +156,144 @@
       font-size: 9px;
       font-weight: 700;
       border-radius: 50%;
-      min-width: 16px;
-      height: 16px;
+      min-width: 15px;
+      height: 15px;
       display: grid;
       place-items: center;
     }
     body.dark-mode .badge { background: var(--gold); color: #0c0c0e; }
 
-    /* Sub-barra de categorías limpia */
+    /* Franja central: Firma caligráfica estilo Victoria's Secret + Buscador elegante */
+    .header-signature-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 12px 4vw;
+      gap: 14px;
+    }
+
+    .header-left-slot {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-avatar-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .brand-img {
+      height: 38px;
+      width: 38px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+
+    .peru-tag {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--mut);
+    }
+
+    /* FIRMA CALIGRÁFICA ESTILO FOTO 3 */
+    .signature-logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+      padding: 0 12px;
+    }
+
+    .signature-script {
+      font-family: "Alex Brush", "Brush Script MT", cursive;
+      font-size: clamp(34px, 4.2vw, 48px);
+      line-height: 0.95;
+      font-weight: 400;
+      color: var(--fg);
+      letter-spacing: 0.01em;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      transition: color 0.3s ease, transform 0.25s ease;
+    }
+
+    .signature-script::before,
+    .signature-script::after {
+      content: "";
+      display: inline-block;
+      width: 26px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+      margin: 0 10px;
+      border-radius: 2px;
+    }
+    .signature-script::after {
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+
+    body.dark-mode .signature-script {
+      color: var(--gold);
+    }
+
+    .signature-sub {
+      font-family: "Montserrat", sans-serif;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-left: 6px;
+      align-self: flex-end;
+      margin-bottom: 6px;
+    }
+
+    .header-right-slot {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .search {
+      display: flex;
+      align-items: center;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 8px 14px;
+      gap: 9px;
+      width: min(260px, 100%);
+      transition: all 0.25s;
+    }
+    .search svg { color: var(--fg); flex: none; opacity: 0.75; }
+    .search input {
+      border: 0;
+      background: none;
+      outline: 0;
+      color: var(--fg);
+      width: 100%;
+      font-size: 13px;
+    }
+    .search:focus-within {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(200, 164, 92, 0.14);
+    }
+
+    /* Sub-barra de categorías */
     nav {
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 32px;
+      gap: 34px;
       padding: 9px 4vw;
       border-top: 1px solid var(--line);
       background: var(--bg);
@@ -232,7 +303,7 @@
     nav::-webkit-scrollbar { display: none; }
     nav button {
       font-size: 11px;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       padding: 4px 0;
       border-bottom: 2px solid transparent;
@@ -246,18 +317,26 @@
     }
 
     @media(max-width: 767px) {
-      .header-main { flex-wrap: wrap; padding: 8px 3.5vw; min-height: auto; gap: 8px; }
-      .header-left { gap: 8px; }
+      .header-utility { padding: 0 3vw; height: 40px; }
+      .div-tab { padding: 0 12px; }
+      .div-tab.main-brand { font-size: 11px; letter-spacing: 0.2em; }
+      .div-tab.trade-brand { font-size: 10px; letter-spacing: 0.1em; }
+      .curr-btn { padding: 3px 8px; font-size: 9.5px; }
+      .ic { width: 30px; height: 30px; }
+
+      .header-signature-row {
+        grid-template-columns: auto 1fr;
+        padding: 10px 3.5vw;
+        gap: 10px;
+      }
+      .peru-tag { display: none; }
       .brand-img { height: 34px; width: 34px; }
-      .division-switcher { height: 38px; padding-left: 6px; gap: 2px; }
-      .div-tab { padding: 0 10px; }
-      .div-tab.main-brand { font-size: 13px; letter-spacing: 0.18em; }
-      .div-tab.trade-brand { font-size: 11px; letter-spacing: 0.08em; }
-      .header-right { gap: 3px; }
-      .ic { width: 32px; height: 32px; }
-      .curr-btn { padding: 5px 8px; font-size: 10px; }
-      .search { order: 3; width: 100%; flex-basis: 100%; padding: 7px 14px; }
-      .search input, .search:focus-within input { width: 100%; font-size: 16px; }
+      .signature-logo { justify-content: center; padding: 0; }
+      .signature-script { font-size: 34px; }
+      .signature-script::before, .signature-script::after { width: 14px; margin: 0 6px; }
+      .header-right-slot { grid-column: 1 / -1; width: 100%; }
+      .search { width: 100%; padding: 7px 12px; }
+      .search input { font-size: 16px; }
       nav { padding: 7px 4vw; gap: 24px; }
     }
 
@@ -278,7 +357,7 @@
       width: 100%;
     }
     .hero-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; pointer-events: none; }
-    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(110deg, rgba(10, 10, 13, 0.84) 0%, rgba(14, 14, 18, 0.58) 60%, rgba(10, 10, 13, 0.78) 100%); z-index: 1; pointer-events: none; }
+    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(110deg, rgba(10, 10, 13, 0.84) 0%, rgba(14, 14, 18, 0.56) 60%, rgba(10, 10, 13, 0.78) 100%); z-index: 1; pointer-events: none; }
 
     .hc { position: relative; z-index: 2; }
     .hero-kicker {
@@ -289,17 +368,17 @@
       color: var(--gold);
       font-weight: 700;
       margin-bottom: 12px;
-      border-bottom: 1px solid rgba(200, 164, 92, 0.4);
+      border-bottom: 1px solid rgba(200, 164, 92, 0.45);
       padding-bottom: 4px;
     }
-    .hero h1 { font: 400 clamp(28px, 4.4vw, 54px)/1.12 Georgia, serif; margin-bottom: 16px; text-shadow: 0 4px 20px rgba(0,0,0,0.7); letter-spacing: 0.02em; }
-    .hero p { margin-bottom: 26px; max-width: 470px; font-size: 15px; font-weight: 300; line-height: 1.65; color: #e5e2e6; }
+    .hero h1 { font: 500 clamp(28px, 4.4vw, 54px)/1.12 "Cormorant Garamond", Georgia, serif; margin-bottom: 16px; text-shadow: 0 4px 20px rgba(0,0,0,0.7); letter-spacing: 0.02em; }
+    .hero p { margin-bottom: 26px; max-width: 470px; font-size: 14.5px; font-weight: 400; line-height: 1.65; color: #e5e2e6; }
     .btn {
       display: inline-block;
       background: #ffffff;
       color: #111114;
       padding: 14px 34px;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.18em;
       font-size: 11px;
       text-transform: uppercase;
       font-weight: 700;
@@ -332,7 +411,7 @@
 
     @media(max-width: 767px) {
       .hero { grid-template-columns: 1fr; padding: 34px 5vw 46px; text-align: center; gap: 18px; min-height: auto; }
-      .hero h1 { font-size: 25px; margin-bottom: 10px; }
+      .hero h1 { font-size: 27px; margin-bottom: 10px; }
       .hero p { font-size: 13px; margin-bottom: 18px; max-width: 100%; }
       .btn { padding: 11px 26px; font-size: 10px; }
       .hp2 img { max-width: 195px; aspect-ratio: 4/5; }
@@ -342,12 +421,12 @@
     }
 
     /* =========================================================================
-       SECCIÓN EXCLUSIVA: ISIRA TRADE (EXPORTACIÓN Y ENVÍOS A TODO EL PERÚ)
+       SECCIÓN EXCLUSIVA: ISIRA TRADE (VIDEO DE FONDO + LUJO EDITORIAL PERÚ)
        ========================================================================= */
     .trade-view {
       display: none;
-      background: #0a0b0e;
-      color: #f4f4f6;
+      background: #0a0a0d;
+      color: #f6f4f5;
       min-height: 85vh;
       animation: fadeTrade 0.35s ease;
     }
@@ -359,53 +438,73 @@
 
     .trade-hero {
       position: relative;
-      padding: 64px 7vw;
+      padding: 68px 7vw;
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
       gap: 40px;
       align-items: center;
       overflow: hidden;
-      border-bottom: 1px solid rgba(52, 211, 153, 0.22);
-      background: radial-gradient(circle at 80% 20%, rgba(16, 185, 129, 0.16), transparent 55%),
-                  linear-gradient(135deg, #090a0d 0%, #11151c 100%);
+      border-bottom: 1px solid rgba(200, 164, 92, 0.3);
+      background: #09090c;
     }
-    .trade-hero-bg {
+
+    /* Video de fondo solicitado detrás de los cuadros y letras */
+    .trade-hero-vid {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0.22;
+      z-index: 0;
+      opacity: 0.58;
       pointer-events: none;
     }
+
+    .trade-hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(105deg, rgba(10, 10, 13, 0.82) 0%, rgba(12, 12, 16, 0.48) 55%, rgba(10, 10, 13, 0.78) 100%);
+      pointer-events: none;
+    }
+
     .trade-hero-content { position: relative; z-index: 2; }
+
     .trade-pill-badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 14px;
+      padding: 6px 16px;
       border-radius: 30px;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(52, 211, 153, 0.45);
-      color: #34d399;
+      background: rgba(200, 164, 92, 0.14);
+      border: 1px solid rgba(200, 164, 92, 0.55);
+      color: var(--gold);
       font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.18em;
+      font-weight: 700;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
+      backdrop-filter: blur(8px);
     }
+
     .trade-hero h1 {
-      font: 400 clamp(28px, 4.2vw, 50px)/1.12 Georgia, serif;
+      font: 500 clamp(30px, 4.5vw, 54px)/1.08 "Cormorant Garamond", Georgia, serif;
       color: #ffffff;
       margin-bottom: 16px;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.65);
     }
-    .trade-hero h1 span { color: var(--gold); font-style: italic; }
+    .trade-hero h1 span {
+      color: var(--gold);
+      font-style: italic;
+      font-weight: 600;
+    }
     .trade-hero p {
-      color: #cbd5e1;
-      font-size: 15px;
-      line-height: 1.65;
+      color: #ebe7e9;
+      font-size: 14.5px;
+      line-height: 1.7;
       max-width: 520px;
       margin-bottom: 26px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
     }
     .trade-stats {
       display: grid;
@@ -414,13 +513,14 @@
       max-width: 520px;
     }
     .t-stat {
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(15, 15, 20, 0.65);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(200, 164, 92, 0.32);
       border-radius: 14px;
-      padding: 12px 14px;
+      padding: 13px 14px;
     }
-    .t-stat b { display: block; font-size: 18px; color: var(--gold); font-family: Georgia, serif; }
-    .t-stat span { font-size: 11px; color: #94a3b8; }
+    .t-stat b { display: block; font-size: 19px; color: var(--gold); font-family: "Cormorant Garamond", Georgia, serif; font-weight: 700; }
+    .t-stat span { font-size: 11px; color: #d6d2d5; }
 
     .trade-collage {
       position: relative;
@@ -434,7 +534,7 @@
       aspect-ratio: 3/4;
       object-fit: cover;
       border-radius: 16px;
-      border: 1px solid rgba(200, 164, 92, 0.35);
+      border: 1px solid rgba(200, 164, 92, 0.45);
       box-shadow: 0 20px 45px rgba(0,0,0,0.65);
     }
     .trade-collage img:nth-child(2) { transform: translateY(18px); }
@@ -445,12 +545,12 @@
       .trade-collage img:nth-child(2) { transform: translateY(10px); }
     }
 
-    /* Plantillas de Exportación y Envío a todo el Perú */
-    .trade-sec { padding: 54px 5vw; max-width: 1320px; margin: 0 auto; }
-    .trade-sec-head { text-align: center; margin-bottom: 36px; }
-    .trade-sec-head span { color: #34d399; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; font-weight: 700; display: block; margin-bottom: 8px; }
-    .trade-sec-head h2 { font: 400 clamp(24px, 3.5vw, 38px)/1.2 Georgia, serif; color: #fff; }
-    .trade-sec-head p { color: #94a3b8; font-size: 14px; max-width: 600px; margin: 10px auto 0; }
+    /* Plantillas de Exportación y Envío a todo el Perú (Estética Editorial Oro & Obsidiana) */
+    .trade-sec { padding: 56px 5vw; max-width: 1320px; margin: 0 auto; }
+    .trade-sec-head { text-align: center; margin-bottom: 38px; }
+    .trade-sec-head span { color: var(--gold); font-size: 10.5px; letter-spacing: 0.28em; text-transform: uppercase; font-weight: 700; display: block; margin-bottom: 8px; }
+    .trade-sec-head h2 { font: 500 clamp(26px, 3.8vw, 42px)/1.18 "Cormorant Garamond", Georgia, serif; color: #ffffff; }
+    .trade-sec-head p { color: #b5b0b4; font-size: 14px; max-width: 600px; margin: 10px auto 0; }
 
     .trade-grid {
       display: grid;
@@ -458,8 +558,8 @@
       gap: 24px;
     }
     .t-card {
-      background: #13161f;
-      border: 1px solid #232836;
+      background: #121216;
+      border: 1px solid rgba(200, 164, 92, 0.25);
       border-radius: 20px;
       overflow: hidden;
       display: flex;
@@ -470,14 +570,14 @@
     }
     .t-card:hover {
       transform: translateY(-6px);
-      border-color: #34d399;
-      box-shadow: 0 20px 45px rgba(0,0,0,0.6);
+      border-color: var(--gold);
+      box-shadow: 0 20px 45px rgba(0,0,0,0.65);
     }
     .t-card-media {
       position: relative;
       aspect-ratio: 16/11;
       overflow: hidden;
-      background: #090a0d;
+      background: #09090c;
     }
     .t-card-media img {
       width: 100%;
@@ -490,89 +590,90 @@
       position: absolute;
       top: 14px;
       left: 14px;
-      background: rgba(10, 11, 14, 0.88);
-      border: 1px solid #34d399;
-      color: #34d399;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.1em;
+      background: rgba(12, 12, 15, 0.88);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      padding: 4px 11px;
+      padding: 4px 12px;
       border-radius: 20px;
     }
     .t-card-units {
       position: absolute;
       bottom: 12px;
       right: 12px;
-      background: var(--gold);
-      color: #0c0c0e;
-      font-size: 11px;
+      background: #ffffff;
+      color: #111114;
+      font-size: 10.5px;
       font-weight: 800;
       padding: 4px 12px;
       border-radius: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
     }
     .t-card-body { padding: 20px; }
     .t-card-route {
       font-size: 10px;
       text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: #34d399;
+      letter-spacing: 0.16em;
+      color: var(--gold);
       font-weight: 700;
       margin-bottom: 6px;
     }
-    .t-card-body h3 { font: 400 20px Georgia, serif; color: #fff; margin-bottom: 8px; }
-    .t-card-body p { font-size: 13px; color: #94a3b8; line-height: 1.5; margin-bottom: 14px; }
+    .t-card-body h3 { font: 600 22px "Cormorant Garamond", Georgia, serif; color: #ffffff; margin-bottom: 8px; }
+    .t-card-body p { font-size: 13px; color: #b5b0b4; line-height: 1.55; margin-bottom: 14px; }
     .t-card-specs {
       list-style: none;
       display: flex;
       flex-direction: column;
       gap: 6px;
       font-size: 12px;
-      color: #cbd5e1;
-      border-top: 1px solid #232836;
+      color: #e4e0e2;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
       padding-top: 12px;
     }
-    .t-card-specs li::before { content: "✓ "; color: #34d399; font-weight: 700; }
+    .t-card-specs li::before { content: "✦ "; color: var(--gold); font-weight: 700; }
 
     .t-card-foot {
       padding: 16px 20px 20px;
-      border-top: 1px solid #1e2330;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
     }
-    .t-price-box small { display: block; font-size: 10px; color: #94a3b8; text-transform: uppercase; }
+    .t-price-box small { display: block; font-size: 9.5px; color: #a19ca0; text-transform: uppercase; letter-spacing: 0.08em; }
     .t-price-box b { font-size: 20px; color: var(--gold); }
     .t-quote-btn {
-      background: linear-gradient(135deg, #10b981, #059669);
-      color: #fff;
+      background: #ffffff;
+      color: #111114;
       font-weight: 700;
-      font-size: 11px;
-      letter-spacing: 0.08em;
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      padding: 11px 16px;
+      padding: 11px 18px;
       border-radius: 24px;
-      transition: all 0.2s;
+      transition: all 0.25s;
       white-space: nowrap;
     }
-    .t-quote-btn:hover { background: var(--gold); color: #0c0c0e; }
+    .t-quote-btn:hover { background: var(--gold); color: #0c0c0e; transform: translateY(-1px); }
 
     /* =========================================================================
-       SECCIONES DE CATÁLOGO PRINCIPAL ISIRA (SIN GUINDA)
+       SECCIONES DE CATÁLOGO PRINCIPAL ISIRA
        ========================================================================= */
     .sec { padding: 44px 5vw; width: 100%; }
-    .sec h2 { font: 400 26px Georgia, serif; text-align: center; margin-bottom: 28px; position: relative; color: var(--fg); }
+    .sec h2 { font: 500 30px "Cormorant Garamond", Georgia, serif; text-align: center; margin-bottom: 28px; position: relative; color: var(--fg); letter-spacing: 0.03em; }
     .sec h2::after { content: ""; display: block; width: 45px; height: 2px; background: var(--gold); margin: 12px auto 0; }
 
     @media(max-width: 767px) {
       .sec { padding: 28px 4vw; }
-      .sec h2 { font-size: 21px; margin-bottom: 18px; }
+      .sec h2 { font-size: 24px; margin-bottom: 18px; }
     }
 
     /* Categories Grid */
     .cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; width: 100%; }
-    .cat { aspect-ratio: 4/5; background: var(--card); border-radius: 16px; position: relative; overflow: hidden; color: #fff; display: flex; align-items: flex-end; padding: 18px; letter-spacing: 0.14em; text-transform: uppercase; font-size: 11px; cursor: pointer; border: 0; transition: transform 0.3s, box-shadow 0.3s; }
+    .cat { aspect-ratio: 4/5; background: var(--card); border-radius: 16px; position: relative; overflow: hidden; color: #fff; display: flex; align-items: flex-end; padding: 18px; letter-spacing: 0.16em; text-transform: uppercase; font-size: 11px; cursor: pointer; border: 0; transition: transform 0.3s, box-shadow 0.3s; }
     .cat .ci { position: absolute; inset: 0; background-size: cover; background-position: center; transition: transform 0.5s; }
     .cat::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, transparent 40%, rgba(10,10,14,0.88)); }
     .cat span { position: relative; z-index: 2; font-weight: 700; text-shadow: 0 2px 6px rgba(0,0,0,0.6); text-align: left; }
@@ -588,7 +689,7 @@
     .tools { display: flex; gap: 12px; justify-content: space-between; flex-wrap: wrap; margin-bottom: 24px; align-items: center; }
     .tools-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .filter-pills { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pill { padding: 7px 18px; border-radius: 24px; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; border: 1px solid var(--line); background: var(--soft); color: var(--mut); transition: all 0.2s; }
+    .pill { padding: 7px 18px; border-radius: 24px; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; border: 1px solid var(--line); background: var(--soft); color: var(--mut); transition: all 0.2s; }
     .pill:hover { border-color: var(--gold); color: var(--fg); }
     .pill.on { background: var(--fg); color: var(--bg); border-color: var(--fg); }
     body.dark-mode .pill.on { background: var(--gold); color: #0c0c0e; border-color: var(--gold); }
@@ -601,10 +702,9 @@
     .ph { aspect-ratio: 3/4; background: var(--soft); border-radius: 12px; overflow: hidden; position: relative; cursor: pointer; margin-bottom: 12px; }
     .ph img.prod-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease, filter 0.3s ease; display: block; }
     .p:hover .ph img.prod-img { transform: scale(1.06); }
-    .ph::after { content: "Vista rápida"; position: absolute; left: 50%; bottom: 12px; transform: translate(-50%, 10px); background: rgba(255,255,255,0.95); color: #111114; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; padding: 6px 14px; border-radius: 20px; opacity: 0; transition: all 0.25s; pointer-events: none; white-space: nowrap; font-weight: 700; box-shadow: 0 4px 12px rgba(0,0,0,0.12); z-index: 3; }
+    .ph::after { content: "Vista rápida"; position: absolute; left: 50%; bottom: 12px; transform: translate(-50%, 10px); background: rgba(255,255,255,0.95); color: #111114; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; padding: 6px 14px; border-radius: 20px; opacity: 0; transition: all 0.25s; pointer-events: none; white-space: nowrap; font-weight: 700; box-shadow: 0 4px 12px rgba(0,0,0,0.12); z-index: 3; }
     .p:hover .ph::after { opacity: 1; transform: translate(-50%, 0); }
 
-    /* ESTILOS PRODUCTO AGOTADO */
     .p.sold-out .ph img.prod-img,
     .p.sold-out .gift-card-wrap { filter: grayscale(85%) brightness(0.68); }
     .p.sold-out .ph::after { display: none; }
@@ -627,19 +727,19 @@
     .heart:hover { transform: scale(1.15); }
     .heart.on { color: #e11d48; }
 
-    .p-cat { font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--mut); font-weight: 600; margin-bottom: 2px; display: block; }
-    .p h3 { font: 500 15px/1.35 Georgia, serif; color: var(--fg); }
-    .p .pr { font-size: 16px; font-weight: 700; margin-top: 8px; color: var(--gold-dark); display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+    .p-cat { font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--mut); font-weight: 600; margin-bottom: 3px; display: block; }
+    .p h3 { font: 600 17px/1.3 "Cormorant Garamond", Georgia, serif; color: var(--fg); }
+    .p .pr { font-size: 15.5px; font-weight: 700; margin-top: 8px; color: var(--gold-dark); display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
     body.dark-mode .p .pr { color: var(--gold); }
 
-    .add { width: 100%; border-radius: 12px; background: var(--fg); color: var(--bg); border: 0; padding: 11px; margin-top: 14px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; transition: all 0.2s; }
+    .add { width: 100%; border-radius: 12px; background: var(--fg); color: var(--bg); border: 0; padding: 11px; margin-top: 14px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; transition: all 0.2s; }
     .add:hover { background: var(--gold); color: #0c0c0e; transform: translateY(-1px); }
 
     @media(max-width: 767px) {
       .grid { gap: 10px; }
       .p { padding: 10px; border-radius: 14px; }
       .p-cat { font-size: 9px; }
-      .p h3 { font-size: 13px; }
+      .p h3 { font-size: 15px; }
       .p .pr { font-size: 14px; margin-top: 5px; }
       .add { padding: 9px; font-size: 10px; margin-top: 10px; border-radius: 10px; }
       .tags-wrap { top: 14px; left: 14px; gap: 3px; }
@@ -658,37 +758,36 @@
     .review-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); display: flex; flex-direction: column; justify-content: space-between; }
     .review-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; }
     .review-author { font-weight: 700; font-size: 14px; color: var(--fg); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .verified-badge { font-size: 9px; background: rgba(16, 185, 129, 0.14); color: #059669; border: 1px solid rgba(16, 185, 129, 0.35); padding: 2px 7px; border-radius: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+    .verified-badge { font-size: 9px; background: rgba(200, 164, 92, 0.16); color: var(--gold-dark); border: 1px solid rgba(200, 164, 92, 0.45); padding: 2px 7px; border-radius: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
     .review-stars { color: var(--gold); font-size: 14px; letter-spacing: 2px; flex-shrink: 0; }
     .review-product { font-size: 11px; color: var(--gold-dark); font-weight: 600; margin-bottom: 6px; }
     .review-text { font-size: 13px; color: var(--mut); line-height: 1.5; margin-bottom: 12px; font-style: italic; }
     .review-date { font-size: 10px; color: var(--mut); opacity: 0.8; }
 
     .review-form-box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 30px; box-shadow: 0 8px 25px rgba(0,0,0,0.04); }
-    .review-form-box h3 { font: 400 20px Georgia, serif; margin-bottom: 16px; color: var(--fg); text-align: center; }
+    .review-form-box h3 { font: 500 22px "Cormorant Garamond", Georgia, serif; margin-bottom: 16px; color: var(--fg); text-align: center; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 14px; }
     @media(max-width: 600px) { .form-row { grid-template-columns: 1fr; gap: 0; margin-bottom: 0; } }
     .review-form-box input, .review-form-box select, .review-form-box textarea { width: 100%; border: 1px solid var(--line); background: var(--bg); color: var(--fg); padding: 12px 14px; border-radius: 10px; font-size: 13px; outline: none; transition: border-color 0.2s; font-family: inherit; margin-bottom: 14px; }
     .review-form-box input:focus, .review-form-box select:focus, .review-form-box textarea:focus { border-color: var(--gold); }
     .review-form-box textarea { resize: vertical; min-height: 90px; }
-    .submit-review-btn { background: var(--fg); color: var(--bg); border: none; width: 100%; padding: 14px; border-radius: 25px; font-weight: 700; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; transition: all 0.2s; }
+    .submit-review-btn { background: var(--fg); color: var(--bg); border: none; width: 100%; padding: 14px; border-radius: 25px; font-weight: 700; font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; transition: all 0.2s; }
     .submit-review-btn:hover { background: var(--gold); color: #0c0c0e; }
 
     @media(max-width: 767px) {
       .reviews-sec { padding: 30px 4vw; }
       .review-form-box { padding: 16px; border-radius: 12px; }
-      .review-form-box h3 { font-size: 18px; }
       .review-form-box input, .review-form-box select, .review-form-box textarea { padding: 11px; font-size: 16px; }
       .submit-review-btn { padding: 12px; font-size: 11px; }
     }
 
-    /* WhatsApp Group Sec - Estética Obsidiana & Oro (Sin guinda) */
-    .chan { position: relative; overflow: hidden; color: #fff; text-align: center; padding: 60px 5vw; border-radius: 20px; margin: 30px 5vw; box-shadow: 0 14px 36px rgba(0,0,0,0.18); border: 1px solid rgba(200,164,92,0.3); }
+    /* WhatsApp Group Sec */
+    .chan { position: relative; overflow: hidden; color: #fff; text-align: center; padding: 60px 5vw; border-radius: 20px; margin: 30px 5vw; box-shadow: 0 14px 36px rgba(0,0,0,0.18); border: 1px solid rgba(200,164,92,0.35); }
     .chan-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; pointer-events: none; }
     .chan-overlay { position: absolute; inset: 0; background: linear-gradient(120deg, rgba(12, 12, 16, 0.88), rgba(24, 22, 28, 0.78) 60%, rgba(12, 12, 16, 0.88)); z-index: 1; pointer-events: none; }
     .chan-content { position: relative; z-index: 2; }
-    .chan .k { letter-spacing: 0.3em; color: var(--gold); font-size: 11px; font-weight: 700; margin-bottom: 10px; display: block; }
-    .chan h2 { font: 400 clamp(22px, 4vw, 36px)/1.15 Georgia, serif; margin: 10px 0; text-shadow: 0 2px 10px rgba(0,0,0,0.5); }
+    .chan .k { letter-spacing: 0.3em; color: var(--gold); font-size: 10.5px; font-weight: 700; margin-bottom: 10px; display: block; }
+    .chan h2 { font: 500 clamp(24px, 4vw, 38px)/1.15 "Cormorant Garamond", Georgia, serif; margin: 10px 0; text-shadow: 0 2px 10px rgba(0,0,0,0.5); }
     .chan p { opacity: 0.9; max-width: 480px; margin: 0 auto 20px; font-size: 14px; color: #e2e0e5; }
     .chan ul { list-style: none; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 24px; }
     .chan li { border: 1px solid rgba(200,164,92,0.45); padding: 4px 14px; border-radius: 30px; font-size: 11px; letter-spacing: 0.08em; backdrop-filter: blur(4px); color: var(--gold); }
@@ -697,15 +796,15 @@
 
     @media(max-width: 767px) {
       .chan { padding: 36px 4vw; margin: 20px 4vw; border-radius: 14px; }
-      .chan h2 { font-size: 20px; }
+      .chan h2 { font-size: 22px; }
       .chan p { font-size: 12px; }
     }
 
     /* Footer */
     footer { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; padding: 40px 5vw; font-size: 12px; color: var(--mut); border-top: 1px solid var(--line); background: var(--soft); transition: background 0.3s; width: 100%; }
-    footer h4 { color: var(--fg); letter-spacing: 0.12em; font-size: 11px; margin-bottom: 10px; text-transform: uppercase; font-weight: 700; }
+    footer h4 { color: var(--fg); letter-spacing: 0.14em; font-size: 11px; margin-bottom: 10px; text-transform: uppercase; font-weight: 700; }
     footer p { margin-bottom: 6px; cursor: pointer; transition: color 0.2s; }
-    footer p:hover { color: var(--gold); }
+    footer p:hover { color: var(--gold-dark); }
 
     @media(max-width: 767px) {
       footer { padding: 30px 4vw 90px; gap: 16px; font-size: 11px; }
@@ -716,7 +815,7 @@
     .ov.on { display: block; }
     .drawer { position: fixed; top: 0; right: -100%; width: min(380px, 100%); height: 100%; background: var(--bg); color: var(--fg); z-index: 110; transition: right 0.3s ease, background 0.3s; display: flex; flex-direction: column; box-shadow: -5px 0 25px rgba(0,0,0,0.15); }
     .drawer.on { right: 0; }
-    .dh { display: flex; justify-content: space-between; padding: 18px; border-bottom: 1px solid var(--line); font: 20px Georgia, serif; color: var(--fg); }
+    .dh { display: flex; justify-content: space-between; padding: 18px; border-bottom: 1px solid var(--line); font: 22px "Cormorant Garamond", Georgia, serif; color: var(--fg); }
     .items { flex: 1; overflow-y: auto; padding: 16px; }
     .it { display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 13px; align-items: center; }
     .it img { width: 56px; height: 70px; object-fit: cover; border-radius: 6px; }
@@ -730,7 +829,7 @@
     }
     .cart-meta input:focus, .cart-meta select:focus { border-color: var(--gold); }
     .row { display: flex; justify-content: space-between; margin: 5px 0; font-size: 13px; }
-    .go { width: 100%; background: var(--fg); color: var(--bg); padding: 13px; letter-spacing: 0.12em; text-transform: uppercase; font-size: 12px; font-weight: 700; margin-top: 10px; border-radius: 25px; transition: all 0.2s; }
+    .go { width: 100%; background: var(--fg); color: var(--bg); padding: 13px; letter-spacing: 0.14em; text-transform: uppercase; font-size: 11.5px; font-weight: 700; margin-top: 10px; border-radius: 25px; transition: all 0.2s; }
     .go:hover { background: var(--gold); color: #0c0c0e; }
 
     /* Quickview Modal & Post-Purchase Review Modal */
@@ -738,11 +837,11 @@
     .qvw.on { display: grid; }
     .qvb { background: var(--bg); color: var(--fg); max-width: 600px; width: 100%; max-height: 90vh; overflow-y: auto; display: grid; grid-template-columns: 1fr; gap: 16px; padding: 20px; position: relative; border-radius: 16px; box-shadow: 0 15px 40px rgba(0,0,0,0.25); border: 1px solid var(--line); }
     .qvb img.qv-main-img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 10px; }
-    .qvb h3 { font: 400 22px Georgia, serif; margin-bottom: 6px; }
+    .qvb h3 { font: 600 24px "Cormorant Garamond", Georgia, serif; margin-bottom: 6px; }
     .qvx { position: absolute; top: 10px; right: 14px; font-size: 22px; color: var(--mut); z-index: 10; }
 
     .post-review-box { background: var(--bg); color: var(--fg); max-width: 460px; width: 100%; padding: 28px 24px; position: relative; border-radius: 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.3); border: 1px solid var(--gold); }
-    .post-review-box h3 { font: 400 22px Georgia, serif; margin-bottom: 8px; text-align: center; }
+    .post-review-box h3 { font: 500 24px "Cormorant Garamond", Georgia, serif; margin-bottom: 8px; text-align: center; }
     .post-review-box p { font-size: 13px; color: var(--mut); text-align: center; margin-bottom: 18px; line-height: 1.5; }
     .post-review-box input, .post-review-box select, .post-review-box textarea { width: 100%; border: 1px solid var(--line); background: var(--soft); color: var(--fg); padding: 11px 14px; border-radius: 10px; font-size: 16px; outline: none; font-family: inherit; margin-bottom: 12px; }
     .post-review-box input:focus, .post-review-box select:focus, .post-review-box textarea:focus { border-color: var(--gold); }
@@ -753,93 +852,161 @@
       .grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px; }
       .qvb { grid-template-columns: 1fr 1fr; gap: 24px; padding: 24px; max-width: 720px; }
       footer { grid-template-columns: repeat(4, 1fr); }
-      .brand-img { height: 42px; width: 42px; }
+      .brand-img { height: 40px; width: 40px; }
     }
 
     /* =========================================================================
-       BOTONES FLOTANTES ESTÉTICA OBSIDIANA & CHAMPAGNE (DISPONIBLE EN AMBAS VISTAS)
+       BOTONES FLOTANTES: GLASSMORPHISM BLANCO, BORDES DORADOS Y COLORES ORIGINALES
        ========================================================================= */
     .floating-socials {
       position: fixed;
-      right: 16px;
-      bottom: 20px;
+      right: 18px;
+      bottom: 22px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       z-index: 60;
-      padding: 8px;
-      border-radius: 36px;
-      background: rgba(14, 14, 18, 0.82);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(200, 164, 92, 0.42);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+      padding: 10px 9px;
+      border-radius: 40px;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(200, 164, 92, 0.58);
+      box-shadow: 0 12px 34px rgba(17, 17, 20, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    body.dark-mode .floating-socials {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(217, 182, 108, 0.65);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
     }
 
     .fs-icon {
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       display: grid;
       place-items: center;
-      color: #f4f4f6;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(200, 164, 92, 0.3);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-      transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+      color: #ffffff;
+      border: 1.5px solid rgba(200, 164, 92, 0.75);
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.16);
+      transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.28s ease, border-color 0.28s ease;
       text-decoration: none;
       cursor: pointer;
       position: relative;
     }
-    .fs-icon svg { width: 18px; height: 18px; transition: transform 0.25s ease; }
+
+    .fs-icon svg {
+      width: 20px;
+      height: 20px;
+      transition: transform 0.28s ease;
+    }
+
     .fs-icon:hover {
-      transform: translateY(-2px) scale(1.08);
-      border-color: var(--gold);
-      box-shadow: 0 6px 18px rgba(200, 164, 92, 0.4);
-      color: #fff;
+      transform: translateY(-3px) scale(1.1);
+      border-color: #c8a45c;
+      box-shadow: 0 10px 22px rgba(200, 164, 92, 0.42);
     }
 
+    .fs-icon:hover svg {
+      transform: scale(1.08);
+    }
+
+    /* Etiqueta flotante que aparece al pasar el mouse (PC) */
+    .fs-icon::before {
+      content: attr(data-label);
+      position: absolute;
+      right: calc(100% + 12px);
+      top: 50%;
+      transform: translateY(-50%) translateX(8px);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #111114;
+      border: 1px solid rgba(200, 164, 92, 0.65);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 6px 12px;
+      border-radius: 20px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .fs-icon:hover::before {
+      opacity: 1;
+      transform: translateY(-50%) translateX(0);
+    }
+
+    /* Botón IA ISIRA */
     .fs-icon.ai {
-      width: 46px;
-      height: 46px;
+      width: 48px;
+      height: 48px;
       padding: 0;
-      overflow: hidden;
-      border: 2px solid var(--gold);
-      box-shadow: 0 0 18px rgba(200, 164, 92, 0.55);
+      overflow: visible;
+      background: #ffffff;
+      border: 2px solid #c8a45c;
+      box-shadow: 0 0 18px rgba(200, 164, 92, 0.45);
     }
-    .fs-icon.ai img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
 
-    .fs-icon.ig:hover { background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); border-color: transparent; }
-    .fs-icon.tk:hover { background: #000000; border-color: #25f4ee; }
-    .fs-icon.wa { background: rgba(37, 211, 102, 0.18); border-color: rgba(37, 211, 102, 0.55); color: #4ade80; }
-    .fs-icon.wa:hover { background: #25d366; color: #fff; border-color: #25d366; }
+    .fs-icon.ai img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+
+    /* Colores originales permanentes */
+    .fs-icon.ig {
+      background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+    }
+
+    .fs-icon.tk {
+      background: #010101;
+      box-shadow: -1.5px -1.5px 0 #25f4ee, 1.5px 1.5px 0 #fe2c55, 0 5px 14px rgba(0, 0, 0, 0.2);
+    }
+
+    .fs-icon.wa {
+      background: #25d366;
+    }
+
     .fs-icon.wa::after {
       content: "";
       position: absolute;
-      inset: -3px;
+      inset: -4px;
       border-radius: 50%;
-      border: 1.5px solid rgba(37, 211, 102, 0.5);
+      border: 1.5px solid rgba(37, 211, 102, 0.55);
       animation: pl 2.4s infinite;
       pointer-events: none;
     }
-    @keyframes pl { 0% { transform: scale(1); opacity: 0.75; } 100% { transform: scale(1.42); opacity: 0; } }
+
+    @keyframes pl {
+      0% { transform: scale(1); opacity: 0.8; }
+      100% { transform: scale(1.38); opacity: 0; }
+    }
 
     @media(max-width: 767px) {
-      .floating-socials { right: 10px; bottom: 14px; gap: 8px; padding: 6px; }
-      .fs-icon { width: 38px; height: 38px; }
-      .fs-icon.ai { width: 42px; height: 42px; }
-      .fs-icon svg { width: 16px; height: 16px; }
+      .floating-socials { right: 10px; bottom: 14px; gap: 9px; padding: 7px 6px; }
+      .fs-icon { width: 39px; height: 39px; }
+      .fs-icon.ai { width: 43px; height: 43px; }
+      .fs-icon svg { width: 17px; height: 17px; }
+      .fs-icon::before { display: none; }
     }
 
     /* =========================================================================
-       PANEL CHAT ASISTENTE IA REDISEÑADO (OBSIDIANA & ORO - SIN GUINDA)
+       PANEL CHAT ASISTENTE IA REDISEÑADO (OBSIDIANA & ORO)
        ========================================================================= */
     .ai-chat-box {
       position: fixed;
-      right: 84px;
-      bottom: 20px;
-      width: min(390px, calc(100vw - 24px));
+      right: 88px;
+      bottom: 22px;
+      width: min(395px, calc(100vw - 24px));
       background: var(--bg);
       color: var(--fg);
       border: 1.5px solid var(--gold);
@@ -877,8 +1044,8 @@
       flex-shrink: 0;
     }
     .ai-head-info { display: flex; flex-direction: column; line-height: 1.25; }
-    .ai-head-info b { font: 500 14px Georgia, serif; letter-spacing: 0.14em; color: var(--gold); text-transform: uppercase; }
-    .ai-head-sub { font-size: 10px; color: #a1a1aa; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 2px; }
+    .ai-head-info b { font: 600 15px "Cormorant Garamond", Georgia, serif; letter-spacing: 0.16em; color: var(--gold); text-transform: uppercase; }
+    .ai-head-sub { font-size: 9.5px; color: #b5b0b4; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 2px; }
 
     .ai-close-btn {
       width: 30px;
@@ -895,7 +1062,7 @@
 
     .ai-msgs {
       padding: 16px;
-      height: 310px;
+      height: 315px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -910,7 +1077,7 @@
     .ai-msg-row.usr { align-self: flex-end; flex-direction: row-reverse; }
     .ai-mini-av { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; border: 1px solid var(--gold); flex-shrink: 0; }
 
-    .msg-bot, .msg-usr { padding: 11px 15px; border-radius: 18px; line-height: 1.5; box-shadow: 0 3px 10px rgba(0,0,0,0.05); word-wrap: break-word; }
+    .msg-bot, .msg-usr { padding: 11px 15px; border-radius: 18px; line-height: 1.52; box-shadow: 0 3px 10px rgba(0,0,0,0.05); word-wrap: break-word; }
     .msg-bot { background: #ffffff; border: 1px solid var(--line); color: #111114; border-bottom-left-radius: 4px; }
     body.dark-mode .msg-bot { background: #1a1a20; color: #f4f4f6; border-color: #2b2b34; }
     .msg-usr { background: #111114; color: #ffffff; border: 1px solid rgba(200,164,92,0.35); border-bottom-right-radius: 4px; }
@@ -939,7 +1106,7 @@
     .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #111114; color: var(--gold); border: 1px solid var(--gold); padding: 10px 20px; z-index: 300; display: none; border-radius: 30px; box-shadow: 0 4px 16px rgba(0,0,0,0.25); font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-align: center; max-width: 90vw; }
 
     /* =========================================================================
-       PANEL ADMINISTRADOR SECRETO (CINDY1 - ESTÉTICA OBSIDIANA & ORO)
+       PANEL ADMINISTRADOR SECRETO (CINDY1 - OBSIDIANA & ORO)
        ========================================================================= */
     .admin-fab {
       position: fixed; left: 14px; bottom: 16px; z-index: 90;
@@ -956,12 +1123,12 @@
     .adm-ov.on { display: grid; }
 
     .adm-login-box { background: var(--bg); color: var(--fg); width: 100%; max-width: 390px; padding: 28px 24px; border-radius: 20px; border: 1.5px solid var(--gold); box-shadow: 0 25px 60px rgba(0,0,0,0.45); position: relative; }
-    .adm-login-box h3 { font: 400 22px Georgia, serif; text-align: center; margin-bottom: 6px; }
+    .adm-login-box h3 { font: 500 24px "Cormorant Garamond", Georgia, serif; text-align: center; margin-bottom: 6px; }
     .adm-login-box p { font-size: 12px; color: var(--mut); text-align: center; margin-bottom: 18px; }
 
     .adm-panel { background: var(--bg); color: var(--fg); width: 100%; max-width: 1020px; height: 92vh; border-radius: 20px; border: 1.5px solid var(--gold); box-shadow: 0 25px 70px rgba(0,0,0,0.5); display: flex; flex-direction: column; overflow: hidden; }
     .adm-top { background: linear-gradient(90deg, #0d0d10, #1f1f27); color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px solid rgba(200,164,92,0.35); }
-    .adm-top h3 { font: 400 18px Georgia, serif; color: var(--gold); letter-spacing: 0.05em; }
+    .adm-top h3 { font: 500 20px "Cormorant Garamond", Georgia, serif; color: var(--gold); letter-spacing: 0.05em; }
     .adm-status { font-size: 10px; padding: 3px 9px; border-radius: 20px; background: rgba(255,255,255,0.12); color: #fff; font-weight: 700; }
     .adm-tabs { display: flex; gap: 6px; padding: 10px 16px; background: var(--soft); border-bottom: 1px solid var(--line); overflow-x: auto; flex-shrink: 0; }
     .adm-tabs::-webkit-scrollbar { display: none; }
@@ -1007,48 +1174,63 @@
     }
 
     .adm-card-box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-bottom: 16px; }
-    .adm-card-box h4 { font: 400 17px Georgia, serif; color: var(--gold-dark); margin-bottom: 12px; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+    .adm-card-box h4 { font: 500 18px "Cormorant Garamond", Georgia, serif; color: var(--gold-dark); margin-bottom: 12px; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
     .img-mini-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
     .img-mini-row img { width: 54px; height: 54px; object-fit: cover; border-radius: 10px; border: 1px solid var(--gold); flex-shrink: 0; }
   </style>
 </head>
 <body>
 
-<!-- HEADER ÚNICO UNIFICADO (SIN DUPLICADOS) -->
+<!-- HEADER EDITORIAL ESTILO VICTORIA'S SECRET (SIN DUPLICADOS, SIN VERDE) -->
 <header>
-  <div class="header-main">
-    <div class="header-left">
-      <a class="brand" id="secretBrandTrigger" onclick="handleBrandTap(event)" title="ISIRA">
-        <img src="isidora.jpg" alt="Logo ISIRA" class="brand-img" id="headerLogoImg">
-      </a>
-      <div class="division-switcher">
-        <button class="div-tab main-brand active" id="tabIsiraMain" onclick="setBrandDivision('ISIRA')">ISIRA</button>
-        <button class="div-tab trade-brand" id="tabIsiraTrade" onclick="setBrandDivision('TRADE')">ISIRA TRADE</button>
-      </div>
+  <!-- Franja Superior: Switcher ISIRA | ISIRA TRADE + Acciones -->
+  <div class="header-utility">
+    <div class="division-switcher">
+      <button class="div-tab main-brand active" id="tabIsiraMain" onclick="setBrandDivision('ISIRA')">ISIRA</button>
+      <button class="div-tab trade-brand" id="tabIsiraTrade" onclick="setBrandDivision('TRADE')">ISIRA TRADE</button>
     </div>
 
-    <div class="header-right">
-      <div class="search" id="headerSearchWrap">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="q" placeholder="Buscar..." oninput="render()">
-      </div>
+    <div class="utility-actions">
       <button class="curr-btn" id="currencyBtn" title="Cambiar moneda (Soles / Dólares)" onclick="toggleCurrency()">S/. PEN</button>
       <button class="ic" id="darkModeBtn" title="Cambiar Modo Noche/Día" onclick="toggleDarkMode()">
-        <svg id="moonIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        <svg id="moonIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
       </button>
       <button class="ic" title="Acceso Propietaria" onclick="openAccountOrAdmin()">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
       </button>
       <button class="ic" title="Favoritos" onclick="toggleFavFilter()">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.7-9.2-9.4A5.3 5.3 0 0 1 12 6.2a5.3 5.3 0 0 1 9.2 4.9c-1.7 4.7-9.2 9.4-9.2 9.4z"/></svg>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.7-9.2-9.4A5.3 5.3 0 0 1 12 6.2a5.3 5.3 0 0 1 9.2 4.9c-1.7 4.7-9.2 9.4-9.2 9.4z"/></svg>
         <span class="badge" id="fc">0</span>
       </button>
       <button class="ic" title="Bolsa de Compras" onclick="toggleCart(true)">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
         <span class="badge" id="cc">0</span>
       </button>
     </div>
   </div>
+
+  <!-- Franja Central: Logo Circular + Firma Caligráfica Estilo Foto 3 + Buscador -->
+  <div class="header-signature-row">
+    <div class="header-left-slot">
+      <a class="brand-avatar-btn" id="secretBrandTrigger" onclick="handleBrandTap(event)" title="ISIRA Perú">
+        <img src="isidora.jpg" alt="Logo ISIRA" class="brand-img" id="headerLogoImg">
+        <span class="peru-tag">PERÚ • LIMA</span>
+      </a>
+    </div>
+
+    <a class="signature-logo" onclick="setBrandDivision(activeDivision === 'TRADE' ? 'ISIRA' : 'ISIRA'); filterCat('Todos')">
+      <span class="signature-script" id="signatureBrandText">Isira</span>
+      <span class="signature-sub" id="signatureSubText">PERÚ</span>
+    </a>
+
+    <div class="header-right-slot">
+      <div class="search" id="headerSearchWrap">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" placeholder="Buscar" oninput="render()">
+      </div>
+    </div>
+  </div>
+
   <nav id="nav"></nav>
 </header>
 
@@ -1056,7 +1238,6 @@
      VISTA 1: TIENDA PRINCIPAL ISIRA (PERFUMERÍA DE LUJO)
      ========================================================================= -->
 <main id="isiraRetailView">
-  <!-- Banner Hero con Video Fondo 1 (VICOTRIAAA7.mp4) -->
   <section class="hero" id="hero">
     <video autoplay muted loop playsinline webkit-playsinline class="hero-vid">
       <source src="VICOTRIAAA7.mp4" type="video/mp4">
@@ -1066,7 +1247,7 @@
     <button class="ha l" aria-label="Anterior" onclick="prevHero()">‹</button>
     <button class="ha r" aria-label="Siguiente" onclick="nextHero()">›</button>
     <div class="hc">
-      <span class="hero-kicker">COLECCIÓN EXCLUSIVA ISIRA</span>
+      <span class="hero-kicker">COLECCIÓN EXCLUSIVA ISIRA PERÚ</span>
       <h1 id="ht">El Arte de la Fragancia</h1>
       <p id="hp">Notas exclusivas creadas para perdurar y destacar tu presencia.</p>
       <a class="btn" href="#tienda" id="hb">Ver Colección</a>
@@ -1128,7 +1309,7 @@
     </div>
   </section>
 
-  <!-- COMUNIDAD ISIRA con Video Fondo 2 (pene.mp4) -->
+  <!-- COMUNIDAD ISIRA -->
   <section class="chan">
     <video autoplay muted loop playsinline webkit-playsinline class="chan-vid">
       <source src="pene.mp4" type="video/mp4">
@@ -1152,11 +1333,16 @@
 </main>
 
 <!-- =========================================================================
-     VISTA 2: ISIRA TRADE (NUEVA SECCIÓN EXPORTACIÓN & ENVÍOS A TODO EL PERÚ)
+     VISTA 2: ISIRA TRADE (VIDEO DE FONDO + ENVÍOS A TODO EL PERÚ & EXPORTACIÓN)
      ========================================================================= -->
 <section class="trade-view" id="isiraTradeView">
   <div class="trade-hero">
-    <img src="victoriasecret.jpg" alt="ISIRA TRADE Exportación" class="trade-hero-bg">
+    <!-- VIDEO DE FONDO SOLICITADO -->
+    <video autoplay muted loop playsinline webkit-playsinline class="trade-hero-vid">
+      <source src="From Klickpin.com- Try Elegant clean girl makeup looks for your next Pinterest save using practical inspiration that still feels highly aesthetic-.mp4" type="video/mp4">
+    </video>
+    <div class="trade-hero-overlay"></div>
+
     <div class="trade-hero-content">
       <div class="trade-pill-badge">✦ DIVISIÓN COMERCIAL • TODO EL PERÚ & EXPORTACIÓN</div>
       <h1>ISIRA <span>TRADE</span><br>Distribución & Lotes</h1>
@@ -1186,7 +1372,7 @@
 
 <footer>
   <div>
-    <h4>ISIRA</h4>
+    <h4>ISIRA PERÚ</h4>
     <p onclick="setBrandDivision('ISIRA'); filterCat('Todos')">Catálogo Principal</p>
     <p onclick="setBrandDivision('ISIRA'); filterCat('Perfumes')">Perfumes</p>
     <p onclick="setBrandDivision('TRADE')">ISIRA TRADE (Envíos Perú)</p>
@@ -1212,7 +1398,7 @@
 <div class="ov" id="ov" onclick="toggleCart(false)"></div>
 <aside class="drawer" id="dr">
   <div class="dh">
-    <span>Tu Carrito</span>
+    <span>Tu Bolsa ISIRA</span>
     <button onclick="toggleCart(false)">✕</button>
   </div>
   <div class="items" id="items"></div>
@@ -1262,14 +1448,14 @@
   </div>
 </div>
 
-<!-- PANEL / WIDGET DE CHAT ASISTENTE IA REDISEÑADO (OBSIDIANA & ORO) -->
+<!-- PANEL CHAT ASISTENTE IA (ASESORA REAL DE ISIRA PERÚ) -->
 <div class="ai-chat-box" id="aiChatBox">
   <div class="ai-head">
     <div class="ai-head-profile">
       <img src="IA isira.jpg" alt="Asistente ISIRA" class="ai-head-avatar">
       <div class="ai-head-info">
         <b>✦ ISIRA AI</b>
-        <span class="ai-head-sub">Asistente Inteligente & Fragancias</span>
+        <span class="ai-head-sub">Asesora Oficial • ISIRA Perú</span>
       </div>
     </div>
     <button class="ai-close-btn" onclick="toggleAIChat()" aria-label="Cerrar chat">✕</button>
@@ -1277,33 +1463,33 @@
   <div class="ai-msgs" id="aiMsgs">
     <div class="ai-msg-row bot">
       <img src="IA isira.jpg" alt="IA ISIRA" class="ai-mini-av">
-      <div class="msg-bot">¡Hola! Soy <b>ISIRA AI</b> ✨. Estoy aquí para charlar contigo sobre cualquier tema, resolver tus dudas, ayudarte a elegir un perfume o cotizar lotes de exportación en <b>ISIRA TRADE</b>. ¿Cómo estás hoy?</div>
+      <div class="msg-bot">¡Hola! Bienvenida/o a <b>ISIRA Perú</b> ✨. Soy tu asesora virtual. Puedo charlar contigo, ayudarte a elegir el perfume perfecto según tu estilo o cotizar lotes para todo el Perú en <b>ISIRA TRADE</b>. ¿Cómo estás hoy?</div>
     </div>
   </div>
   <div class="ai-quick">
-    <button onclick="sendQuickAI('¿Qué IA eres?')">✦ ¿Quién eres?</button>
-    <button onclick="sendQuickAI('Recomiéndame un perfume dulce')">✨ Perfume dulce</button>
-    <button onclick="sendQuickAI('Quiero ver lotes para todo el Perú')">📦 Envíos Perú</button>
-    <button onclick="sendQuickAI('¿Cómo son los pagos y entregas?')">💳 Pagos y envíos</button>
+    <button onclick="sendQuickAI('Hola, ¿cómo estás?')">👋 Saludar</button>
+    <button onclick="sendQuickAI('Recomiéndame un perfume dulce y femenino')">✨ Perfume dulce</button>
+    <button onclick="sendQuickAI('Quiero información de envíos a provincia en ISIRA TRADE')">📦 Envíos Perú</button>
+    <button onclick="sendQuickAI('¿Qué medios de pago aceptan?')">💳 Pagos</button>
   </div>
   <form class="ai-input" onsubmit="handleAIChat(event)">
-    <input type="text" id="aiUserInput" placeholder="Pregúntame lo que quieras..." autocomplete="off">
+    <input type="text" id="aiUserInput" placeholder="Cuéntame qué buscas o conversemos..." autocomplete="off">
     <button type="submit" id="aiSendBtn">Enviar</button>
   </form>
 </div>
 
-<!-- REDES SOCIALES + IA FLOTANTES (DISPONIBLES EN ISIRA Y EN ISIRA TRADE) -->
+<!-- REDES SOCIALES + IA FLOTANTES (GLASSMORPHISM BLANCO & BORDES DORADOS) -->
 <div class="floating-socials">
-  <button class="fs-icon ai" onclick="toggleAIChat()" aria-label="Asistente Virtual ISIRA" title="ISIRA AI">
+  <button class="fs-icon ai" data-label="✦ Asesora ISIRA AI" onclick="toggleAIChat()" aria-label="Asistente Virtual ISIRA">
     <img src="IA isira.jpg" alt="Asistente IA ISIRA">
   </button>
-  <a class="fs-icon ig" href="https://www.instagram.com/isiraoffical/?hl=es" target="_blank" aria-label="Instagram" title="Instagram">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+  <a class="fs-icon ig" data-label="Instagram @isiraoffical" href="https://www.instagram.com/isiraoffical/?hl=es" target="_blank" aria-label="Instagram">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
   </a>
-  <a class="fs-icon tk" href="https://www.tiktok.com/@isira.official?_r=1&_t=ZS-9A9iN6zh9tc&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAaf2IdiGocYajGF1oFTbfguV7s9NNIJDCBPw1s7FDeZjOm1VK7ZbRt75C8vvWw_aem_bF2fU6RdvUW1Uc_9ieoJgQ" target="_blank" aria-label="TikTok" title="TikTok">
+  <a class="fs-icon tk" data-label="TikTok @isira.official" href="https://www.tiktok.com/@isira.official?_r=1&_t=ZS-9A9iN6zh9tc&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAaf2IdiGocYajGF1oFTbfguV7s9NNIJDCBPw1s7FDeZjOm1VK7ZbRt75C8vvWw_aem_bF2fU6RdvUW1Uc_9ieoJgQ" target="_blank" aria-label="TikTok">
     <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 15.68a6.34 6.34 0 0 0 6.27 6.32 6.32 6.32 0 0 0 6.27-6.32V10a8.27 8.27 0 0 0 4.18 1.13V7.67a4.93 4.93 0 0 1-2.13-.98z"/></svg>
   </a>
-  <a class="fs-icon wa" href="#" onclick="openWhatsAppContact(event)" aria-label="WhatsApp" title="WhatsApp">
+  <a class="fs-icon wa" data-label="WhatsApp Directo" href="#" onclick="openWhatsAppContact(event)" aria-label="WhatsApp">
     <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.2.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg>
   </a>
 </div>
@@ -1354,7 +1540,7 @@
       <div class="adm-sec on" id="tabAdd">
         <div class="adm-grid-2">
           <div>
-            <h4 style="font: 400 18px Georgia, serif; margin-bottom:14px; color:var(--gold-dark);" id="formProdHeading">Crear Nuevo Producto en el Catálogo</h4>
+            <h4 style="font: 500 20px 'Cormorant Garamond', Georgia, serif; margin-bottom:14px; color:var(--gold-dark);" id="formProdHeading">Crear Nuevo Producto en el Catálogo</h4>
             <input type="hidden" id="editProdId" value="">
 
             <div class="adm-field">
@@ -1411,7 +1597,7 @@
 
       <div class="adm-sec" id="tabCatalog">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
-          <h4 style="font: 400 18px Georgia, serif; color:var(--gold-dark);">Productos Activos en Tienda (<span id="admProdCount">0</span>)</h4>
+          <h4 style="font: 500 20px 'Cormorant Garamond', Georgia, serif; color:var(--gold-dark);">Productos Activos en Tienda (<span id="admProdCount">0</span>)</h4>
           <button type="button" class="adm-btn sm" onclick="restoreDefaultCatalog()">↺ Restaurar catálogo original</button>
         </div>
         <div class="adm-prod-list" id="admProdList"></div>
@@ -1487,6 +1673,11 @@ const GEMINI_MODEL = "gemini-2.5-flash";
 const AI_AVATAR_IMG = "IA isira.jpg";
 let aiChatHistory = [];
 let aiReplyCounter = 0;
+let aiMemory = {
+  lastTopic: "",
+  preferredStyle: "",
+  city: ""
+};
 
 /* ===== PLANTILLAS DE EXPORTACIÓN Y ENVÍOS A TODO EL PERÚ (ISIRA TRADE) ===== */
 const TRADE_TEMPLATES = [
@@ -1740,6 +1931,13 @@ function setBrandDivision(div) {
 
   document.getElementById("tabIsiraMain").classList.toggle("active", !isTrade);
   document.getElementById("tabIsiraTrade").classList.toggle("active", isTrade);
+
+  const sigMain = document.getElementById("signatureBrandText");
+  const sigSub = document.getElementById("signatureSubText");
+  if (sigMain && sigSub) {
+    sigMain.innerText = isTrade ? "Isira Trade" : "Isira";
+    sigSub.innerText = isTrade ? "DISTRIBUCIÓN PERÚ" : "PERÚ";
+  }
 
   document.getElementById("isiraRetailView").style.display = isTrade ? "none" : "block";
   document.getElementById("isiraTradeView").classList.toggle("on", isTrade);
@@ -2007,7 +2205,7 @@ function updateCloudBadge(connected) {
   if (!badge) return;
   if (connected) {
     badge.innerText = "🟢 Nube Firebase Activa";
-    badge.style.background = "rgba(16, 185, 129, 0.25)";
+    badge.style.background = "rgba(200, 164, 92, 0.25)";
   } else {
     badge.innerText = "🟡 Guardado Local";
     badge.style.background = "rgba(255,255,255,0.12)";
@@ -2378,7 +2576,7 @@ function toggleCurrency() {
 }
 
 /* =========================================================================
-   ASISTENTE VIRTUAL ISIRA AI (CONVERSACIÓN NATURAL Y SIN FRASES REPETIDAS)
+   ASISTENTE VIRTUAL ISIRA AI (ASESORA REAL DE ISIRA PERÚ + CHARLA LIBRE)
    ========================================================================= */
 function toggleAIChat() {
   const box = document.getElementById("aiChatBox");
@@ -2406,12 +2604,18 @@ function buildIsiraSystemPrompt() {
     return `- ${p.name} [Categoría: ${p.cat}] (${status}): ${p.desc || ""}`;
   }).join("\n");
 
-  return `Eres ISIRA AI, la asistente inteligente de la marca ISIRA y su división de distribución ISIRA TRADE.
-Personalidad:
-- Conversa de forma natural, cercana, inteligente y amable, como una persona real.
-- Responde directamente a lo que te dicen (saludos, cómo estás, quién eres, temas cotidianos, dudas) sin repetir ni citar textualmente el mensaje del usuario.
-- Cuando hablen de perfumes, regalos o compras al por mayor/exportación a todo el Perú (ISIRA TRADE), asesora con precisión usando el catálogo real:
-${catalogSummary}`;
+  const tradeSummary = TRADE_TEMPLATES.map(t => `- ${t.title} (${t.units}): ${formatPrice(t.pricePen)} — ${t.route}`).join("\n");
+
+  return `Eres ISIRA AI, asesora comercial y anfitriona oficial de ISIRA Perú y de la división mayorista ISIRA TRADE.
+Instrucciones de personalidad y atención:
+1. Eres libre para conversar sobre cualquier tema (saludos, el día a día, regalos, ocasiones especiales, estilo) con calidez, naturalidad y elegancia peruana, manteniendo el hilo de la conversación y haciendo preguntas breves para seguir charlando.
+2. Nunca repitas textualmente lo que el cliente acaba de escribir; responde de forma fluida y humana.
+3. Cuando el cliente necesite ayuda con perfumes, tecnología, sets de regalo o pedidos por volumen a todo el Perú (ISIRA TRADE), asesóralo como una experta de ISIRA usando el catálogo actualizado:
+CATÁLOGO RETAIL:
+${catalogSummary}
+
+LÍNEA MAYORISTA Y ENVÍOS PERÚ (ISIRA TRADE):
+${tradeSummary}`;
 }
 
 function generateSmartFreeReply(userText) {
@@ -2419,75 +2623,98 @@ function generateSmartFreeReply(userText) {
   const q = userText.toLowerCase().trim();
   const disponibles = PRODUCTS.filter(p => p.cat === "Perfumes" && !p.soldOut);
 
-  // 1. Cómo estás / Qué tal
-  if (q.includes("como estas") || q.includes("cómo estás") || q.includes("como te va") || q.includes("cómo te va") || q.includes("todo bien")) {
-    const replies = [
-      "¡Todo súper bien por aquí! Con toda la energía lista para conversar contigo o ayudarte a encontrar una fragancia increíble. ¿Tú qué tal estás?",
-      "¡Muy bien, gracias por preguntar! Aquí lista para charlar o asesorarte en lo que necesites. ¿Cómo va tu día?",
-      "¡Excelente! Encantada de saludarte ✨. Cuéntame, ¿en qué te puedo acompañar hoy?"
+  // Detectar ciudades del Perú para dar trato personalizado
+  const cities = ["lima", "arequipa", "trujillo", "cusco", "piura", "chiclayo", "huancayo", "iquitos", "tacna", "puno", "cajamarca", "chimbote", "ica", "juliaca", "pucallpa", "tarapoto", "ayacucho", "huanuco", "huánuco", "tumbes", "moquegua"];
+  const foundCity = cities.find(c => q.includes(c));
+  if (foundCity) {
+    aiMemory.city = foundCity.charAt(0).toUpperCase() + foundCity.slice(1);
+  }
+
+  // 1. Saludos y "¿cómo estás?"
+  if (q.includes("como estas") || q.includes("cómo estás") || q.includes("que tal") || q.includes("qué tal") || q.includes("como te va")) {
+    const r = [
+      "¡Todo súper bien por aquí en <b>ISIRA Perú</b>! Encantada de conversar contigo ✨. ¿Tú qué tal estás hoy? Cuéntame si buscas algún aroma especial o simplemente quieres charlar un rato.",
+      "¡Muy bien, gracias por preguntar! Aquí lista para ayudarte con una sonrisa ✨. ¿Cómo va tu día? Si tienes alguna ocasión especial en mente, dime y te doy ideas.",
+      "¡Excelente! Qué gusto saludarte ✨. Estoy aquí para atenderte en lo que necesites o conversar sobre lo que quieras. ¿Cómo te ha ido hoy?"
     ];
-    return replies[aiReplyCounter % replies.length];
+    return r[aiReplyCounter % r.length];
   }
 
-  // 2. Saludos iniciales
-  if (/^(hola|holi|buenas|hey|que tal|qué tal|hi|hello|buenos dias|buenas tardes|buenas noches)\b/.test(q)) {
-    const greetings = [
-      "¡Hola! Qué gusto tenerte por aquí ✨. Soy <b>ISIRA AI</b>. Puedes preguntarme sobre cualquier tema, pedirme consejo o explorar nuestros perfumes. ¿Qué te gustaría saber?",
-      "¡Hola! Bienvenido a <b>ISIRA</b> ✨. Dime qué tienes en mente: ¿quieres charlar, buscas un perfume especial o info sobre envíos a todo el Perú?",
-      "¡Hey, hola! ✨ Aquí estoy para ayudarte con lo que necesites, desde una charla casual hasta encontrar tu aroma ideal."
+  if (/^(hola|holi|buenas|hey|hi|hello|buenos dias|buenos días|buenas tardes|buenas noches)\b/.test(q)) {
+    const g = [
+      "¡Hola! Bienvenida/o a <b>ISIRA Perú</b> ✨. Soy tu asesora virtual. Puedes preguntarme sobre cualquier tema, pedirme consejo para un regalo o explorar nuestros perfumes y lotes. ¿Qué tienes en mente hoy?",
+      "¡Hola! Qué alegría tenerte aquí ✨. Dime cómo te puedo ayudar hoy: ¿buscas una fragancia para ti, un detalle para regalar o información de envíos a todo el Perú?",
+      "¡Hola! ✨ Aquí estoy para conversar contigo y ayudarte en lo que necesites. ¿Qué estilo de aromas o productos te llaman más la atención?"
     ];
-    return greetings[aiReplyCounter % greetings.length];
+    return g[aiReplyCounter % g.length];
   }
 
-  // 3. Quién eres / Qué IA eres
-  if (q.includes("que ia") || q.includes("qué ia") || q.includes("quien eres") || q.includes("quién eres") || q.includes("eres un bot") || q.includes("como te llamas") || q.includes("cómo te llamas")) {
-    return "Soy <b>ISIRA AI</b> ✨, la asistente con inteligencia artificial integrada en <b>ISIRA</b>. Puedes conversar conmigo libremente sobre cualquier tema y también conozco a detalle cada perfume y lote de distribución de la tienda.";
+  // 2. Quién eres / Eres de ISIRA
+  if (q.includes("quien eres") || q.includes("quién eres") || q.includes("que eres") || q.includes("qué eres") || q.includes("trabajas") || q.includes("eres ia")) {
+    return "Soy <b>ISIRA AI</b> ✨, parte del equipo de atención de <b>ISIRA Perú</b>. Me encanta conversar con nuestros clientes, conocer sus gustos y ayudarles a elegir fragancias, sets de regalo o paquetes de distribución en <b>ISIRA TRADE</b>. ¿Te gustaría que te recomiende algo según tu personalidad?";
   }
 
-  // 4. ISIRA TRADE / Envíos a todo el Perú / Lotes / Exportación
-  if (q.includes("trade") || q.includes("peru") || q.includes("perú") || q.includes("provincia") || q.includes("mayor") || q.includes("lote") || q.includes("export")) {
-    return "En nuestra pestaña superior <b>ISIRA TRADE</b> tenemos 6 plantillas de lotes desde <b>12 hasta 100 unidades</b> con precios especiales de fábrica y envío asegurado a las <b>24 regiones del Perú</b> (Shalom, Olva o carga aérea) y exportación. ¿Para qué ciudad o cantidad te gustaría cotizar?";
+  // 3. Regalos / Ocasiones especiales
+  if (q.includes("regalo") || q.includes("cumple") || q.includes("novia") || q.includes("novio") || q.includes("mama") || q.includes("mamá") || q.includes("aniversario") || q.includes("sorpresa")) {
+    aiMemory.lastTopic = "regalo";
+    return "¡Qué lindo detalle! Para sorprender a alguien especial tenemos dos opciones que encantan: el <b>Rose Gold Couture 100ml</b> (notas de frambuesa, rosa y praliné) o nuestros <b>Sets de Regalo</b> a <b>" + formatPrice(59) + "</b>. ¿El regalo es para alguien que prefiere aromas dulces, frescos o intensos?";
   }
 
-  // 5. Perfumes dulces / florales
-  if (q.includes("dulce") || q.includes("flor") || q.includes("rosa") || q.includes("vainilla") || q.includes("mujer") || q.includes("suave")) {
+  // 4. ISIRA TRADE / Envíos a provincias / Mayorista / Exportación
+  if (q.includes("trade") || q.includes("peru") || q.includes("perú") || q.includes("provincia") || q.includes("mayor") || q.includes("lote") || q.includes("export") || foundCity) {
+    aiMemory.lastTopic = "trade";
+    const destinoTxt = aiMemory.city ? `hasta <b>${aiMemory.city}</b>` : "a las <b>24 regiones del Perú</b>";
+    return `En nuestra división <b>ISIRA TRADE</b> hacemos envíos embalados y asegurados ${destinoTxt} vía Shalom, Olva Courier o carga aérea, además de exportación internacional. Tenemos lotes desde <b>12 unidades (${formatPrice(480)})</b> hasta <b>100 unidades (${formatPrice(3100)})</b>. ¿Te gustaría emprender con nuestra línea o abastecer tu tienda?`;
+  }
+
+  // 5. Perfumes dulces / florales / femeninos
+  if (q.includes("dulce") || q.includes("flor") || q.includes("rosa") || q.includes("vainilla") || q.includes("mujer") || q.includes("femenin") || q.includes("suave")) {
+    aiMemory.preferredStyle = "dulce";
     const p1 = disponibles.find(x => x.name.includes("Velvet Rose")) || disponibles[0];
     const p2 = disponibles.find(x => x.name.includes("Rose Gold")) || disponibles[1];
     if (p1 && p2) {
-      return `Si buscas un aroma dulce y envolvente, te recomiendo <b>${escapeHTML(p1.name)}</b> (rosas frescas con pimienta rosa) o <b>${escapeHTML(p2.name)}</b> (frambuesa, rosa damascena y praliné). Ambos están a <b>${formatPrice(p1.price)}</b>. ¿Cuál de los dos estilos te llama más?`;
+      return `Si te gustan los aromas dulces y femeninos, te van a enamorar <b>${escapeHTML(p1.name)}</b> (rosas frescas con pimienta rosa) y <b>${escapeHTML(p2.name)}</b> (frambuesa, rosa damascena y praliné), ambos a <b>${formatPrice(p1.price)}</b>. ¿Los prefieres para usar de día o para salidas de noche?`;
     }
   }
 
-  // 6. Perfumes intensos / noche / hombre
+  // 6. Perfumes intensos / madera / hombre / noche
   if (q.includes("intenso") || q.includes("noche") || q.includes("oud") || q.includes("fuerte") || q.includes("elegante") || q.includes("hombre") || q.includes("madera")) {
+    aiMemory.preferredStyle = "intenso";
     const p1 = disponibles.find(x => x.name.includes("Elixir Noir")) || disponibles[0];
     const p2 = disponibles.find(x => x.name.includes("Midnight Oud")) || disponibles[1];
     if (p1 && p2) {
-      return `Para un aroma intenso y con mucha presencia, mis dos favoritos son <b>${escapeHTML(p1.name)}</b> (vainilla negra y jazmín) y <b>${escapeHTML(p2.name)}</b> (madera de oud y especias dulces), a <b>${formatPrice(p1.price)}</b> cada uno.`;
+      return `Para dejar huella con un aroma intenso y elegante, te recomiendo <b>${escapeHTML(p1.name)}</b> (vainilla negra y jazmín) o <b>${escapeHTML(p2.name)}</b> (madera de oud y especias dulces) por <b>${formatPrice(p1.price)}</b>. ¿Te gustaría que te cuente más sobre sus notas?`;
     }
   }
 
-  // 7. Recomendación general de perfumes
-  if (q.includes("perfume") || q.includes("recom") || q.includes("aroma") || q.includes("fragancia") || q.includes("oler")) {
-    const sample = disponibles.slice(0, 3);
-    if (sample.length > 0) {
-      const names = sample.map(s => `<b>${escapeHTML(s.name)}</b>`).join(", ");
-      return `Tenemos fragancias espectaculares disponibles a <b>${formatPrice(sample[0].price)}</b>, entre ellas ${names}. ¿Prefieres algo dulce y floral, fresco para el día o intenso para la noche?`;
+  // 7. Perfumes frescos / día
+  if (q.includes("fresco") || q.includes("dia") || q.includes("día") || q.includes("citrico") || q.includes("cítrico") || q.includes("ligero")) {
+    aiMemory.preferredStyle = "fresco";
+    const p1 = disponibles.find(x => x.name.includes("Pure Essence")) || disponibles[0];
+    const p2 = disponibles.find(x => x.name.includes("Crystal Aura")) || disponibles[1];
+    if (p1 && p2) {
+      return `Para el día a día, los más frescos y luminosos son <b>${escapeHTML(p1.name)}</b> (notas cítricas y lirio del valle) y <b>${escapeHTML(p2.name)}</b> (pera dulce, jazmín y ámbar blanco), a <b>${formatPrice(p1.price)}</b>. ¿Cuál de los dos te provoca probar?`;
     }
   }
 
-  // 8. Pagos y entregas
-  if (q.includes("env") || q.includes("delivery") || q.includes("pago") || q.includes("yape") || q.includes("plin") || q.includes("precio")) {
-    return "Hacemos entregas rápidas en Lima y envíos a todo el Perú. Aceptamos <b>Yape, Plin, transferencia BCP/Interbank</b> y pago contra entrega en zonas seleccionadas de Lima.";
+  // 8. Consulta general de catálogo / precios
+  if (q.includes("perfume") || q.includes("recom") || q.includes("aroma") || q.includes("precio") || q.includes("cuanto") || q.includes("cuánto")) {
+    const sample = disponibles.slice(0, 3).map(s => `<b>${escapeHTML(s.name)}</b>`).join(", ");
+    return `Toda nuestra línea exclusiva de fragancias está a <b>${formatPrice(59)}</b>, incluyendo joyas como ${sample}. Para darte en el clavo, cuéntame: ¿qué tipo de aromas sueles usar más?`;
   }
 
-  // 9. Respuestas naturales abiertas (sin repetir textualmente lo que escribió el usuario)
-  const openReplies = [
-    "¡Totalmente! Me encanta esa vibra ✨. Cuéntame un poco más qué tienes en mente o si quieres que te ayude con alguna idea o recomendación.",
-    "¡Qué interesante! 😊 Aquí estoy para ayudarte con eso o con cualquier otra duda que tengas, ya sea de perfumes, regalos o envíos.",
-    "¡Claro que sí! Dime cómo te puedo ayudar exactamente con eso y lo resolvemos al momento ✨."
+  // 9. Pagos / Delivery
+  if (q.includes("pago") || q.includes("yape") || q.includes("plin") || q.includes("delivery") || q.includes("envio") || q.includes("envío")) {
+    return "En <b>ISIRA Perú</b> aceptamos <b>Yape, Plin, transferencia BCP/Interbank</b> y pago contra entrega en Lima. Además despachamos a todo el Perú con seguimiento seguro. ¿En qué distrito o ciudad te encuentras?";
+  }
+
+  // 10. Respuesta conversacional abierta y empática para cualquier tema libre
+  const conversationalHooks = [
+    "¡Qué buen punto! Me encanta conversar contigo ✨. Cuéntame un poco más sobre eso, y si en algún momento quieres que te ayude a elegir un perfume o armar un pedido en <b>ISIRA</b>, aquí estoy.",
+    "¡Totalmente de acuerdo! 😊 Dime qué más tienes en mente; aquí estoy para charlar contigo o asesorarte en lo que necesites hoy.",
+    "¡Me parece genial! ✨ ¿Y qué planes tienes para hoy? Si buscas algún aroma especial o detalle para alguien, dime qué estilo te gusta y lo vemos juntas/os."
   ];
-  return openReplies[aiReplyCounter % openReplies.length];
+  return conversationalHooks[aiReplyCounter % conversationalHooks.length];
 }
 
 async function handleAIChat(e) {
@@ -2517,7 +2744,7 @@ async function handleAIChat(e) {
   sendBtn.disabled = true;
 
   aiChatHistory.push({ role: "user", parts: [{ text }] });
-  if (aiChatHistory.length > 12) aiChatHistory = aiChatHistory.slice(-12);
+  if (aiChatHistory.length > 14) aiChatHistory = aiChatHistory.slice(-14);
 
   let replyHTML = "";
 
@@ -2529,7 +2756,7 @@ async function handleAIChat(e) {
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: buildIsiraSystemPrompt() }] },
         contents: aiChatHistory,
-        generationConfig: { temperature: 0.85, maxOutputTokens: 400 }
+        generationConfig: { temperature: 0.88, maxOutputTokens: 420 }
       })
     });
 
@@ -2784,7 +3011,7 @@ function addToCart(id) {
   persistState();
   updateCartUI();
   toggleCart(true);
-  showToast("Añadido al carrito");
+  showToast("Añadido a tu bolsa");
 }
 
 function changeQty(id, delta) {
@@ -2829,7 +3056,7 @@ function updateCartUI() {
   }).join("");
 
   if (totalItems === 0) {
-    container.innerHTML = `<div style="text-align:center; padding: 40px; color:var(--mut);">Tu carrito está vacío.</div>`;
+    container.innerHTML = `<div style="text-align:center; padding: 40px; color:var(--mut);">Tu bolsa está vacía.</div>`;
   }
 
   document.getElementById("tot").innerText = formatPrice(total);
@@ -2853,7 +3080,7 @@ function openQuickview(id) {
     <div style="font-size:20px; font-weight:700; color:var(--gold-dark); margin-bottom:16px;">${formatPrice(p.price)}</div>
     ${isSoldOut
       ? `<button class="add sold-out-btn" disabled>Producto Agotado</button>`
-      : `<button class="add" onclick="addToCart(${p.id}); closeQuickview();">Agregar al Carrito</button>`
+      : `<button class="add" onclick="addToCart(${p.id}); closeQuickview();">Agregar a la Bolsa</button>`
     }
   `;
   document.getElementById("qvw").classList.add("on");
@@ -2868,7 +3095,7 @@ function checkout() {
   });
 
   if (validItems.length === 0) {
-    showToast("Tu carrito está vacío");
+    showToast("Tu bolsa está vacía");
     return;
   }
 
@@ -2877,7 +3104,7 @@ function checkout() {
   const payMethod = document.getElementById("cartPayMethod").value;
 
   const orderCode = "IS-" + Math.floor(1000 + Math.random() * 9000);
-  let text = `*NUEVO PEDIDO - ISIRA*\n*Código:* ${orderCode}\n`;
+  let text = `*NUEVO PEDIDO - ISIRA PERÚ*\n*Código:* ${orderCode}\n`;
   if (clientName) text += `*Cliente:* ${clientName}\n`;
   if (clientCity) text += `*Entrega:* ${clientCity}\n`;
   text += `*Método de pago:* ${payMethod}\n\n`;
@@ -2915,7 +3142,7 @@ function checkout() {
 
 function openWhatsAppContact(e) {
   e.preventDefault();
-  window.open(`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent("¡Hola! Quisiera hacer una consulta sobre sus productos.")}`, "_blank");
+  window.open(`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent("¡Hola! Quisiera hacer una consulta sobre sus productos en ISIRA Perú.")}`, "_blank");
 }
 
 function showToast(msg) {
