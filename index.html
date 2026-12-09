@@ -3,343 +3,637 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  
-  <title>ISIRA | Alta Perfumería & Comercio Global</title>
+  <title>ISIRA | Alta Perfumería & Comercio Nacional</title>
   <link rel="icon" id="faviconLink" href="isidora.jpg" type="image/jpeg">
   <link rel="apple-touch-icon" id="appleIconLink" href="isidora.jpg">
-  
+
   <style>
     :root {
       --bg: #ffffff;
-      --fg: #1a1216;
-      --mut: #6d6168;
-      --line: #e8e0e4;
-      --soft: #f6f1f3;
-      --acc: #3a2230;
-      --gold: #c9a24b;
-      --card: #faf6f8;
+      --fg: #111114;
+      --mut: #6b6b73;
+      --line: #e9e6e8;
+      --soft: #f8f5f6;
+      --blush: #f7ebef;
+      --acc: #111114;
+      --gold: #c8a45c;
+      --gold-dark: #a6833c;
+      --card: #fcfafb;
       box-sizing: border-box;
       padding-top: env(safe-area-inset-top, 0px);
       padding-bottom: env(safe-area-inset-bottom, 0px);
     }
 
-    /* MODO NOCHE (DARK MODE) */
+    /* MODO NOCHE EDITORIAL (OBSIDIANA & CHAMPAGNE) */
     body.dark-mode {
-      --bg: #120b0f;
-      --fg: #f3eef1;
-      --mut: #a89aa0;
-      --line: #2d1e26;
-      --soft: #1c1218;
-      --acc: #c9a24b;
-      --gold: #dfbc63;
-      --card: #191016;
+      --bg: #0c0c0e;
+      --fg: #f5f3f4;
+      --mut: #9e9ba3;
+      --line: #232329;
+      --soft: #151519;
+      --blush: #1d181b;
+      --acc: #c8a45c;
+      --gold: #d9b66c;
+      --gold-dark: #b89448;
+      --card: #131317;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    html { scroll-behavior: smooth; scroll-padding-top: 110px; max-width: 100%; overflow-x: hidden; touch-action: manipulation; }
+    html { scroll-behavior: smooth; scroll-padding-top: 100px; max-width: 100%; overflow-x: hidden; touch-action: manipulation; }
     body { background: var(--bg); color: var(--fg); font: 15px/1.5 "Helvetica Neue", Arial, sans-serif; transition: background 0.3s, color 0.3s; max-width: 100%; overflow-x: hidden; width: 100%; position: relative; }
     button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; touch-action: manipulation; }
     input, select, textarea { touch-action: manipulation; }
 
     /* =========================================================================
-       BARRA SUPERIOR ESTILO VICTORIA'S SECRET / PINK -> ISIRA | ISIRA TRADE
+       HEADER ÚNICO UNIFICADO ESTILO VICTORIA'S SECRET (SIN DUPLICADOS)
        ========================================================================= */
-    .brand-utility-bar {
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+      transition: background 0.3s, border-color 0.3s;
+      width: 100%;
+    }
+
+    .header-main {
       display: flex;
       justify-content: space-between;
-      align-items: stretch;
+      align-items: center;
       padding: 0 4vw;
-      background: var(--soft);
-      border-bottom: 1px solid var(--line);
-      height: 44px;
-      position: relative;
-      z-index: 25;
-      transition: background 0.3s, border-color 0.3s;
+      min-height: 64px;
+      gap: 12px;
     }
-    .brand-tabs {
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      flex-shrink: 0;
+      user-select: none;
+    }
+    .brand-img {
+      height: 40px;
+      width: 40px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+
+    /* Switcher de División integrado en la misma barra */
+    .division-switcher {
       display: flex;
       align-items: stretch;
+      height: 64px;
+      border-left: 1px solid var(--line);
+      padding-left: 8px;
+      gap: 4px;
     }
-    .brand-tab {
-      padding: 0 22px;
+    .div-tab {
+      padding: 0 18px;
       display: flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
       color: var(--mut);
       border-bottom: 2.5px solid transparent;
       transition: all 0.25s ease;
-      letter-spacing: 0.18em;
       text-transform: uppercase;
       white-space: nowrap;
+      position: relative;
     }
-    .brand-tab.isira-main {
-      font: 400 13px/1.1 Georgia, "Times New Roman", serif;
-      letter-spacing: 0.22em;
+    .div-tab.main-brand {
+      font: 400 16px/1 Georgia, "Times New Roman", serif;
+      letter-spacing: 0.24em;
     }
-    .brand-tab.isira-trade {
+    .div-tab.trade-brand {
       font: 900 13px/1 "Arial Black", "Helvetica Neue", sans-serif;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.12em;
     }
-    .brand-tab:hover {
-      color: var(--fg);
-    }
-    .brand-tab.active {
-      background: var(--bg);
+    .div-tab:hover { color: var(--fg); }
+    .div-tab.active {
       color: var(--fg);
       border-bottom-color: var(--fg);
-      box-shadow: 0 -1px 0 var(--line);
     }
-    body.dark-mode .brand-tab.active {
+    body.dark-mode .div-tab.active {
+      color: var(--gold);
       border-bottom-color: var(--gold);
-      color: var(--gold);
+    }
+    .div-tab.trade-brand.active {
+      color: #0d7a5f;
+      border-bottom-color: #0d7a5f;
+    }
+    body.dark-mode .div-tab.trade-brand.active {
+      color: #34d399;
+      border-bottom-color: #34d399;
     }
 
-    .utility-icons {
+    .header-right {
       display: flex;
       align-items: center;
-      gap: 4px;
-    }
-    .util-ic {
-      width: 36px;
-      height: 36px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      color: var(--fg);
-      position: relative;
-      transition: background 0.2s, color 0.2s;
-    }
-    .util-ic:hover {
-      background: var(--bg);
-      color: var(--gold);
-    }
-    .util-ic svg {
-      width: 18px;
-      height: 18px;
+      gap: 6px;
+      justify-content: flex-end;
+      min-width: 0;
     }
 
-    /* Banner informativo cuando se activa ISIRA TRADE */
-    .trade-banner {
-      display: none;
-      background: linear-gradient(90deg, #1b0f16, #321b28, #1b0f16);
-      color: #f6eef2;
-      padding: 12px 4vw;
-      border-bottom: 1px solid rgba(201, 162, 75, 0.35);
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 12px;
-    }
-    .trade-banner.on {
+    .search {
       display: flex;
+      align-items: center;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      padding: 6px 12px;
+      gap: 7px;
+      transition: all 0.25s;
     }
-    .trade-banner b {
-      color: var(--gold);
-      letter-spacing: .08em;
-      text-transform: uppercase;
-    }
-    .trade-cta {
-      background: var(--gold);
-      color: #1a1216;
-      font-weight: 700;
-      font-size: 11px;
-      padding: 6px 14px;
-      border-radius: 20px;
-      letter-spacing: .06em;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-
-    @media(max-width: 767px) {
-      .brand-utility-bar { padding: 0 2vw; height: 40px; }
-      .brand-tab { padding: 0 12px; }
-      .brand-tab.isira-main { font-size: 11px; letter-spacing: .16em; }
-      .brand-tab.isira-trade { font-size: 11px; letter-spacing: .07em; }
-      .util-ic { width: 32px; height: 32px; }
-      .util-ic svg { width: 16px; height: 16px; }
-    }
-
-    /* Header & Nav */
-    header { border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--bg); z-index: 20; backdrop-filter: blur(8px); transition: background 0.3s, border-color 0.3s; width: 100%; }
-    .top { display: flex; justify-content: space-between; align-items: center; padding: 10px 4vw; gap: 8px; width: 100%; }
-    
-    .brand { display: flex; align-items: center; gap: 8px; cursor: pointer; text-decoration: none; color: inherit; flex-shrink: 0; user-select: none; }
-    .brand-img { height: 40px; width: 40px; object-fit: cover; border-radius: 50%; border: 1.5px solid var(--gold); box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
-    .brand .nm { font: 500 18px Georgia, serif; letter-spacing: .2em; text-transform: uppercase; color: var(--fg); }
-    
-    .right { display: flex; gap: 4px; align-items: center; justify-content: flex-end; min-width: 0; }
-    .search { display: flex; align-items: center; background: var(--soft); border: 1px solid var(--line); border-radius: 30px; padding: 5px 10px; gap: 6px; transition: all .2s; min-width: 0; }
     .search svg { color: var(--mut); flex: none; }
-    .search input { border: 0; background: none; outline: 0; color: var(--fg); width: 105px; font: inherit; transition: width .25s; min-width: 0; }
-    .search:focus-within { border-color: var(--gold); box-shadow: 0 0 0 2px #c9a24b33; }
-    .search:focus-within input { width: 145px; }
+    .search input {
+      border: 0;
+      background: none;
+      outline: 0;
+      color: var(--fg);
+      width: 120px;
+      font-size: 13px;
+      transition: width 0.25s;
+    }
+    .search:focus-within {
+      border-color: var(--gold);
+      background: var(--bg);
+      box-shadow: 0 0 0 3px rgba(200, 164, 92, 0.14);
+    }
+    .search:focus-within input { width: 165px; }
 
-    /* Botón Selector de Moneda */
-    .curr-btn { background: var(--soft); border: 1px solid var(--line); color: var(--fg); font-size: 11px; font-weight: 700; padding: 5px 9px; border-radius: 20px; letter-spacing: .04em; transition: all .2s; white-space: nowrap; flex-shrink: 0; }
+    .curr-btn {
+      background: var(--soft);
+      border: 1px solid var(--line);
+      color: var(--fg);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 20px;
+      letter-spacing: 0.05em;
+      transition: all 0.2s;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
     .curr-btn:hover { border-color: var(--gold); color: var(--gold); }
 
-    .ic { position: relative; padding: 6px; font-size: 18px; border-radius: 50%; transition: background .2s; color: var(--fg); display: grid; place-items: center; flex-shrink: 0; }
-    .ic:hover { background: var(--soft); }
-    .badge { position: absolute; top: 0; right: -2px; background: var(--gold); color: #1a1216; font-size: 9px; font-weight: 700; border-radius: 50%; min-width: 16px; height: 16px; display: grid; place-items: center; }
+    .ic {
+      position: relative;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      transition: background 0.2s, color 0.2s;
+      color: var(--fg);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .ic:hover { background: var(--soft); color: var(--gold); }
+    .badge {
+      position: absolute;
+      top: 1px;
+      right: 0;
+      background: var(--fg);
+      color: var(--bg);
+      font-size: 9px;
+      font-weight: 700;
+      border-radius: 50%;
+      min-width: 16px;
+      height: 16px;
+      display: grid;
+      place-items: center;
+    }
+    body.dark-mode .badge { background: var(--gold); color: #0c0c0e; }
 
-    nav { display: flex; justify-content: center; align-items: center; gap: clamp(16px, 3vw, 32px); padding: 10px 4vw; overflow-x: auto; white-space: nowrap; border-top: 1px solid var(--line); -webkit-overflow-scrolling: touch; width: 100%; }
+    /* Sub-barra de categorías limpia */
+    nav {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 32px;
+      padding: 9px 4vw;
+      border-top: 1px solid var(--line);
+      background: var(--bg);
+      overflow-x: auto;
+      white-space: nowrap;
+    }
     nav::-webkit-scrollbar { display: none; }
-    nav button { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; padding: 6px 0; border-bottom: 2px solid transparent; font-weight: 600; transition: all .2s; color: var(--mut); flex-shrink: 0; }
-    nav button:hover, nav button.on { border-color: var(--gold); color: var(--gold); }
-
-    @media(max-width: 767px) {
-      .top { flex-wrap: wrap; padding: 10px 4vw; gap: 8px; }
-      .brand .nm { font-size: 17px; letter-spacing: .18em; }
-      .brand-img { height: 36px; width: 36px; }
-      .right { gap: 4px; }
-      .search { order: 3; width: 100%; flex-basis: 100%; padding: 7px 14px; margin-top: 2px; }
-      .search input, .search:focus-within input { width: 100%; font-size: 16px; }
-      nav { justify-content: center; padding: 8px 4vw; gap: 22px; }
+    nav button {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 4px 0;
+      border-bottom: 2px solid transparent;
+      font-weight: 600;
+      transition: all 0.2s;
+      color: var(--mut);
+    }
+    nav button:hover, nav button.on {
+      border-color: var(--gold);
+      color: var(--fg);
     }
 
-    /* Hero Banner - Video Fondo 1 */
-    .hero { min-height: 60vh; display: grid; grid-template-columns: 1.1fr 0.9fr; align-items: center; padding: 6vw 8vw; background: #1a0a12; color: #fff; position: relative; overflow: hidden; gap: 40px; width: 100%; }
+    @media(max-width: 767px) {
+      .header-main { flex-wrap: wrap; padding: 8px 3.5vw; min-height: auto; gap: 8px; }
+      .header-left { gap: 8px; }
+      .brand-img { height: 34px; width: 34px; }
+      .division-switcher { height: 38px; padding-left: 6px; gap: 2px; }
+      .div-tab { padding: 0 10px; }
+      .div-tab.main-brand { font-size: 13px; letter-spacing: 0.18em; }
+      .div-tab.trade-brand { font-size: 11px; letter-spacing: 0.08em; }
+      .header-right { gap: 3px; }
+      .ic { width: 32px; height: 32px; }
+      .curr-btn { padding: 5px 8px; font-size: 10px; }
+      .search { order: 3; width: 100%; flex-basis: 100%; padding: 7px 14px; }
+      .search input, .search:focus-within input { width: 100%; font-size: 16px; }
+      nav { padding: 7px 4vw; gap: 24px; }
+    }
+
+    /* =========================================================================
+       HERO BANNER PRINCIPAL (ESTÉTICA EDITORIAL OBSIDIANA & ORO)
+       ========================================================================= */
+    .hero {
+      min-height: 62vh;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      padding: 5vw 8vw;
+      background: #0c0c0e;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+      gap: 40px;
+      width: 100%;
+    }
     .hero-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; pointer-events: none; }
-    .hero-overlay { position: absolute; inset: 0; background: rgba(21, 9, 16, 0.65); z-index: 1; pointer-events: none; }
-    
+    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(110deg, rgba(10, 10, 13, 0.84) 0%, rgba(14, 14, 18, 0.58) 60%, rgba(10, 10, 13, 0.78) 100%); z-index: 1; pointer-events: none; }
+
     .hc { position: relative; z-index: 2; }
-    .hero h1 { font: 400 clamp(28px, 4.5vw, 54px)/1.15 Georgia, serif; margin-bottom: 16px; text-shadow: 0 4px 20px rgba(0,0,0,0.8); letter-spacing: 0.02em; }
-    .hero p { margin-bottom: 24px; max-width: 480px; font-size: 16px; font-weight: 300; line-height: 1.6; text-shadow: 0 2px 10px rgba(0,0,0,0.8); }
-    .btn { display: inline-block; background: #fff; color: #2a1520; padding: 14px 32px; letter-spacing: .15em; font-size: 11px; text-transform: uppercase; font-weight: 700; border-radius: 30px; text-decoration: none; transition: all .3s cubic-bezier(0.2, 0.8, 0.2, 1); box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
-    .btn:hover { background: var(--gold); color: #1a1216; transform: translateY(-3px); box-shadow: 0 8px 25px rgba(201,162,75,0.4); }
-    
+    .hero-kicker {
+      display: inline-block;
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(200, 164, 92, 0.4);
+      padding-bottom: 4px;
+    }
+    .hero h1 { font: 400 clamp(28px, 4.4vw, 54px)/1.12 Georgia, serif; margin-bottom: 16px; text-shadow: 0 4px 20px rgba(0,0,0,0.7); letter-spacing: 0.02em; }
+    .hero p { margin-bottom: 26px; max-width: 470px; font-size: 15px; font-weight: 300; line-height: 1.65; color: #e5e2e6; }
+    .btn {
+      display: inline-block;
+      background: #ffffff;
+      color: #111114;
+      padding: 14px 34px;
+      letter-spacing: 0.16em;
+      font-size: 11px;
+      text-transform: uppercase;
+      font-weight: 700;
+      border-radius: 30px;
+      text-decoration: none;
+      transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+    }
+    .btn:hover { background: var(--gold); color: #0c0c0e; transform: translateY(-2px); box-shadow: 0 10px 26px rgba(200,164,92,0.4); }
+
     .hp2 { position: relative; z-index: 2; display: flex; justify-content: center; align-items: center; }
-    .hp2 img { width: 100%; max-width: 320px; aspect-ratio: 3/4; object-fit: cover; border-radius: 20px; box-shadow: 0 25px 60px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.15); transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .hp2 img {
+      width: 100%;
+      max-width: 310px;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      border-radius: 18px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.85), 0 0 0 1px rgba(200, 164, 92, 0.35);
+      transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
     .hp2 img:hover { transform: scale(1.03); }
 
     .dots { position: absolute; bottom: 20px; left: 8vw; display: flex; gap: 8px; z-index: 3; }
-    .dots i { width: 32px; height: 4px; background: rgba(255,255,255,0.4); cursor: pointer; transition: background .3s; border-radius: 2px; }
+    .dots i { width: 32px; height: 3px; background: rgba(255,255,255,0.35); cursor: pointer; transition: background 0.3s; border-radius: 2px; }
     .dots i.on { background: var(--gold); }
-    
-    .ha { position: absolute; top: 50%; z-index: 3; width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,0.15); color: #fff; font-size: 22px; display: grid; place-items: center; backdrop-filter: blur(6px); transition: all .2s; transform: translateY(-50%); border: 1px solid rgba(255,255,255,0.2); }
-    .ha:hover { background: rgba(255,255,255,0.4); transform: translateY(-50%) scale(1.05); }
+
+    .ha { position: absolute; top: 50%; z-index: 3; width: 42px; height: 42px; border-radius: 50%; background: rgba(255,255,255,0.12); color: #fff; font-size: 20px; display: grid; place-items: center; backdrop-filter: blur(6px); transition: all 0.2s; transform: translateY(-50%); border: 1px solid rgba(255,255,255,0.2); }
+    .ha:hover { background: var(--gold); color: #0c0c0e; border-color: var(--gold); }
     .ha.l { left: 16px; } .ha.r { right: 16px; }
 
     @media(max-width: 767px) {
-      .hero { grid-template-columns: 1fr; padding: 36px 5vw 48px; text-align: center; gap: 18px; min-height: auto; }
-      .hc { order: 1; margin-bottom: 0; }
-      .hero h1 { font-size: 24px; margin-bottom: 10px; }
-      .hero p { font-size: 13px; margin-bottom: 16px; max-width: 100%; }
-      .btn { padding: 10px 24px; font-size: 10px; }
-      .hp2 { order: 2; width: 100%; margin-top: 8px; }
-      .hp2 img { max-width: 200px; aspect-ratio: 4/5; }
+      .hero { grid-template-columns: 1fr; padding: 34px 5vw 46px; text-align: center; gap: 18px; min-height: auto; }
+      .hero h1 { font-size: 25px; margin-bottom: 10px; }
+      .hero p { font-size: 13px; margin-bottom: 18px; max-width: 100%; }
+      .btn { padding: 11px 26px; font-size: 10px; }
+      .hp2 img { max-width: 195px; aspect-ratio: 4/5; }
       .dots { left: 50%; transform: translateX(-50%); bottom: 12px; }
-      .ha { top: 60%; width: 34px; height: 34px; font-size: 18px; }
+      .ha { top: 58%; width: 34px; height: 34px; font-size: 17px; }
       .ha.l { left: 8px; } .ha.r { right: 8px; }
     }
 
-    /* Sections */
-    .sec { padding: 40px 5vw; width: 100%; }
+    /* =========================================================================
+       SECCIÓN EXCLUSIVA: ISIRA TRADE (EXPORTACIÓN Y ENVÍOS A TODO EL PERÚ)
+       ========================================================================= */
+    .trade-view {
+      display: none;
+      background: #0a0b0e;
+      color: #f4f4f6;
+      min-height: 85vh;
+      animation: fadeTrade 0.35s ease;
+    }
+    .trade-view.on { display: block; }
+    @keyframes fadeTrade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .trade-hero {
+      position: relative;
+      padding: 64px 7vw;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(52, 211, 153, 0.22);
+      background: radial-gradient(circle at 80% 20%, rgba(16, 185, 129, 0.16), transparent 55%),
+                  linear-gradient(135deg, #090a0d 0%, #11151c 100%);
+    }
+    .trade-hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.22;
+      pointer-events: none;
+    }
+    .trade-hero-content { position: relative; z-index: 2; }
+    .trade-pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 30px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #34d399;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .trade-hero h1 {
+      font: 400 clamp(28px, 4.2vw, 50px)/1.12 Georgia, serif;
+      color: #ffffff;
+      margin-bottom: 16px;
+    }
+    .trade-hero h1 span { color: var(--gold); font-style: italic; }
+    .trade-hero p {
+      color: #cbd5e1;
+      font-size: 15px;
+      line-height: 1.65;
+      max-width: 520px;
+      margin-bottom: 26px;
+    }
+    .trade-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      max-width: 520px;
+    }
+    .t-stat {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .t-stat b { display: block; font-size: 18px; color: var(--gold); font-family: Georgia, serif; }
+    .t-stat span { font-size: 11px; color: #94a3b8; }
+
+    .trade-collage {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .trade-collage img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 1px solid rgba(200, 164, 92, 0.35);
+      box-shadow: 0 20px 45px rgba(0,0,0,0.65);
+    }
+    .trade-collage img:nth-child(2) { transform: translateY(18px); }
+
+    @media(max-width: 767px) {
+      .trade-hero { grid-template-columns: 1fr; padding: 38px 5vw; gap: 28px; text-align: center; }
+      .trade-stats { margin: 0 auto; }
+      .trade-collage img:nth-child(2) { transform: translateY(10px); }
+    }
+
+    /* Plantillas de Exportación y Envío a todo el Perú */
+    .trade-sec { padding: 54px 5vw; max-width: 1320px; margin: 0 auto; }
+    .trade-sec-head { text-align: center; margin-bottom: 36px; }
+    .trade-sec-head span { color: #34d399; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; font-weight: 700; display: block; margin-bottom: 8px; }
+    .trade-sec-head h2 { font: 400 clamp(24px, 3.5vw, 38px)/1.2 Georgia, serif; color: #fff; }
+    .trade-sec-head p { color: #94a3b8; font-size: 14px; max-width: 600px; margin: 10px auto 0; }
+
+    .trade-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 24px;
+    }
+    .t-card {
+      background: #13161f;
+      border: 1px solid #232836;
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    .t-card:hover {
+      transform: translateY(-6px);
+      border-color: #34d399;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.6);
+    }
+    .t-card-media {
+      position: relative;
+      aspect-ratio: 16/11;
+      overflow: hidden;
+      background: #090a0d;
+    }
+    .t-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .t-card:hover .t-card-media img { transform: scale(1.06); }
+    .t-card-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(10, 11, 14, 0.88);
+      border: 1px solid #34d399;
+      color: #34d399;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 11px;
+      border-radius: 20px;
+    }
+    .t-card-units {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: var(--gold);
+      color: #0c0c0e;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+    .t-card-body { padding: 20px; }
+    .t-card-route {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #34d399;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .t-card-body h3 { font: 400 20px Georgia, serif; color: #fff; margin-bottom: 8px; }
+    .t-card-body p { font-size: 13px; color: #94a3b8; line-height: 1.5; margin-bottom: 14px; }
+    .t-card-specs {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+      color: #cbd5e1;
+      border-top: 1px solid #232836;
+      padding-top: 12px;
+    }
+    .t-card-specs li::before { content: "✓ "; color: #34d399; font-weight: 700; }
+
+    .t-card-foot {
+      padding: 16px 20px 20px;
+      border-top: 1px solid #1e2330;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .t-price-box small { display: block; font-size: 10px; color: #94a3b8; text-transform: uppercase; }
+    .t-price-box b { font-size: 20px; color: var(--gold); }
+    .t-quote-btn {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 11px 16px;
+      border-radius: 24px;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .t-quote-btn:hover { background: var(--gold); color: #0c0c0e; }
+
+    /* =========================================================================
+       SECCIONES DE CATÁLOGO PRINCIPAL ISIRA (SIN GUINDA)
+       ========================================================================= */
+    .sec { padding: 44px 5vw; width: 100%; }
     .sec h2 { font: 400 26px Georgia, serif; text-align: center; margin-bottom: 28px; position: relative; color: var(--fg); }
     .sec h2::after { content: ""; display: block; width: 45px; height: 2px; background: var(--gold); margin: 12px auto 0; }
 
     @media(max-width: 767px) {
-      .sec { padding: 26px 4vw; }
-      .sec h2 { font-size: 20px; margin-bottom: 18px; }
+      .sec { padding: 28px 4vw; }
+      .sec h2 { font-size: 21px; margin-bottom: 18px; }
     }
 
     /* Categories Grid */
-    .cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: 100%; }
-    .cat { aspect-ratio: 4/5; background: var(--card); border-radius: 16px; position: relative; overflow: hidden; color: #fff; display: flex; align-items: flex-end; padding: 16px; letter-spacing: .1em; text-transform: uppercase; font-size: 11px; cursor: pointer; border: 0; transition: transform .3s, box-shadow .3s; }
-    .cat .ci { position: absolute; inset: 0; background-size: cover; background-position: center; transition: transform .5s; }
-    .cat::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, transparent 35%, #000000e6); }
+    .cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; width: 100%; }
+    .cat { aspect-ratio: 4/5; background: var(--card); border-radius: 16px; position: relative; overflow: hidden; color: #fff; display: flex; align-items: flex-end; padding: 18px; letter-spacing: 0.14em; text-transform: uppercase; font-size: 11px; cursor: pointer; border: 0; transition: transform 0.3s, box-shadow 0.3s; }
+    .cat .ci { position: absolute; inset: 0; background-size: cover; background-position: center; transition: transform 0.5s; }
+    .cat::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, transparent 40%, rgba(10,10,14,0.88)); }
     .cat span { position: relative; z-index: 2; font-weight: 700; text-shadow: 0 2px 6px rgba(0,0,0,0.6); text-align: left; }
-    .cat:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0,0,0,0.15); }
-    .cat:hover .ci { transform: scale(1.08); }
+    .cat:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(0,0,0,0.16); }
+    .cat:hover .ci { transform: scale(1.07); }
 
     @media(max-width: 767px) {
       .cats { grid-template-columns: repeat(3, 1fr); gap: 8px; }
-      .cat { padding: 10px 8px; font-size: 9px; border-radius: 12px; letter-spacing: .05em; }
+      .cat { padding: 10px 8px; font-size: 9px; border-radius: 12px; letter-spacing: 0.05em; }
     }
 
     /* Products Grid & Toolbar */
     .tools { display: flex; gap: 12px; justify-content: space-between; flex-wrap: wrap; margin-bottom: 24px; align-items: center; }
     .tools-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
-    .pill { padding: 6px 16px; border-radius: 20px; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; border: 1px solid var(--line); background: var(--soft); color: var(--mut); transition: all .2s; }
+    .filter-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill { padding: 7px 18px; border-radius: 24px; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; border: 1px solid var(--line); background: var(--soft); color: var(--mut); transition: all 0.2s; }
     .pill:hover { border-color: var(--gold); color: var(--fg); }
-    .pill.on { background: var(--acc); color: var(--bg); border-color: var(--acc); }
+    .pill.on { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+    body.dark-mode .pill.on { background: var(--gold); color: #0c0c0e; border-color: var(--gold); }
     select { background: var(--soft); color: var(--fg); border: 1px solid var(--line); padding: 8px 14px; font: inherit; font-size: 13px; border-radius: 20px; outline: 0; cursor: pointer; }
-    
-    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; width: 100%; }
-    .p { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px; position: relative; transition: all .3s cubic-bezier(0.2, 0.8, 0.2, 1); display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 4px 15px rgba(0,0,0,0.04); min-width: 0; user-select: none; }
-    .p:hover { transform: translateY(-6px); box-shadow: 0 16px 36px rgba(0,0,0,0.12); border-color: var(--gold); }
-    
+
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; width: 100%; }
+    .p { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px; position: relative; transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 4px 16px rgba(0,0,0,0.03); min-width: 0; user-select: none; }
+    .p:hover { transform: translateY(-6px); box-shadow: 0 18px 38px rgba(0,0,0,0.1); border-color: var(--gold); }
+
     .ph { aspect-ratio: 3/4; background: var(--soft); border-radius: 12px; overflow: hidden; position: relative; cursor: pointer; margin-bottom: 12px; }
-    .ph img.prod-img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease, filter .3s ease; display: block; }
-    .p:hover .ph img.prod-img { transform: scale(1.07); }
-    .ph::after { content: "Vista rápida"; position: absolute; left: 50%; bottom: 12px; transform: translate(-50%, 10px); background: rgba(255,255,255,0.92); color: #1a1216; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; padding: 6px 14px; border-radius: 20px; opacity: 0; transition: all .25s; pointer-events: none; white-space: nowrap; font-weight: 700; box-shadow: 0 4px 12px rgba(0,0,0,0.15); z-index: 3; }
+    .ph img.prod-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease, filter 0.3s ease; display: block; }
+    .p:hover .ph img.prod-img { transform: scale(1.06); }
+    .ph::after { content: "Vista rápida"; position: absolute; left: 50%; bottom: 12px; transform: translate(-50%, 10px); background: rgba(255,255,255,0.95); color: #111114; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; padding: 6px 14px; border-radius: 20px; opacity: 0; transition: all 0.25s; pointer-events: none; white-space: nowrap; font-weight: 700; box-shadow: 0 4px 12px rgba(0,0,0,0.12); z-index: 3; }
     .p:hover .ph::after { opacity: 1; transform: translate(-50%, 0); }
 
     /* ESTILOS PRODUCTO AGOTADO */
     .p.sold-out .ph img.prod-img,
-    .p.sold-out .gift-card-wrap {
-      filter: grayscale(85%) brightness(0.68);
-    }
-    .p.sold-out .ph::after {
-      display: none;
-    }
-    .sold-out-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 5;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(18, 9, 14, 0.35);
-      pointer-events: none;
-    }
-    .sold-out-badge {
-      background: rgba(26, 18, 22, 0.92);
-      color: #ffffff;
-      border: 1.5px solid var(--gold);
-      padding: 7px 16px;
-      border-radius: 24px;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.45);
-    }
-    .add.sold-out-btn {
-      background: var(--line);
-      color: var(--mut);
-      cursor: not-allowed;
-      opacity: 0.85;
-    }
-    .add.sold-out-btn:hover {
-      background: var(--line);
-      color: var(--mut);
-      transform: none;
-    }
+    .p.sold-out .gift-card-wrap { filter: grayscale(85%) brightness(0.68); }
+    .p.sold-out .ph::after { display: none; }
+    .sold-out-overlay { position: absolute; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; background: rgba(12, 12, 14, 0.4); pointer-events: none; }
+    .sold-out-badge { background: #111114; color: #ffffff; border: 1.5px solid var(--gold); padding: 7px 16px; border-radius: 24px; font-size: 11px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; box-shadow: 0 6px 20px rgba(0,0,0,0.45); }
+    .add.sold-out-btn { background: var(--line); color: var(--mut); cursor: not-allowed; opacity: 0.85; }
+    .add.sold-out-btn:hover { background: var(--line); color: var(--mut); transform: none; }
 
-    .gift-card-wrap { position: relative; width: 100%; height: 100%; overflow: hidden; background: #070b14; transition: filter .3s ease; }
-    .gift-card-wrap .gift-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+    .gift-card-wrap { position: relative; width: 100%; height: 100%; overflow: hidden; background: #070b14; transition: filter 0.3s ease; }
+    .gift-card-wrap .gift-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
     .p:hover .gift-card-wrap .gift-bg { transform: scale(1.07); }
     .gift-card-wrap .gift-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4, 8, 18, 0.55) 0%, rgba(4, 8, 18, 0.48) 50%, rgba(4, 8, 18, 0.78) 100%); }
     .gift-card-wrap .gift-overlay-svg { position: relative; z-index: 2; width: 100%; height: 100%; display: block; }
 
     .tags-wrap { position: absolute; top: 20px; left: 20px; z-index: 6; display: flex; flex-direction: column; gap: 5px; align-items: flex-start; pointer-events: none; }
-    .tag { background: linear-gradient(90deg, #8c1d3a, #c2185b); color: #fff; font-size: 9px; letter-spacing: .08em; padding: 3px 9px; border-radius: 20px; font-weight: 700; text-transform: uppercase; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
-    .tag.tag-sold { background: #1a1216; border: 1px solid var(--gold); color: var(--gold); }
+    .tag { background: #111114; color: var(--gold); border: 1px solid rgba(200,164,92,0.5); font-size: 9px; letter-spacing: 0.08em; padding: 3px 10px; border-radius: 20px; font-weight: 700; text-transform: uppercase; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+    .tag.tag-sold { background: #111114; border: 1px solid var(--gold); color: var(--gold); }
 
-    .heart { position: absolute; top: 20px; right: 20px; z-index: 6; font-size: 16px; background: #ffffff; color: #1a1216; border-radius: 50%; width: 32px; height: 32px; display: grid; place-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.12); transition: transform .2s, color .2s; }
+    .heart { position: absolute; top: 20px; right: 20px; z-index: 6; font-size: 16px; background: #ffffff; color: #111114; border-radius: 50%; width: 32px; height: 32px; display: grid; place-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.12); transition: transform 0.2s, color 0.2s; }
     .heart:hover { transform: scale(1.15); }
-    .heart.on { color: #c2185b; }
+    .heart.on { color: #e11d48; }
 
-    .p-cat { font-size: 10px; text-transform: uppercase; letter-spacing: .12em; color: var(--mut); font-weight: 600; margin-bottom: 2px; display: block; }
+    .p-cat { font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--mut); font-weight: 600; margin-bottom: 2px; display: block; }
     .p h3 { font: 500 15px/1.35 Georgia, serif; color: var(--fg); }
-    .p .pr { font-size: 16px; font-weight: 700; margin-top: 8px; color: var(--gold); display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
-    
-    .add { width: 100%; border-radius: 12px; background: var(--acc); color: var(--bg); border: 0; padding: 11px; margin-top: 14px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; transition: all .2s; }
-    .add:hover { background: var(--gold); color: #1a1216; transform: translateY(-1px); }
+    .p .pr { font-size: 16px; font-weight: 700; margin-top: 8px; color: var(--gold-dark); display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+    body.dark-mode .p .pr { color: var(--gold); }
+
+    .add { width: 100%; border-radius: 12px; background: var(--fg); color: var(--bg); border: 0; padding: 11px; margin-top: 14px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; transition: all 0.2s; }
+    .add:hover { background: var(--gold); color: #0c0c0e; transform: translateY(-1px); }
 
     @media(max-width: 767px) {
       .grid { gap: 10px; }
@@ -351,7 +645,7 @@
       .tags-wrap { top: 14px; left: 14px; gap: 3px; }
       .tag { font-size: 8px; padding: 2px 7px; }
       .heart { top: 14px; right: 14px; width: 28px; height: 28px; font-size: 14px; }
-      .sold-out-badge { padding: 5px 11px; font-size: 9px; letter-spacing: .12em; }
+      .sold-out-badge { padding: 5px 11px; font-size: 9px; letter-spacing: 0.12em; }
       .tools { margin-bottom: 16px; gap: 8px; }
       .pill { padding: 5px 12px; font-size: 10px; }
       select { font-size: 16px; padding: 6px 12px; }
@@ -364,21 +658,21 @@
     .review-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); display: flex; flex-direction: column; justify-content: space-between; }
     .review-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; }
     .review-author { font-weight: 700; font-size: 14px; color: var(--fg); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .verified-badge { font-size: 9px; background: rgba(37, 211, 102, 0.15); color: #1b9e4b; border: 1px solid rgba(37, 211, 102, 0.35); padding: 2px 7px; border-radius: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+    .verified-badge { font-size: 9px; background: rgba(16, 185, 129, 0.14); color: #059669; border: 1px solid rgba(16, 185, 129, 0.35); padding: 2px 7px; border-radius: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
     .review-stars { color: var(--gold); font-size: 14px; letter-spacing: 2px; flex-shrink: 0; }
-    .review-product { font-size: 11px; color: var(--gold); font-weight: 600; margin-bottom: 6px; }
+    .review-product { font-size: 11px; color: var(--gold-dark); font-weight: 600; margin-bottom: 6px; }
     .review-text { font-size: 13px; color: var(--mut); line-height: 1.5; margin-bottom: 12px; font-style: italic; }
     .review-date { font-size: 10px; color: var(--mut); opacity: 0.8; }
 
-    .review-form-box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 30px; box-shadow: 0 8px 25px rgba(0,0,0,0.05); }
+    .review-form-box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 30px; box-shadow: 0 8px 25px rgba(0,0,0,0.04); }
     .review-form-box h3 { font: 400 20px Georgia, serif; margin-bottom: 16px; color: var(--fg); text-align: center; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 14px; }
     @media(max-width: 600px) { .form-row { grid-template-columns: 1fr; gap: 0; margin-bottom: 0; } }
     .review-form-box input, .review-form-box select, .review-form-box textarea { width: 100%; border: 1px solid var(--line); background: var(--bg); color: var(--fg); padding: 12px 14px; border-radius: 10px; font-size: 13px; outline: none; transition: border-color 0.2s; font-family: inherit; margin-bottom: 14px; }
     .review-form-box input:focus, .review-form-box select:focus, .review-form-box textarea:focus { border-color: var(--gold); }
     .review-form-box textarea { resize: vertical; min-height: 90px; }
-    .submit-review-btn { background: var(--acc); color: var(--bg); border: none; width: 100%; padding: 14px; border-radius: 25px; font-weight: 700; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; transition: all .2s; }
-    .submit-review-btn:hover { background: var(--gold); color: #1a1216; }
+    .submit-review-btn { background: var(--fg); color: var(--bg); border: none; width: 100%; padding: 14px; border-radius: 25px; font-weight: 700; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; transition: all 0.2s; }
+    .submit-review-btn:hover { background: var(--gold); color: #0c0c0e; }
 
     @media(max-width: 767px) {
       .reviews-sec { padding: 30px 4vw; }
@@ -388,17 +682,17 @@
       .submit-review-btn { padding: 12px; font-size: 11px; }
     }
 
-    /* WhatsApp Group Sec - Video Fondo 2 */
-    .chan { position: relative; overflow: hidden; color: #fff; text-align: center; padding: 60px 5vw; border-radius: 20px; margin: 30px 5vw; box-shadow: 0 10px 30px rgba(0,0,0,0.15); }
+    /* WhatsApp Group Sec - Estética Obsidiana & Oro (Sin guinda) */
+    .chan { position: relative; overflow: hidden; color: #fff; text-align: center; padding: 60px 5vw; border-radius: 20px; margin: 30px 5vw; box-shadow: 0 14px 36px rgba(0,0,0,0.18); border: 1px solid rgba(200,164,92,0.3); }
     .chan-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; pointer-events: none; }
-    .chan-overlay { position: absolute; inset: 0; background: linear-gradient(120deg, rgba(42,21,32,0.85), rgba(90,42,64,0.7) 60%, rgba(140,74,98,0.85)); z-index: 1; pointer-events: none; }
+    .chan-overlay { position: absolute; inset: 0; background: linear-gradient(120deg, rgba(12, 12, 16, 0.88), rgba(24, 22, 28, 0.78) 60%, rgba(12, 12, 16, 0.88)); z-index: 1; pointer-events: none; }
     .chan-content { position: relative; z-index: 2; }
-    .chan .k { letter-spacing: .3em; color: var(--gold); font-size: 11px; font-weight: 700; margin-bottom: 10px; display: block; }
+    .chan .k { letter-spacing: 0.3em; color: var(--gold); font-size: 11px; font-weight: 700; margin-bottom: 10px; display: block; }
     .chan h2 { font: 400 clamp(22px, 4vw, 36px)/1.15 Georgia, serif; margin: 10px 0; text-shadow: 0 2px 10px rgba(0,0,0,0.5); }
-    .chan p { opacity: .9; max-width: 480px; margin: 0 auto 20px; font-size: 14px; text-shadow: 0 2px 8px rgba(0,0,0,0.5); }
+    .chan p { opacity: 0.9; max-width: 480px; margin: 0 auto 20px; font-size: 14px; color: #e2e0e5; }
     .chan ul { list-style: none; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 24px; }
-    .chan li { border: 1px solid rgba(255,255,255,0.4); padding: 4px 12px; border-radius: 30px; font-size: 11px; letter-spacing: .08em; backdrop-filter: blur(4px); }
-    .chan .wb { display: inline-flex; align-items: center; gap: 8px; background: #25d366; color: #fff; padding: 12px 26px; border-radius: 30px; font-weight: 700; text-decoration: none; box-shadow: 0 4px 16px rgba(37,211,102,0.4); transition: transform .2s; font-size: 13px; }
+    .chan li { border: 1px solid rgba(200,164,92,0.45); padding: 4px 14px; border-radius: 30px; font-size: 11px; letter-spacing: 0.08em; backdrop-filter: blur(4px); color: var(--gold); }
+    .chan .wb { display: inline-flex; align-items: center; gap: 8px; background: #25d366; color: #fff; padding: 12px 26px; border-radius: 30px; font-weight: 700; text-decoration: none; box-shadow: 0 4px 16px rgba(37,211,102,0.4); transition: transform 0.2s; font-size: 13px; }
     .chan .wb:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(37,211,102,0.6); }
 
     @media(max-width: 767px) {
@@ -409,8 +703,8 @@
 
     /* Footer */
     footer { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; padding: 40px 5vw; font-size: 12px; color: var(--mut); border-top: 1px solid var(--line); background: var(--soft); transition: background 0.3s; width: 100%; }
-    footer h4 { color: var(--fg); letter-spacing: .12em; font-size: 11px; margin-bottom: 10px; text-transform: uppercase; font-weight: 700; }
-    footer p { margin-bottom: 6px; cursor: pointer; transition: color .2s; }
+    footer h4 { color: var(--fg); letter-spacing: 0.12em; font-size: 11px; margin-bottom: 10px; text-transform: uppercase; font-weight: 700; }
+    footer p { margin-bottom: 6px; cursor: pointer; transition: color 0.2s; }
     footer p:hover { color: var(--gold); }
 
     @media(max-width: 767px) {
@@ -418,9 +712,9 @@
     }
 
     /* Drawer / Cart */
-    .ov { position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 100; display: none; backdrop-filter: blur(2px); }
+    .ov { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 100; display: none; backdrop-filter: blur(2px); }
     .ov.on { display: block; }
-    .drawer { position: fixed; top: 0; right: -100%; width: min(380px, 100%); height: 100%; background: var(--bg); color: var(--fg); z-index: 110; transition: right .3s ease, background 0.3s; display: flex; flex-direction: column; box-shadow: -5px 0 25px rgba(0,0,0,0.1); }
+    .drawer { position: fixed; top: 0; right: -100%; width: min(380px, 100%); height: 100%; background: var(--bg); color: var(--fg); z-index: 110; transition: right 0.3s ease, background 0.3s; display: flex; flex-direction: column; box-shadow: -5px 0 25px rgba(0,0,0,0.15); }
     .drawer.on { right: 0; }
     .dh { display: flex; justify-content: space-between; padding: 18px; border-bottom: 1px solid var(--line); font: 20px Georgia, serif; color: var(--fg); }
     .items { flex: 1; overflow-y: auto; padding: 16px; }
@@ -436,11 +730,11 @@
     }
     .cart-meta input:focus, .cart-meta select:focus { border-color: var(--gold); }
     .row { display: flex; justify-content: space-between; margin: 5px 0; font-size: 13px; }
-    .go { width: 100%; background: var(--acc); color: var(--bg); padding: 13px; letter-spacing: .12em; text-transform: uppercase; font-size: 12px; font-weight: 700; margin-top: 10px; border-radius: 25px; transition: all .2s; }
-    .go:hover { background: var(--gold); color: #1a1216; }
+    .go { width: 100%; background: var(--fg); color: var(--bg); padding: 13px; letter-spacing: 0.12em; text-transform: uppercase; font-size: 12px; font-weight: 700; margin-top: 10px; border-radius: 25px; transition: all 0.2s; }
+    .go:hover { background: var(--gold); color: #0c0c0e; }
 
     /* Quickview Modal & Post-Purchase Review Modal */
-    .qvw { position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 120; display: none; place-items: center; padding: 12px; backdrop-filter: blur(5px); }
+    .qvw { position: fixed; inset: 0; background: rgba(0,0,0,0.68); z-index: 120; display: none; place-items: center; padding: 12px; backdrop-filter: blur(5px); }
     .qvw.on { display: grid; }
     .qvb { background: var(--bg); color: var(--fg); max-width: 600px; width: 100%; max-height: 90vh; overflow-y: auto; display: grid; grid-template-columns: 1fr; gap: 16px; padding: 20px; position: relative; border-radius: 16px; box-shadow: 0 15px 40px rgba(0,0,0,0.25); border: 1px solid var(--line); }
     .qvb img.qv-main-img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 10px; }
@@ -459,12 +753,11 @@
       .grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px; }
       .qvb { grid-template-columns: 1fr 1fr; gap: 24px; padding: 24px; max-width: 720px; }
       footer { grid-template-columns: repeat(4, 1fr); }
-      .brand-img { height: 50px; width: 50px; }
-      .brand .nm { font-size: 24px; }
+      .brand-img { height: 42px; width: 42px; }
     }
 
     /* =========================================================================
-       BOTONES FLOTANTES REDISEÑADOS (LUJO GLASSMORPHISM + BORDE DORADO)
+       BOTONES FLOTANTES ESTÉTICA OBSIDIANA & CHAMPAGNE (DISPONIBLE EN AMBAS VISTAS)
        ========================================================================= */
     .floating-socials {
       position: fixed;
@@ -474,112 +767,89 @@
       flex-direction: column;
       align-items: center;
       gap: 10px;
-      z-index: 50;
+      z-index: 60;
       padding: 8px;
       border-radius: 36px;
-      background: rgba(24, 12, 19, 0.72);
+      background: rgba(14, 14, 18, 0.82);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(201, 162, 75, 0.35);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+      border: 1px solid rgba(200, 164, 92, 0.42);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
     }
 
     .fs-icon {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       display: grid;
       place-items: center;
-      color: #f7f1f4;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(201, 162, 75, 0.32);
+      color: #f4f4f6;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(200, 164, 92, 0.3);
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-      transition: all 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
+      transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
       text-decoration: none;
       cursor: pointer;
       position: relative;
     }
-    .fs-icon svg {
-      width: 19px;
-      height: 19px;
-      transition: transform 0.25s ease;
-    }
+    .fs-icon svg { width: 18px; height: 18px; transition: transform 0.25s ease; }
     .fs-icon:hover {
       transform: translateY(-2px) scale(1.08);
       border-color: var(--gold);
-      box-shadow: 0 6px 18px rgba(201, 162, 75, 0.4);
+      box-shadow: 0 6px 18px rgba(200, 164, 92, 0.4);
       color: #fff;
     }
-    .fs-icon:hover svg {
-      transform: scale(1.08);
-    }
 
-    /* Botón Principal IA ISIRA con logo IA isira.jpg */
     .fs-icon.ai {
-      width: 48px;
-      height: 48px;
+      width: 46px;
+      height: 46px;
       padding: 0;
       overflow: hidden;
       border: 2px solid var(--gold);
-      box-shadow: 0 0 18px rgba(201, 162, 75, 0.55);
+      box-shadow: 0 0 18px rgba(200, 164, 92, 0.55);
     }
-    .fs-icon.ai img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 50%;
-      display: block;
-    }
+    .fs-icon.ai img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
 
-    /* Hover con brillo de marca para cada red */
-    .fs-icon.ig:hover {
-      background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
-      border-color: transparent;
-    }
-    .fs-icon.tk:hover {
-      background: #000000;
-      border-color: #25f4ee;
-      box-shadow: -2px 0 10px rgba(37, 244, 238, 0.45), 2px 0 10px rgba(254, 44, 85, 0.45);
-    }
-    .fs-icon.wa {
-      background: linear-gradient(135deg, rgba(37, 211, 102, 0.22), rgba(18, 140, 126, 0.32));
-      border-color: rgba(37, 211, 102, 0.55);
-      color: #4ade80;
-    }
-    .fs-icon.wa:hover {
-      background: #25d366;
-      color: #fff;
-      border-color: #25d366;
-    }
+    .fs-icon.ig:hover { background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); border-color: transparent; }
+    .fs-icon.tk:hover { background: #000000; border-color: #25f4ee; }
+    .fs-icon.wa { background: rgba(37, 211, 102, 0.18); border-color: rgba(37, 211, 102, 0.55); color: #4ade80; }
+    .fs-icon.wa:hover { background: #25d366; color: #fff; border-color: #25d366; }
     .fs-icon.wa::after {
       content: "";
       position: absolute;
       inset: -3px;
       border-radius: 50%;
-      border: 1.5px solid rgba(37, 211, 102, 0.55);
+      border: 1.5px solid rgba(37, 211, 102, 0.5);
       animation: pl 2.4s infinite;
       pointer-events: none;
     }
-    @keyframes pl { 0% { transform: scale(1); opacity: .75; } 100% { transform: scale(1.42); opacity: 0; } }
+    @keyframes pl { 0% { transform: scale(1); opacity: 0.75; } 100% { transform: scale(1.42); opacity: 0; } }
 
     @media(max-width: 767px) {
       .floating-socials { right: 10px; bottom: 14px; gap: 8px; padding: 6px; }
       .fs-icon { width: 38px; height: 38px; }
       .fs-icon.ai { width: 42px; height: 42px; }
-      .fs-icon svg { width: 17px; height: 17px; }
+      .fs-icon svg { width: 16px; height: 16px; }
     }
 
     /* =========================================================================
-       PANEL / WIDGET CHAT ASISTENTE IA REDISEÑADO (SIN PUNTO VERDE)
+       PANEL CHAT ASISTENTE IA REDISEÑADO (OBSIDIANA & ORO - SIN GUINDA)
        ========================================================================= */
     .ai-chat-box {
-      position: fixed; right: 86px; bottom: 20px;
-      width: min(380px, calc(100vw - 24px));
-      background: var(--bg); color: var(--fg);
-      border: 1.5px solid var(--gold); border-radius: 24px;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.42);
-      z-index: 95; display: none; flex-direction: column; overflow: hidden;
-      animation: aiPopIn .25s cubic-bezier(0.2, 0.8, 0.2, 1);
+      position: fixed;
+      right: 84px;
+      bottom: 20px;
+      width: min(390px, calc(100vw - 24px));
+      background: var(--bg);
+      color: var(--fg);
+      border: 1.5px solid var(--gold);
+      border-radius: 24px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+      z-index: 95;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      animation: aiPopIn 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
     @keyframes aiPopIn {
       from { opacity: 0; transform: translateY(14px) scale(0.96); }
@@ -588,136 +858,115 @@
     .ai-chat-box.on { display: flex; }
 
     .ai-head {
-      background: linear-gradient(135deg, #1c0d15 0%, #3a1c2b 55%, #22101a 100%);
-      color: #fff; padding: 14px 16px;
-      display: flex; justify-content: space-between; align-items: center;
-      border-bottom: 1px solid rgba(201, 162, 75, 0.45);
+      background: linear-gradient(135deg, #0d0d10 0%, #1b1b22 100%);
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(200, 164, 92, 0.4);
     }
     .ai-head-profile { display: flex; align-items: center; gap: 11px; }
     .ai-head-avatar {
-      width: 40px; height: 40px; border-radius: 50%;
-      object-fit: cover; border: 1.5px solid var(--gold);
-      box-shadow: 0 3px 12px rgba(201, 162, 75, 0.35);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 3px 12px rgba(200, 164, 92, 0.35);
       flex-shrink: 0;
     }
     .ai-head-info { display: flex; flex-direction: column; line-height: 1.25; }
-    .ai-head-info b { font: 500 14px Georgia, serif; letter-spacing: .12em; color: var(--gold); text-transform: uppercase; }
-    .ai-head-sub { font-size: 10px; color: #e2d4dc; letter-spacing: .08em; text-transform: uppercase; margin-top: 2px; }
+    .ai-head-info b { font: 500 14px Georgia, serif; letter-spacing: 0.14em; color: var(--gold); text-transform: uppercase; }
+    .ai-head-sub { font-size: 10px; color: #a1a1aa; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 2px; }
 
     .ai-close-btn {
-      width: 30px; height: 30px; border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
       background: rgba(255,255,255,0.08);
-      color: #fff; font-size: 15px; display: grid; place-items: center;
-      transition: background .2s, color .2s;
+      color: #fff;
+      font-size: 15px;
+      display: grid;
+      place-items: center;
+      transition: background 0.2s, color 0.2s;
     }
-    .ai-close-btn:hover { background: var(--gold); color: #1a1216; }
+    .ai-close-btn:hover { background: var(--gold); color: #0c0c0e; }
 
     .ai-msgs {
-      padding: 15px; height: 300px; overflow-y: auto;
-      display: flex; flex-direction: column; gap: 11px; font-size: 13px;
-      background:
-        linear-gradient(180deg, rgba(250, 244, 247, 0.90), rgba(244, 234, 240, 0.94)),
-        url('gamoeeee.jpg') center/cover no-repeat;
+      padding: 16px;
+      height: 310px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 13.5px;
+      background: #f9f8fa;
     }
-    body.dark-mode .ai-msgs {
-      background:
-        linear-gradient(180deg, rgba(20, 11, 16, 0.90), rgba(16, 8, 13, 0.94)),
-        url('gamoeeee.jpg') center/cover no-repeat;
-    }
+    body.dark-mode .ai-msgs { background: #111115; }
 
     .ai-msg-row { display: flex; align-items: flex-end; gap: 8px; max-width: 90%; }
     .ai-msg-row.bot { align-self: flex-start; }
     .ai-msg-row.usr { align-self: flex-end; flex-direction: row-reverse; }
     .ai-mini-av { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; border: 1px solid var(--gold); flex-shrink: 0; }
 
-    .msg-bot, .msg-usr { padding: 10px 14px; border-radius: 16px; line-height: 1.48; box-shadow: 0 3px 10px rgba(0,0,0,0.08); word-wrap: break-word; }
-    .msg-bot { background: rgba(255, 255, 255, 0.97); border: 1px solid var(--line); color: #1a1216; border-bottom-left-radius: 4px; }
-    body.dark-mode .msg-bot { background: rgba(34, 21, 29, 0.96); color: #f3eef1; border-color: #3b2732; }
-    .msg-usr { background: linear-gradient(135deg, #3a2230, #593349); color: #fff; border: 1px solid rgba(201,162,75,0.3); border-bottom-right-radius: 4px; }
-    body.dark-mode .msg-usr { background: linear-gradient(135deg, #c9a24b, #a88332); color: #1a1216; font-weight: 500; }
+    .msg-bot, .msg-usr { padding: 11px 15px; border-radius: 18px; line-height: 1.5; box-shadow: 0 3px 10px rgba(0,0,0,0.05); word-wrap: break-word; }
+    .msg-bot { background: #ffffff; border: 1px solid var(--line); color: #111114; border-bottom-left-radius: 4px; }
+    body.dark-mode .msg-bot { background: #1a1a20; color: #f4f4f6; border-color: #2b2b34; }
+    .msg-usr { background: #111114; color: #ffffff; border: 1px solid rgba(200,164,92,0.35); border-bottom-right-radius: 4px; }
+    body.dark-mode .msg-usr { background: var(--gold); color: #0c0c0e; font-weight: 500; }
 
     .ai-typing { font-size: 11px; color: var(--mut); font-style: italic; padding: 6px 12px; }
 
     .ai-quick { display: flex; gap: 6px; padding: 9px 12px; overflow-x: auto; background: var(--bg); border-top: 1px solid var(--line); }
     .ai-quick::-webkit-scrollbar { display: none; }
-    .ai-quick button { font-size: 11px; padding: 6px 12px; border-radius: 16px; border: 1px solid var(--line); background: var(--soft); color: var(--fg); white-space: nowrap; flex-shrink: 0; transition: all .2s; font-weight: 500; }
-    .ai-quick button:hover { border-color: var(--gold); color: var(--gold); }
+    .ai-quick button { font-size: 11px; padding: 6px 12px; border-radius: 16px; border: 1px solid var(--line); background: var(--soft); color: var(--fg); white-space: nowrap; flex-shrink: 0; transition: all 0.2s; font-weight: 500; }
+    .ai-quick button:hover { border-color: var(--gold); color: var(--gold-dark); }
 
     .ai-input { display: flex; border-top: 1px solid var(--line); background: var(--bg); padding: 9px 10px; gap: 7px; align-items: center; }
-    .ai-input input { flex: 1; border: 1px solid var(--line); background: var(--soft); color: var(--fg); border-radius: 22px; padding: 9px 14px; font-size: 15px; outline: none; min-width: 0; transition: border-color .2s; }
+    .ai-input input { flex: 1; border: 1px solid var(--line); background: var(--soft); color: var(--fg); border-radius: 22px; padding: 9px 14px; font-size: 15px; outline: none; min-width: 0; transition: border-color 0.2s; }
     .ai-input input:focus { border-color: var(--gold); }
-    .ai-input button { background: linear-gradient(135deg, var(--gold), #b08935); color: #1a1216; font-weight: 700; font-size: 12px; padding: 9px 16px; border-radius: 22px; letter-spacing: .04em; transition: transform .15s; }
-    .ai-input button:hover { transform: scale(1.03); }
+    .ai-input button { background: #111114; color: var(--gold); border: 1px solid var(--gold); font-weight: 700; font-size: 12px; padding: 9px 16px; border-radius: 22px; letter-spacing: 0.04em; transition: all 0.2s; }
+    .ai-input button:hover { background: var(--gold); color: #0c0c0e; }
     .ai-input button:disabled { opacity: 0.6; cursor: wait; }
 
     @media(max-width: 767px) {
       .ai-chat-box { right: 12px; bottom: 74px; width: calc(100vw - 24px); }
-      .ai-msgs { height: 260px; }
+      .ai-msgs { height: 270px; }
     }
 
     /* Toast Notification */
-    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--acc); color: var(--bg); padding: 10px 20px; z-index: 300; display: none; border-radius: 30px; box-shadow: 0 4px 16px rgba(0,0,0,0.2); font-size: 12px; font-weight: 600; letter-spacing: .05em; text-align: center; max-width: 90vw; }
+    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #111114; color: var(--gold); border: 1px solid var(--gold); padding: 10px 20px; z-index: 300; display: none; border-radius: 30px; box-shadow: 0 4px 16px rgba(0,0,0,0.25); font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-align: center; max-width: 90vw; }
 
     /* =========================================================================
-       ESTILOS DEL PANEL ADMINISTRADOR SECRETO (CINDY1)
+       PANEL ADMINISTRADOR SECRETO (CINDY1 - ESTÉTICA OBSIDIANA & ORO)
        ========================================================================= */
     .admin-fab {
       position: fixed; left: 14px; bottom: 16px; z-index: 90;
-      background: linear-gradient(135deg, #2a1520, #c9a24b);
+      background: linear-gradient(135deg, #111114, #c8a45c);
       color: #fff; border: 1.5px solid #fff5;
       padding: 10px 16px; border-radius: 30px;
-      font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
       box-shadow: 0 8px 24px rgba(0,0,0,0.35);
       display: none; align-items: center; gap: 7px;
     }
     .admin-fab.show { display: inline-flex; }
 
-    .adm-ov {
-      position: fixed; inset: 0; background: rgba(12, 6, 10, 0.78);
-      z-index: 220; display: none; place-items: center; padding: 12px;
-      backdrop-filter: blur(6px);
-    }
+    .adm-ov { position: fixed; inset: 0; background: rgba(10, 10, 14, 0.82); z-index: 220; display: none; place-items: center; padding: 12px; backdrop-filter: blur(6px); }
     .adm-ov.on { display: grid; }
 
-    .adm-login-box {
-      background: var(--bg); color: var(--fg);
-      width: 100%; max-width: 390px; padding: 28px 24px;
-      border-radius: 20px; border: 1.5px solid var(--gold);
-      box-shadow: 0 25px 60px rgba(0,0,0,0.45); position: relative;
-    }
+    .adm-login-box { background: var(--bg); color: var(--fg); width: 100%; max-width: 390px; padding: 28px 24px; border-radius: 20px; border: 1.5px solid var(--gold); box-shadow: 0 25px 60px rgba(0,0,0,0.45); position: relative; }
     .adm-login-box h3 { font: 400 22px Georgia, serif; text-align: center; margin-bottom: 6px; }
     .adm-login-box p { font-size: 12px; color: var(--mut); text-align: center; margin-bottom: 18px; }
 
-    .adm-panel {
-      background: var(--bg); color: var(--fg);
-      width: 100%; max-width: 1020px; height: 92vh;
-      border-radius: 20px; border: 1.5px solid var(--gold);
-      box-shadow: 0 25px 70px rgba(0,0,0,0.5);
-      display: flex; flex-direction: column; overflow: hidden;
-    }
-    .adm-top {
-      background: linear-gradient(90deg, #2a1520, #4a2236);
-      color: #fff; padding: 14px 20px;
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-    }
-    .adm-top h3 { font: 400 18px Georgia, serif; color: var(--gold); letter-spacing: .05em; }
-    .adm-status {
-      font-size: 10px; padding: 3px 9px; border-radius: 20px;
-      background: rgba(255,255,255,0.14); color: #fff; font-weight: 700;
-    }
-    .adm-tabs {
-      display: flex; gap: 6px; padding: 10px 16px;
-      background: var(--soft); border-bottom: 1px solid var(--line);
-      overflow-x: auto; flex-shrink: 0;
-    }
+    .adm-panel { background: var(--bg); color: var(--fg); width: 100%; max-width: 1020px; height: 92vh; border-radius: 20px; border: 1.5px solid var(--gold); box-shadow: 0 25px 70px rgba(0,0,0,0.5); display: flex; flex-direction: column; overflow: hidden; }
+    .adm-top { background: linear-gradient(90deg, #0d0d10, #1f1f27); color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px solid rgba(200,164,92,0.35); }
+    .adm-top h3 { font: 400 18px Georgia, serif; color: var(--gold); letter-spacing: 0.05em; }
+    .adm-status { font-size: 10px; padding: 3px 9px; border-radius: 20px; background: rgba(255,255,255,0.12); color: #fff; font-weight: 700; }
+    .adm-tabs { display: flex; gap: 6px; padding: 10px 16px; background: var(--soft); border-bottom: 1px solid var(--line); overflow-x: auto; flex-shrink: 0; }
     .adm-tabs::-webkit-scrollbar { display: none; }
-    .adm-tab {
-      padding: 8px 14px; border-radius: 20px; font-size: 11px; font-weight: 700;
-      letter-spacing: .05em; text-transform: uppercase;
-      border: 1px solid var(--line); background: var(--bg); color: var(--mut);
-      white-space: nowrap; flex-shrink: 0; transition: all .2s;
-    }
-    .adm-tab.on { background: var(--acc); color: var(--bg); border-color: var(--acc); }
+    .adm-tab { padding: 8px 14px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; border: 1px solid var(--line); background: var(--bg); color: var(--mut); white-space: nowrap; flex-shrink: 0; transition: all 0.2s; }
+    .adm-tab.on { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 
     .adm-body { flex: 1; overflow-y: auto; padding: 20px; }
     .adm-sec { display: none; }
@@ -730,51 +979,26 @@
     }
 
     .adm-field { margin-bottom: 12px; }
-    .adm-field label { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--mut); margin-bottom: 5px; }
-    .adm-field input, .adm-field select, .adm-field textarea {
-      width: 100%; border: 1px solid var(--line); background: var(--soft);
-      color: var(--fg); padding: 10px 12px; border-radius: 10px;
-      font-size: 16px; outline: none; font-family: inherit;
-    }
+    .adm-field label { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--mut); margin-bottom: 5px; }
+    .adm-field input, .adm-field select, .adm-field textarea { width: 100%; border: 1px solid var(--line); background: var(--soft); color: var(--fg); padding: 10px 12px; border-radius: 10px; font-size: 16px; outline: none; font-family: inherit; }
     .adm-field input:focus, .adm-field select:focus, .adm-field textarea:focus { border-color: var(--gold); }
     .adm-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
-    .file-upload-btn {
-      display: flex; align-items: center; justify-content: center; gap: 8px;
-      width: 100%; padding: 11px 14px; border-radius: 12px;
-      border: 1.5px dashed var(--gold); background: rgba(201, 162, 75, 0.08);
-      color: var(--fg); font-size: 12px; font-weight: 700; cursor: pointer;
-      transition: all .2s; text-align: center;
-    }
-    .file-upload-btn:hover { background: rgba(201, 162, 75, 0.18); }
+    .file-upload-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 11px 14px; border-radius: 12px; border: 1.5px dashed var(--gold); background: rgba(200, 164, 92, 0.08); color: var(--fg); font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.2s; text-align: center; }
+    .file-upload-btn:hover { background: rgba(200, 164, 92, 0.18); }
 
-    .adm-btn {
-      background: var(--acc); color: var(--bg);
-      padding: 12px 20px; border-radius: 25px;
-      font-size: 11px; font-weight: 700; letter-spacing: .1em;
-      text-transform: uppercase; transition: all .2s; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    }
-    .adm-btn:hover { background: var(--gold); color: #1a1216; }
-    .adm-btn.gold { background: var(--gold); color: #1a1216; }
-    .adm-btn.danger { background: #b91c1c; color: #fff; padding: 7px 12px; font-size: 10px; }
+    .adm-btn { background: var(--fg); color: var(--bg); padding: 12px 20px; border-radius: 25px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; transition: all 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .adm-btn:hover { background: var(--gold); color: #0c0c0e; }
+    .adm-btn.gold { background: var(--gold); color: #0c0c0e; }
+    .adm-btn.danger { background: #dc2626; color: #fff; padding: 7px 12px; font-size: 10px; }
     .adm-btn.sm { padding: 7px 13px; font-size: 10px; }
 
-    .tpl-preview-wrap {
-      background: var(--soft); border: 1px solid var(--line);
-      border-radius: 18px; padding: 16px;
-    }
-    .tpl-preview-title {
-      font-size: 11px; font-weight: 700; text-transform: uppercase;
-      letter-spacing: .1em; color: var(--gold); text-align: center; margin-bottom: 12px;
-    }
+    .tpl-preview-wrap { background: var(--soft); border: 1px solid var(--line); border-radius: 18px; padding: 16px; }
+    .tpl-preview-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold-dark); text-align: center; margin-bottom: 12px; }
     .tpl-card-demo { max-width: 260px; margin: 0 auto; pointer-events: none; }
 
     .adm-prod-list { display: flex; flex-direction: column; gap: 12px; }
-    .adm-prod-item {
-      display: grid; grid-template-columns: 64px 1fr auto; gap: 12px;
-      align-items: center; background: var(--card);
-      border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px;
-    }
+    .adm-prod-item { display: grid; grid-template-columns: 64px 1fr auto; gap: 12px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; }
     .adm-prod-item img { width: 64px; height: 80px; object-fit: cover; border-radius: 8px; }
     .adm-prod-actions { display: flex; flex-direction: column; gap: 6px; }
     @media(max-width: 550px) {
@@ -782,72 +1006,45 @@
       .adm-prod-actions { grid-column: 1 / -1; flex-direction: row; justify-content: flex-end; }
     }
 
-    .adm-card-box {
-      background: var(--card); border: 1px solid var(--line);
-      border-radius: 16px; padding: 16px; margin-bottom: 16px;
-    }
-    .adm-card-box h4 {
-      font: 400 17px Georgia, serif; color: var(--gold);
-      margin-bottom: 12px; border-bottom: 1px solid var(--line); padding-bottom: 8px;
-    }
+    .adm-card-box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-bottom: 16px; }
+    .adm-card-box h4 { font: 400 17px Georgia, serif; color: var(--gold-dark); margin-bottom: 12px; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
     .img-mini-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
     .img-mini-row img { width: 54px; height: 54px; object-fit: cover; border-radius: 10px; border: 1px solid var(--gold); flex-shrink: 0; }
   </style>
 </head>
 <body>
 
-<!-- BARRA SUPERIOR DOBLE ESTILO MARCA: ISIRA | ISIRA TRADE -->
-<div class="brand-utility-bar">
-  <div class="brand-tabs">
-    <button class="brand-tab isira-main active" id="tabIsiraMain" onclick="setBrandDivision('ISIRA')">ISIRA</button>
-    <button class="brand-tab isira-trade" id="tabIsiraTrade" onclick="setBrandDivision('TRADE')">ISIRA TRADE</button>
-  </div>
-  <div class="utility-icons">
-    <button class="util-ic" title="Sets de Regalo" onclick="filterCat('Sets de regalo')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M12 14.5s-3-1.9-3.7-3.8a2.1 2.1 0 0 1 3.7-2 2.1 2.1 0 0 1 3.7 2c-.7 1.9-3.7 3.8-3.7 3.8z"/></svg>
-    </button>
-    <button class="util-ic" title="Acceso / Cuenta" onclick="openAccountOrAdmin()">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
-    </button>
-    <button class="util-ic" title="Favoritos" onclick="toggleFavFilter()">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.7-9.2-9.4A5.3 5.3 0 0 1 12 6.2a5.3 5.3 0 0 1 9.2 4.9c-1.7 4.7-9.2 9.4-9.2 9.4z"/></svg>
-    </button>
-    <button class="util-ic" title="Bolsa de Compras" onclick="toggleCart(true)">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
-    </button>
-  </div>
-</div>
-
-<!-- Franja informativa al seleccionar ISIRA TRADE -->
-<div class="trade-banner" id="tradeBanner">
-  <div><b>✦ ISIRA TRADE</b> — Distribución por volumen, lotes comerciales y envíos internacionales directos.</div>
-  <button class="trade-cta" onclick="openTradeQuoteWhatsApp()">Cotizar Lote / Exportación</button>
-</div>
-
+<!-- HEADER ÚNICO UNIFICADO (SIN DUPLICADOS) -->
 <header>
-  <div class="top">
-    <!-- Logo (5 toques abre el Panel Secreto de Cindy) -->
-    <a class="brand" id="secretBrandTrigger" onclick="handleBrandTap(event)" title="ISIRA">
-      <img src="isidora.jpg" alt="Logo ISIRA" class="brand-img" id="headerLogoImg">
-      <span class="nm" id="headerBrandTitle">ISIRA</span>
-    </a>
-    <div class="right">
-      <div class="search">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  <div class="header-main">
+    <div class="header-left">
+      <a class="brand" id="secretBrandTrigger" onclick="handleBrandTap(event)" title="ISIRA">
+        <img src="isidora.jpg" alt="Logo ISIRA" class="brand-img" id="headerLogoImg">
+      </a>
+      <div class="division-switcher">
+        <button class="div-tab main-brand active" id="tabIsiraMain" onclick="setBrandDivision('ISIRA')">ISIRA</button>
+        <button class="div-tab trade-brand" id="tabIsiraTrade" onclick="setBrandDivision('TRADE')">ISIRA TRADE</button>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div class="search" id="headerSearchWrap">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input id="q" placeholder="Buscar..." oninput="render()">
       </div>
-      <!-- Selector de Moneda (Soles / Dólares) -->
       <button class="curr-btn" id="currencyBtn" title="Cambiar moneda (Soles / Dólares)" onclick="toggleCurrency()">S/. PEN</button>
-      <!-- Botón Modo Noche -->
       <button class="ic" id="darkModeBtn" title="Cambiar Modo Noche/Día" onclick="toggleDarkMode()">
-        <svg id="moonIcon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        <svg id="moonIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      </button>
+      <button class="ic" title="Acceso Propietaria" onclick="openAccountOrAdmin()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
       </button>
       <button class="ic" title="Favoritos" onclick="toggleFavFilter()">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.7-9.2-9.4A5.3 5.3 0 0 1 12 6.2a5.3 5.3 0 0 1 9.2 4.9c-1.7 4.7-9.2 9.4-9.2 9.4z"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.7-9.2-9.4A5.3 5.3 0 0 1 12 6.2a5.3 5.3 0 0 1 9.2 4.9c-1.7 4.7-9.2 9.4-9.2 9.4z"/></svg>
         <span class="badge" id="fc">0</span>
       </button>
-      <button class="ic" title="Carrito" onclick="toggleCart(true)">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      <button class="ic" title="Bolsa de Compras" onclick="toggleCart(true)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
         <span class="badge" id="cc">0</span>
       </button>
     </div>
@@ -855,110 +1052,148 @@
   <nav id="nav"></nav>
 </header>
 
-<!-- Banner Hero con Video Fondo 1 (VICOTRIAAA7.mp4) -->
-<section class="hero" id="hero">
-  <video autoplay muted loop playsinline webkit-playsinline class="hero-vid">
-    <source src="VICOTRIAAA7.mp4" type="video/mp4">
-  </video>
-  <div class="hero-overlay"></div>
+<!-- =========================================================================
+     VISTA 1: TIENDA PRINCIPAL ISIRA (PERFUMERÍA DE LUJO)
+     ========================================================================= -->
+<main id="isiraRetailView">
+  <!-- Banner Hero con Video Fondo 1 (VICOTRIAAA7.mp4) -->
+  <section class="hero" id="hero">
+    <video autoplay muted loop playsinline webkit-playsinline class="hero-vid">
+      <source src="VICOTRIAAA7.mp4" type="video/mp4">
+    </video>
+    <div class="hero-overlay"></div>
 
-  <button class="ha l" aria-label="Anterior" onclick="prevHero()">‹</button>
-  <button class="ha r" aria-label="Siguiente" onclick="nextHero()">›</button>
-  <div class="hc">
-    <h1 id="ht">Sets de Regalo Premium</h1>
-    <p id="hp">El detalle perfecto para ocasiones inolvidables envuelto en lujo.</p>
-    <a class="btn" href="#tienda" id="hb">Ver Regalos</a>
-  </div>
-  <div class="hp2" id="hprod">
-    <img id="heroImg" src="victoria2.jpg" alt="Destacado">
-  </div>
-  <div class="dots" id="dots"></div>
-</section>
-
-<section class="sec">
-  <h2>Compra por categoría</h2>
-  <div class="cats" id="cats"></div>
-</section>
-
-<section class="sec" id="tienda">
-  <h2 id="stitle">Todos los Productos</h2>
-
-  <div class="tools">
-    <div class="tools-left">
-      <div class="filter-pills" id="filterPills"></div>
-      <span id="count" style="color:var(--mut); font-size:13px;">Cargando...</span>
+    <button class="ha l" aria-label="Anterior" onclick="prevHero()">‹</button>
+    <button class="ha r" aria-label="Siguiente" onclick="nextHero()">›</button>
+    <div class="hc">
+      <span class="hero-kicker">COLECCIÓN EXCLUSIVA ISIRA</span>
+      <h1 id="ht">El Arte de la Fragancia</h1>
+      <p id="hp">Notas exclusivas creadas para perdurar y destacar tu presencia.</p>
+      <a class="btn" href="#tienda" id="hb">Ver Colección</a>
     </div>
-    <select id="sort" onchange="render()">
-      <option value="">Ordenar por</option>
-      <option value="a">Precio: menor a mayor</option>
-      <option value="d">Precio: mayor a menor</option>
-      <option value="n">Nombre (A - Z)</option>
-    </select>
-  </div>
-  <div class="grid" id="grid"></div>
-</section>
+    <div class="hp2" id="hprod">
+      <img id="heroImg" src="victoria2.jpg" alt="Destacado">
+    </div>
+    <div class="dots" id="dots"></div>
+  </section>
 
-<!-- SECCIÓN DE OPINIONES DE CLIENTES -->
-<section class="reviews-sec" id="opiniones">
-  <div class="reviews-container">
-    <h2>Opiniones de nuestros clientes</h2>
-    <p style="text-align:center; color:var(--mut); font-size:13px; margin-bottom:30px;">Reseñas reales verificadas de quienes completaron su compra en ISIRA.</p>
+  <section class="sec">
+    <h2>Compra por categoría</h2>
+    <div class="cats" id="cats"></div>
+  </section>
+
+  <section class="sec" id="tienda">
+    <h2 id="stitle">Todos los Productos</h2>
+
+    <div class="tools">
+      <div class="tools-left">
+        <div class="filter-pills" id="filterPills"></div>
+        <span id="count" style="color:var(--mut); font-size:13px;">Cargando...</span>
+      </div>
+      <select id="sort" onchange="render()">
+        <option value="">Ordenar por</option>
+        <option value="a">Precio: menor a mayor</option>
+        <option value="d">Precio: mayor a menor</option>
+        <option value="n">Nombre (A - Z)</option>
+      </select>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- SECCIÓN DE OPINIONES DE CLIENTES -->
+  <section class="reviews-sec" id="opiniones">
+    <div class="reviews-container">
+      <h2>Opiniones de nuestros clientes</h2>
+      <p style="text-align:center; color:var(--mut); font-size:13px; margin-bottom:30px;">Reseñas reales verificadas de quienes completaron su compra en ISIRA.</p>
+      
+      <div class="reviews-grid" id="reviewsGrid"></div>
+
+      <div class="review-form-box">
+        <h3>Comparte tu experiencia</h3>
+        <form id="reviewForm" onsubmit="handleReviewSubmit(event)">
+          <div class="form-row">
+            <input type="text" id="reviewName" placeholder="Tu Nombre *" required>
+            <select id="reviewRating" required>
+              <option value="5">★★★★★ (5/5 - ¡Excelente!)</option>
+              <option value="4">★★★★☆ (4/5 - Muy bueno)</option>
+              <option value="3">★★★☆☆ (3/5 - Bueno)</option>
+              <option value="2">★★☆☆☆ (2/5 - Regular)</option>
+              <option value="1">★☆☆☆☆ (1/5 - Malo)</option>
+            </select>
+          </div>
+          <textarea id="reviewComment" placeholder="Cuéntanos cómo fue tu experiencia con tu compra... *" required></textarea>
+          <button type="submit" class="submit-review-btn">Publicar Opinión</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMUNIDAD ISIRA con Video Fondo 2 (pene.mp4) -->
+  <section class="chan">
+    <video autoplay muted loop playsinline webkit-playsinline class="chan-vid">
+      <source src="pene.mp4" type="video/mp4">
+    </video>
+    <div class="chan-overlay"></div>
     
-    <!-- Listado de reseñas -->
-    <div class="reviews-grid" id="reviewsGrid"></div>
+    <div class="chan-content">
+      <span class="k">COMUNIDAD ISIRA</span>
+      <h2>Únete a nuestro grupo oficial de WhatsApp</h2>
+      <p>Accede a ofertas privadas y lanzamientos anticipados.</p>
+      <ul>
+        <li>✦ Lanzamientos VIP</li>
+        <li>✦ Descuentos Únicos</li>
+      </ul>
+      <a class="wb" href="https://chat.whatsapp.com/DRZ7OgROlmn7fprNIMhRSX" target="_blank">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.2.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg>
+        Unirme al Grupo
+      </a>
+    </div>
+  </section>
+</main>
 
-    <!-- Formulario para dejar opinión -->
-    <div class="review-form-box">
-      <h3>Comparte tu experiencia</h3>
-      <form id="reviewForm" onsubmit="handleReviewSubmit(event)">
-        <div class="form-row">
-          <input type="text" id="reviewName" placeholder="Tu Nombre *" required>
-          <select id="reviewRating" required>
-            <option value="5">★★★★★ (5/5 - ¡Excelente!)</option>
-            <option value="4">★★★★☆ (4/5 - Muy bueno)</option>
-            <option value="3">★★★☆☆ (3/5 - Bueno)</option>
-            <option value="2">★★☆☆☆ (2/5 - Regular)</option>
-            <option value="1">★☆☆☆☆ (1/5 - Malo)</option>
-          </select>
-        </div>
-        <textarea id="reviewComment" placeholder="Cuéntanos cómo fue tu experiencia con tu compra... *" required></textarea>
-        <button type="submit" class="submit-review-btn">Publicar Opinión</button>
-      </form>
+<!-- =========================================================================
+     VISTA 2: ISIRA TRADE (NUEVA SECCIÓN EXPORTACIÓN & ENVÍOS A TODO EL PERÚ)
+     ========================================================================= -->
+<section class="trade-view" id="isiraTradeView">
+  <div class="trade-hero">
+    <img src="victoriasecret.jpg" alt="ISIRA TRADE Exportación" class="trade-hero-bg">
+    <div class="trade-hero-content">
+      <div class="trade-pill-badge">✦ DIVISIÓN COMERCIAL • TODO EL PERÚ & EXPORTACIÓN</div>
+      <h1>ISIRA <span>TRADE</span><br>Distribución & Lotes</h1>
+      <p>Abastece tu tienda, boutique o emprendimiento en las 24 regiones del Perú y mercados internacionales con fragancias de alta rotación, empaque sellado y márgenes preferenciales de fábrica.</p>
+      <div class="trade-stats">
+        <div class="t-stat"><b>24 Regiones</b><span>Envíos Shalom, Olva & Aéreo</span></div>
+        <div class="t-stat"><b>Hasta 45%</b><span>Margen para distribuidores</span></div>
+        <div class="t-stat"><b>24 - 48h</b><span>Despacho embalado seguro</span></div>
+      </div>
+    </div>
+    <div class="trade-collage">
+      <img src="4foto.jpg" alt="Lotes ISIRA">
+      <img src="vicotir4.jpg" alt="Exportación ISIRA">
     </div>
   </div>
-</section>
 
-<!-- COMUNIDAD ISIRA con Video Fondo 2 (pene.mp4) -->
-<section class="chan">
-  <video autoplay muted loop playsinline webkit-playsinline class="chan-vid">
-    <source src="pene.mp4" type="video/mp4">
-  </video>
-  <div class="chan-overlay"></div>
-  
-  <div class="chan-content">
-    <span class="k">COMUNIDAD ISIRA</span>
-    <h2>Únete a nuestro grupo oficial de WhatsApp</h2>
-    <p>Accede a ofertas privadas y lanzamientos anticipados.</p>
-    <ul>
-      <li>✦ Lanzamientos VIP</li>
-      <li>✦ Descuentos Únicos</li>
-    </ul>
-    <a class="wb" href="https://chat.whatsapp.com/DRZ7OgROlmn7fprNIMhRSX" target="_blank">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.2.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg>
-      Unirme al Grupo
-    </a>
+  <div class="trade-sec">
+    <div class="trade-sec-head">
+      <span>PLANTILLAS DE PEDIDOS POR VOLUMEN</span>
+      <h2>Packs de Distribución y Exportación</h2>
+      <p>Selecciona la plantilla que mejor se adapte a tu negocio en Lima, provincias del Perú o envío internacional y cotiza directamente con un clic.</p>
+    </div>
+
+    <div class="trade-grid" id="tradeTemplatesGrid"></div>
   </div>
 </section>
 
 <footer>
   <div>
     <h4>ISIRA</h4>
-    <p onclick="filterCat('Todos')">Catálogo Completo</p>
-    <p onclick="filterCat('Perfumes')">Perfumes</p>
+    <p onclick="setBrandDivision('ISIRA'); filterCat('Todos')">Catálogo Principal</p>
+    <p onclick="setBrandDivision('ISIRA'); filterCat('Perfumes')">Perfumes</p>
+    <p onclick="setBrandDivision('TRADE')">ISIRA TRADE (Envíos Perú)</p>
   </div>
   <div>
     <h4>Ayuda</h4>
-    <p onclick="document.getElementById('opiniones').scrollIntoView({behavior:'smooth'})">Opiniones</p>
+    <p onclick="setBrandDivision('ISIRA'); document.getElementById('opiniones').scrollIntoView({behavior:'smooth'})">Opiniones</p>
     <p onclick="openWhatsAppContact(event)">Contacto</p>
   </div>
   <div>
@@ -991,7 +1226,7 @@
         <option value="Contra entrega (Lima)">Contra entrega (Lima)</option>
       </select>
     </div>
-    <div class="row" style="font-size:16px; font-weight:700; color:var(--gold);"><span>Total</span><span id="tot">S/. 0.00</span></div>
+    <div class="row" style="font-size:16px; font-weight:700; color:var(--gold-dark);"><span>Total</span><span id="tot">S/. 0.00</span></div>
     <button class="go" onclick="checkout()">Finalizar pedido por WhatsApp</button>
   </div>
 </aside>
@@ -1011,7 +1246,7 @@
     <button class="qvx" onclick="closePostPurchaseModal()">✕</button>
     <div style="text-align:center; font-size:28px; margin-bottom:6px;">✨</div>
     <h3>¡Gracias por tu pedido!</h3>
-    <p>Código de pedido: <b id="generatedOrderCode" style="color:var(--gold);"></b>. Cuéntanos tu experiencia con <b id="purchasedSummary" style="color:var(--fg);">tu compra</b> para publicarla.</p>
+    <p>Código de pedido: <b id="generatedOrderCode" style="color:var(--gold-dark);"></b>. Cuéntanos tu experiencia con <b id="purchasedSummary" style="color:var(--fg);">tu compra</b> para publicarla.</p>
     <form onsubmit="handlePostPurchaseReview(event)">
       <input type="text" id="ppName" placeholder="Tu Nombre *" required>
       <select id="ppRating" required>
@@ -1027,14 +1262,14 @@
   </div>
 </div>
 
-<!-- PANEL / WIDGET DE CHAT ASISTENTE IA REDISEÑADO (SIN PUNTO VERDE) -->
+<!-- PANEL / WIDGET DE CHAT ASISTENTE IA REDISEÑADO (OBSIDIANA & ORO) -->
 <div class="ai-chat-box" id="aiChatBox">
   <div class="ai-head">
     <div class="ai-head-profile">
       <img src="IA isira.jpg" alt="Asistente ISIRA" class="ai-head-avatar">
       <div class="ai-head-info">
         <b>✦ ISIRA AI</b>
-        <span class="ai-head-sub">Asistente Virtual & Perfumería</span>
+        <span class="ai-head-sub">Asistente Inteligente & Fragancias</span>
       </div>
     </div>
     <button class="ai-close-btn" onclick="toggleAIChat()" aria-label="Cerrar chat">✕</button>
@@ -1042,22 +1277,22 @@
   <div class="ai-msgs" id="aiMsgs">
     <div class="ai-msg-row bot">
       <img src="IA isira.jpg" alt="IA ISIRA" class="ai-mini-av">
-      <div class="msg-bot">¡Hola! Soy <b>ISIRA AI</b> ✨. Puedes preguntarme sobre lo que quieras: conversar conmigo, pedirme consejos o descubrir el perfume perfecto de nuestra colección. ¿En qué te ayudo hoy?</div>
+      <div class="msg-bot">¡Hola! Soy <b>ISIRA AI</b> ✨. Estoy aquí para charlar contigo sobre cualquier tema, resolver tus dudas, ayudarte a elegir un perfume o cotizar lotes de exportación en <b>ISIRA TRADE</b>. ¿Cómo estás hoy?</div>
     </div>
   </div>
   <div class="ai-quick">
-    <button onclick="sendQuickAI('¿Qué IA eres y cómo funcionas?')">✦ ¿Quién eres?</button>
-    <button onclick="sendQuickAI('Recomiéndame un perfume dulce y elegante')">✨ Perfume dulce</button>
-    <button onclick="sendQuickAI('Busco un perfume intenso para la noche')">🌙 Aroma intenso</button>
-    <button onclick="sendQuickAI('¿Cómo son los envíos y pagos?')">📦 Envíos y pagos</button>
+    <button onclick="sendQuickAI('¿Qué IA eres?')">✦ ¿Quién eres?</button>
+    <button onclick="sendQuickAI('Recomiéndame un perfume dulce')">✨ Perfume dulce</button>
+    <button onclick="sendQuickAI('Quiero ver lotes para todo el Perú')">📦 Envíos Perú</button>
+    <button onclick="sendQuickAI('¿Cómo son los pagos y entregas?')">💳 Pagos y envíos</button>
   </div>
   <form class="ai-input" onsubmit="handleAIChat(event)">
-    <input type="text" id="aiUserInput" placeholder="Escríbeme cualquier consulta..." autocomplete="off">
+    <input type="text" id="aiUserInput" placeholder="Pregúntame lo que quieras..." autocomplete="off">
     <button type="submit" id="aiSendBtn">Enviar</button>
   </form>
 </div>
 
-<!-- REDES SOCIALES FLOTANTES REDISEÑADAS -->
+<!-- REDES SOCIALES + IA FLOTANTES (DISPONIBLES EN ISIRA Y EN ISIRA TRADE) -->
 <div class="floating-socials">
   <button class="fs-icon ai" onclick="toggleAIChat()" aria-label="Asistente Virtual ISIRA" title="ISIRA AI">
     <img src="IA isira.jpg" alt="Asistente IA ISIRA">
@@ -1116,15 +1351,14 @@
     </div>
 
     <div class="adm-body">
-      <!-- TAB 1: AGREGAR PRODUCTO CON PLANTILLA VISUAL EN VIVO -->
       <div class="adm-sec on" id="tabAdd">
         <div class="adm-grid-2">
           <div>
-            <h4 style="font: 400 18px Georgia, serif; margin-bottom:14px; color:var(--gold);" id="formProdHeading">Crear Nuevo Producto en el Catálogo</h4>
+            <h4 style="font: 400 18px Georgia, serif; margin-bottom:14px; color:var(--gold-dark);" id="formProdHeading">Crear Nuevo Producto en el Catálogo</h4>
             <input type="hidden" id="editProdId" value="">
 
             <div class="adm-field">
-              <label>1. Foto del Producto (Sube desde tu galería o pega nombre/URL)</label>
+              <label>1. Foto del Producto</label>
               <label class="file-upload-btn" style="margin-bottom:8px;">
                 📸 Seleccionar foto desde galería / cámara
                 <input type="file" accept="image/*" style="display:none;" onchange="handleProductPhotoUpload(event)">
@@ -1171,21 +1405,18 @@
           <div class="tpl-preview-wrap">
             <div class="tpl-preview-title">👁️ Vista Previa de Plantilla</div>
             <div class="tpl-card-demo" id="templatePreviewContainer"></div>
-            <p style="font-size:11px; color:var(--mut); text-align:center; margin-top:12px;">Así es exactamente como tus clientes verán este producto en el catálogo.</p>
           </div>
         </div>
       </div>
 
-      <!-- TAB 2: EDITAR / ELIMINAR CATÁLOGO -->
       <div class="adm-sec" id="tabCatalog">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
-          <h4 style="font: 400 18px Georgia, serif; color:var(--gold);">Productos Activos en Tienda (<span id="admProdCount">0</span>)</h4>
+          <h4 style="font: 400 18px Georgia, serif; color:var(--gold-dark);">Productos Activos en Tienda (<span id="admProdCount">0</span>)</h4>
           <button type="button" class="adm-btn sm" onclick="restoreDefaultCatalog()">↺ Restaurar catálogo original</button>
         </div>
         <div class="adm-prod-list" id="admProdList"></div>
       </div>
 
-      <!-- TAB 3: EDITAR IMÁGENES Y TEXTOS DE TODA LA WEB -->
       <div class="adm-sec" id="tabSite">
         <div class="adm-card-box">
           <h4>1. Contacto WhatsApp</h4>
@@ -1221,13 +1452,9 @@
         <button type="button" class="adm-btn gold" style="width:100%;" onclick="saveSiteSettingsFromAdmin()">💾 Guardar Todos los Cambios de la Web</button>
       </div>
 
-      <!-- TAB 4: NUBE FIREBASE Y RESPALDO -->
       <div class="adm-sec" id="tabCloud">
         <div class="adm-card-box">
-          <h4>☁️ Sincronización en la Nube (Para que todos los clientes vean tus cambios)</h4>
-          <p style="font-size:13px; color:var(--mut); line-height:1.6; margin-bottom:14px;">
-            Cada vez que presiones 6 veces sobre un producto para marcarlo como <b>Agotado</b> o edites el catálogo, se sincroniza automáticamente con Firebase para todos los dispositivos.
-          </p>
+          <h4>☁️ Sincronización en la Nube Firebase</h4>
           <div class="adm-field">
             <label>URL de Firebase Realtime Database</label>
             <input type="url" id="firebaseUrlInput" placeholder="https://tu-proyecto-default-rtdb.firebaseio.com">
@@ -1240,9 +1467,6 @@
 
         <div class="adm-card-box">
           <h4>📥 Respaldo Directo del Archivo HTML</h4>
-          <p style="font-size:12px; color:var(--mut); margin-bottom:12px;">
-            Descarga una copia completa de tu página con todos los productos y fotos actuales ya guardados dentro del código.
-          </p>
           <button type="button" class="adm-btn" onclick="downloadUpdatedHTML()">⬇️ Descargar index.html actualizado</button>
         </div>
 
@@ -1257,19 +1481,85 @@
 <div class="toast" id="toast"></div>
 
 <script>
-/* ===== CONFIGURACIÓN DE IA (PERSONALIDAD LIBRE + ASESORA ISIRA) ===== */
+/* ===== CONFIGURACIÓN DE IA ===== */
 const GEMINI_API_KEY = "AQ.Ab8RN6J3rezNOeYlBt3KSEyiX44bevDBQfXn7gaIn5q1hc8vTw";
 const GEMINI_MODEL = "gemini-2.5-flash";
 const AI_AVATAR_IMG = "IA isira.jpg";
 let aiChatHistory = [];
 let aiReplyCounter = 0;
 
-/* ===== CREDENCIALES Y CLAVES DE ALMACENAMIENTO ===== */
-const ADMIN_CREDS = {
-  user: "Cindy1",
-  pass: "ingeneriademinas"
-};
+/* ===== PLANTILLAS DE EXPORTACIÓN Y ENVÍOS A TODO EL PERÚ (ISIRA TRADE) ===== */
+const TRADE_TEMPLATES = [
+  {
+    id: "TR-01",
+    badge: "Envíos Todo el Perú",
+    units: "12 Unidades",
+    route: "Lima & Provincias • Shalom / Olva",
+    title: "Pack Emprendedor Inicial",
+    desc: "Caja surtida con nuestras 12 fragancias más vendidas listas para reventa inmediata en boutique o redes sociales.",
+    img: "prodcuto1.jpeg",
+    pricePen: 480,
+    specs: ["S/. 40.00 por unidad (Precio tienda S/. 59)", "Frascos sellados en caja de lujo", "Envío asegurado a las 24 regiones"]
+  },
+  {
+    id: "TR-02",
+    badge: "Más Solicitado",
+    units: "24 Unidades",
+    route: "Distribución Regional • Perú",
+    title: "Lote Boutique Norte & Sur",
+    desc: "Surtido equilibrado de aromas dulces, florales y amaderados de alta rotación para tiendas físicas y distribuidores.",
+    img: "4foto.jpg",
+    pricePen: 888,
+    specs: ["S/. 37.00 por unidad", "Incluye bolsas de regalo ISIRA", "Catálogo digital sin marca de agua"]
+  },
+  {
+    id: "TR-03",
+    badge: "Alta Rentabilidad",
+    units: "50 Unidades",
+    route: "Mayorista Nacional • Carga Aérea / Terrestre",
+    title: "Caja Mayorista Élite Perú",
+    desc: "Abastecimiento completo con selección personalizada de tus aromas favoritos de la colección ISIRA.",
+    img: "mujeralas.jpg",
+    pricePen: 1700,
+    specs: ["S/. 34.00 por unidad (Margen +70%)", "Prioridad de despacho en 24 horas", "Asesoría comercial dedicada"]
+  },
+  {
+    id: "TR-04",
+    badge: "Exportación Internacional",
+    units: "100 Unidades",
+    route: "Exportación Directa • Latinoamérica & USA",
+    title: "Contenedor Exportación Global",
+    desc: "Lote preparado bajo estándares de exportación internacional con embalaje reforzado y documentación comercial.",
+    img: "alashombre.jpg",
+    pricePen: 3100,
+    specs: ["S/. 31.00 por unidad", "Embalaje export-grade anti-impacto", "Coordinación courier internacional"]
+  },
+  {
+    id: "TR-05",
+    badge: "Corporativo & Eventos",
+    units: "30 Sets",
+    route: "Lima & Todo el Perú",
+    title: "Lote Sets de Regalo & Detalles",
+    desc: "Ideal para empresas, campañas corporativas, agencias y regalos ejecutivos en cualquier ciudad del Perú.",
+    img: "victoria2.jpg",
+    pricePen: 1140,
+    specs: ["Presentación lista para entregar", "Personalización de tarjeta de saludo", "Facturación y boleta electrónica"]
+  },
+  {
+    id: "TR-06",
+    badge: "Línea Femenina Top",
+    units: "20 Unidades",
+    route: "Envíos Nacionales • Perú",
+    title: "Pack Best-Sellers Velvet & Rose",
+    desc: "Selección exclusiva de Velvet Rose, Rose Gold Couture y Crystal Aura, los favoritos del público femenino.",
+    img: "perfume3.jpeg",
+    pricePen: 760,
+    specs: ["S/. 38.00 por unidad", "Alta fijación y presentación premium", "Envío rápido a agencia o domicilio"]
+  }
+];
 
+/* ===== CREDENCIALES Y CLAVES DE ALMACENAMIENTO ===== */
+const ADMIN_CREDS = { user: "Cindy1", pass: "ingeneriademinas" };
 const STORE_DATA_KEY = "isiraStoreCMS_v4";
 const FIREBASE_URL_KEY = "isiraFirebaseUrl_v1";
 const ADMIN_SESSION_KEY = "isiraAdminLogged_v1";
@@ -1279,17 +1569,14 @@ if (!localStorage.getItem(FIREBASE_URL_KEY) && DEFAULT_FIREBASE_URL) {
   localStorage.setItem(FIREBASE_URL_KEY, DEFAULT_FIREBASE_URL);
 }
 
-/* ===== CONFIGURACIÓN GLOBAL POR DEFECTO ===== */
 const DEFAULT_CFG = {
   currency: "PEN",
   tasaUSD: 3.75,
   whatsapp: "51908732482",
   logoImg: "isidora.jpg"
 };
-
 let CFG = { ...DEFAULT_CFG };
 
-/* SOLO TODOS Y PERFUMES EN LOS FILTROS */
 const CATEGORIES = ["Todos", "Perfumes"];
 
 const DEFAULT_CAT_CARDS = [
@@ -1327,7 +1614,7 @@ let HERO_SLIDES = JSON.parse(JSON.stringify(DEFAULT_HERO_SLIDES));
 const PRIME_OVERLAY_SVG = `
 <svg class="gift-overlay-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
   <rect x="28" y="28" width="544" height="744" rx="28" fill="none" stroke="#00a8e1" stroke-opacity="0.45" stroke-width="2"/>
-  <text x="300" y="130" text-anchor="middle" fill="#c9a24b" font-family="Georgia, serif" font-size="20" letter-spacing="8">ISIRA GIFT CARD</text>
+  <text x="300" y="130" text-anchor="middle" fill="#c8a45c" font-family="Georgia, serif" font-size="20" letter-spacing="8">ISIRA GIFT CARD</text>
   <text x="300" y="340" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="68" letter-spacing="-1">prime</text>
   <text x="300" y="405" text-anchor="middle" fill="#00a8e1" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="52" letter-spacing="2">video</text>
   <path d="M195 438 Q300 488 405 438" fill="none" stroke="#00a8e1" stroke-width="7" stroke-linecap="round"/>
@@ -1340,7 +1627,7 @@ const PRIME_OVERLAY_SVG = `
 const DISNEY_OVERLAY_SVG = `
 <svg class="gift-overlay-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
   <rect x="28" y="28" width="544" height="744" rx="28" fill="none" stroke="#60a5fa" stroke-opacity="0.45" stroke-width="2"/>
-  <text x="300" y="130" text-anchor="middle" fill="#c9a24b" font-family="Georgia, serif" font-size="20" letter-spacing="8">ISIRA GIFT CARD</text>
+  <text x="300" y="130" text-anchor="middle" fill="#c8a45c" font-family="Georgia, serif" font-size="20" letter-spacing="8">ISIRA GIFT CARD</text>
   <path d="M150 295 Q300 205 450 295" fill="none" stroke="#60a5fa" stroke-width="4" stroke-linecap="round" opacity="0.9"/>
   <text x="285" y="385" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-style="italic" font-weight="700" font-size="76">Disney</text>
   <text x="448" y="378" text-anchor="middle" fill="#38bdf8" font-family="Arial, sans-serif" font-weight="800" font-size="74">+</text>
@@ -1349,7 +1636,6 @@ const DISNEY_OVERLAY_SVG = `
   <text x="300" y="665" text-anchor="middle" fill="#dbeafe" font-family="Arial, sans-serif" font-size="16" letter-spacing="2">4K UHD • ENTREGA INMEDIATA</text>
 </svg>`;
 
-/* ===== CATÁLOGO BASE DE PRODUCTOS ===== */
 const DEFAULT_PRODUCTS = [
   { id: 1, name: "Isira Elixir Noir 100ml", cat: "Perfumes", price: 59, oldPrice: 0, tag: "Nuevo", soldOut: false, img: "prodcuto1.jpeg", desc: "Una fragancia oriental con notas de vainilla negra y jazmín silvestre." },
   { id: 2, name: "Velvet Rose EDP 50ml", cat: "Perfumes", price: 59, oldPrice: 0, tag: "Popular", soldOut: false, img: "producto2.jpeg", desc: "Rosas frescas combinadas con un toque dulce de pimienta rosa." },
@@ -1391,9 +1677,9 @@ let heroIndex = 0;
 let showingOnlyFavs = false;
 let isSyncingCloud = false;
 
-document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
-document.addEventListener('gesturechange', function (e) { e.preventDefault(); });
-document.addEventListener('gestureend', function (e) { e.preventDefault(); });
+document.addEventListener('gesturestart', e => e.preventDefault());
+document.addEventListener('gesturechange', e => e.preventDefault());
+document.addEventListener('gestureend', e => e.preventDefault());
 
 document.addEventListener("DOMContentLoaded", async () => {
   localStorage.removeItem("isiraReviews");
@@ -1416,6 +1702,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   renderCategories();
   renderHero();
   render();
+  renderTradeTemplates();
   updateCartUI();
   loadReviews();
   setInterval(nextHero, 6000);
@@ -1433,7 +1720,6 @@ document.addEventListener("DOMContentLoaded", async () => {
   if (sessionStorage.getItem(ADMIN_SESSION_KEY) === "true") {
     document.getElementById("adminFabBtn").classList.add("show");
   }
-  
   if (localStorage.getItem('isiraDarkMode') === 'true') {
     document.body.classList.add('dark-mode');
     updateMoonIcon(true);
@@ -1446,25 +1732,62 @@ function persistState() {
 }
 
 /* =========================================================================
-   CONTROL DE PESTAÑAS SUPERIORES: ISIRA | ISIRA TRADE
+   CAMBIO DE SECCIÓN: ISIRA (RETAIL) <-> ISIRA TRADE (EXPORTACIÓN TODO PERÚ)
    ========================================================================= */
 function setBrandDivision(div) {
   activeDivision = div;
   const isTrade = div === "TRADE";
+
   document.getElementById("tabIsiraMain").classList.toggle("active", !isTrade);
   document.getElementById("tabIsiraTrade").classList.toggle("active", isTrade);
-  document.getElementById("tradeBanner").classList.toggle("on", isTrade);
-  document.getElementById("headerBrandTitle").innerText = isTrade ? "ISIRA TRADE" : "ISIRA";
 
+  document.getElementById("isiraRetailView").style.display = isTrade ? "none" : "block";
+  document.getElementById("isiraTradeView").classList.toggle("on", isTrade);
+  document.getElementById("nav").style.display = isTrade ? "none" : "flex";
+  document.getElementById("headerSearchWrap").style.display = isTrade ? "none" : "flex";
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
   if (isTrade) {
-    showToast("Modo ISIRA TRADE: Distribución y Exportación");
-  } else {
-    filterCat("Todos");
+    renderTradeTemplates();
+    showToast("ISIRA TRADE • Envíos a todo el Perú y Exportación");
   }
 }
 
-function openTradeQuoteWhatsApp() {
-  const msg = "¡Hola! Quisiera solicitar información y precios por volumen / exportación a través de *ISIRA TRADE*.";
+function renderTradeTemplates() {
+  const grid = document.getElementById("tradeTemplatesGrid");
+  if (!grid) return;
+  grid.innerHTML = TRADE_TEMPLATES.map(t => `
+    <article class="t-card">
+      <div>
+        <div class="t-card-media">
+          <img src="${t.img}" alt="${escapeHTML(t.title)}" loading="lazy">
+          <span class="t-card-badge">${escapeHTML(t.badge)}</span>
+          <span class="t-card-units">${escapeHTML(t.units)}</span>
+        </div>
+        <div class="t-card-body">
+          <div class="t-card-route">✦ ${escapeHTML(t.route)}</div>
+          <h3>${escapeHTML(t.title)}</h3>
+          <p>${escapeHTML(t.desc)}</p>
+          <ul class="t-card-specs">
+            ${t.specs.map(s => `<li>${escapeHTML(s)}</li>`).join("")}
+          </ul>
+        </div>
+      </div>
+      <div class="t-card-foot">
+        <div class="t-price-box">
+          <small>Inversión del Lote</small>
+          <b>${formatPrice(t.pricePen)}</b>
+        </div>
+        <button class="t-quote-btn" onclick="quoteTradeTemplate('${t.id}')">Pedir Lote</button>
+      </div>
+    </article>
+  `).join("");
+}
+
+function quoteTradeTemplate(id) {
+  const tpl = TRADE_TEMPLATES.find(item => item.id === id);
+  if (!tpl) return;
+  const msg = `*COTIZACIÓN ISIRA TRADE - ENVÍO PERÚ / EXPORTACIÓN*\n\n• *Plantilla:* ${tpl.title} (${tpl.units})\n• *Modalidad:* ${tpl.route}\n• *Inversión referencial:* ${formatPrice(tpl.pricePen)}\n\n¡Hola! Quisiera coordinar este lote y confirmar mi ciudad de destino.`;
   window.open(`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank");
 }
 
@@ -1478,7 +1801,7 @@ function openAccountOrAdmin() {
 }
 
 /* =========================================================================
-   GESTO DE 6 TOQUES PARA MARCAR / DESMARCAR AGOTADO PARA TODOS LOS DISPOSITIVOS
+   GESTO DE 6 TOQUES PARA MARCAR / DESMARCAR AGOTADO
    ========================================================================= */
 const productTapTracker = {};
 
@@ -1577,7 +1900,7 @@ async function toggleProductSoldOut(id) {
 }
 
 /* =========================================================================
-   MOTOR CMS & SINCRONIZACIÓN GLOBAL (LOCAL + FIREBASE REST API)
+   MOTOR CMS & SINCRONIZACIÓN GLOBAL
    ========================================================================= */
 function loadStoreCMSFromLocal() {
   try {
@@ -1600,10 +1923,7 @@ async function saveStoreCMS(showNotice = true) {
   PRODUCTS = cleanProducts;
 
   const payload = {
-    cfg: {
-      whatsapp: CFG.whatsapp,
-      logoImg: CFG.logoImg
-    },
+    cfg: { whatsapp: CFG.whatsapp, logoImg: CFG.logoImg },
     products: cleanProducts,
     catCards: CAT_CARDS,
     heroSlides: HERO_SLIDES,
@@ -1687,10 +2007,10 @@ function updateCloudBadge(connected) {
   if (!badge) return;
   if (connected) {
     badge.innerText = "🟢 Nube Firebase Activa";
-    badge.style.background = "rgba(37, 211, 102, 0.25)";
+    badge.style.background = "rgba(16, 185, 129, 0.25)";
   } else {
     badge.innerText = "🟡 Guardado Local";
-    badge.style.background = "rgba(255,255,255,0.14)";
+    badge.style.background = "rgba(255,255,255,0.12)";
   }
 }
 
@@ -1721,12 +2041,11 @@ function handleBrandTap(e) {
     }
     return;
   }
-  filterCat('Todos');
+  setBrandDivision("ISIRA");
+  filterCat("Todos");
 }
 
-function closeAdminLogin() {
-  document.getElementById("adminLoginModal").classList.remove("on");
-}
+function closeAdminLogin() { document.getElementById("adminLoginModal").classList.remove("on"); }
 
 function handleAdminLogin(e) {
   e.preventDefault();
@@ -1761,9 +2080,7 @@ function openAdminPanel() {
   updateCloudBadge(Boolean(fbUrl));
 }
 
-function closeAdminPanel() {
-  document.getElementById("adminPanelModal").classList.remove("on");
-}
+function closeAdminPanel() { document.getElementById("adminPanelModal").classList.remove("on"); }
 
 function switchAdminTab(tabId, btn) {
   document.querySelectorAll(".adm-sec").forEach(s => s.classList.remove("on"));
@@ -1772,7 +2089,6 @@ function switchAdminTab(tabId, btn) {
   btn.classList.add("on");
 }
 
-/* ===== COMPRESIÓN AUTOMÁTICA DE FOTOS DESDE GALERÍA ===== */
 function compressImageFile(file, maxWidth = 720, quality = 0.82) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -1811,7 +2127,6 @@ async function handleProductPhotoUpload(e) {
   }
 }
 
-/* ===== PLANTILLA VISUAL DE PRODUCTO EN VIVO ===== */
 function buildProductCardHTML(p, isPreview = false) {
   const isSoldOut = Boolean(p.soldOut);
   return `
@@ -1874,17 +2189,7 @@ async function saveProductFromTemplate() {
     }
   } else {
     const maxId = PRODUCTS.reduce((max, p) => Math.max(max, p.id), 0);
-    PRODUCTS.unshift({
-      id: maxId + 1,
-      name,
-      cat,
-      price,
-      oldPrice: 0,
-      tag,
-      soldOut: false,
-      img,
-      desc
-    });
+    PRODUCTS.unshift({ id: maxId + 1, name, cat, price, oldPrice: 0, tag, soldOut: false, img, desc });
   }
 
   await saveStoreCMS(true);
@@ -1906,7 +2211,6 @@ function resetProductTemplateForm() {
   updateTemplatePreview();
 }
 
-/* ===== GESTIÓN DEL CATÁLOGO EN ADMIN ===== */
 function renderAdminCatalogList() {
   document.getElementById("admProdCount").innerText = PRODUCTS.length;
   const listEl = document.getElementById("admProdList");
@@ -1916,7 +2220,7 @@ function renderAdminCatalogList() {
       <div style="min-width:0;">
         <div style="font-size:10px; text-transform:uppercase; color:var(--mut); font-weight:700;">${escapeHTML(p.cat)} ${p.soldOut ? '• <span style="color:#ef4444;">AGOTADO</span>' : (p.tag ? `• ${escapeHTML(p.tag)}` : '')}</div>
         <div style="font-weight:700; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHTML(p.name)}</div>
-        <div style="color:var(--gold); font-weight:700; font-size:13px;">S/. ${Number(p.price).toFixed(2)}</div>
+        <div style="color:var(--gold-dark); font-weight:700; font-size:13px;">S/. ${Number(p.price).toFixed(2)}</div>
       </div>
       <div class="adm-prod-actions">
         <button type="button" class="adm-btn sm gold" onclick="loadProductIntoTemplate(${p.id})">✏️ Editar</button>
@@ -1960,7 +2264,6 @@ async function restoreDefaultCatalog() {
   renderAdminCatalogList();
 }
 
-/* ===== EDITOR DE IMÁGENES Y TEXTOS DE TODA LA WEB ===== */
 function populateSiteSettingsEditor() {
   document.getElementById("siteWaInput").value = CFG.whatsapp;
   document.getElementById("admLogoPreview").src = CFG.logoImg;
@@ -1982,7 +2285,7 @@ function populateSiteSettingsEditor() {
   const heroEd = document.getElementById("admHeroSlidesEditor");
   heroEd.innerHTML = HERO_SLIDES.map((s, idx) => `
     <div style="border:1px solid var(--line); border-radius:12px; padding:12px; margin-bottom:12px; background:var(--bg);">
-      <div style="font-size:12px; font-weight:700; color:var(--gold); margin-bottom:8px;">Banner #${idx + 1} (${escapeHTML(s.cat)})</div>
+      <div style="font-size:12px; font-weight:700; color:var(--gold-dark); margin-bottom:8px;">Banner #${idx + 1} (${escapeHTML(s.cat)})</div>
       <div class="img-mini-row">
         <img id="admHeroPrev_${idx}" src="${s.img}" alt="Banner ${idx + 1}">
         <div style="flex:1;">
@@ -1993,19 +2296,10 @@ function populateSiteSettingsEditor() {
         </div>
       </div>
       <div class="adm-row-2">
-        <div class="adm-field">
-          <label>Título</label>
-          <input type="text" id="admHeroTitle_${idx}" value="${escapeHTML(s.title)}">
-        </div>
-        <div class="adm-field">
-          <label>Texto del Botón</label>
-          <input type="text" id="admHeroBtn_${idx}" value="${escapeHTML(s.btn)}">
-        </div>
+        <div class="adm-field"><label>Título</label><input type="text" id="admHeroTitle_${idx}" value="${escapeHTML(s.title)}"></div>
+        <div class="adm-field"><label>Texto del Botón</label><input type="text" id="admHeroBtn_${idx}" value="${escapeHTML(s.btn)}"></div>
       </div>
-      <div class="adm-field" style="margin-bottom:0;">
-        <label>Descripción</label>
-        <input type="text" id="admHeroDesc_${idx}" value="${escapeHTML(s.desc)}">
-      </div>
+      <div class="adm-field" style="margin-bottom:0;"><label>Descripción</label><input type="text" id="admHeroDesc_${idx}" value="${escapeHTML(s.desc)}"></div>
     </div>
   `).join("");
 }
@@ -2041,17 +2335,14 @@ async function handleHeroImageUpload(e, idx) {
 
 async function saveSiteSettingsFromAdmin() {
   CFG.whatsapp = document.getElementById("siteWaInput").value.trim() || DEFAULT_CFG.whatsapp;
-
   HERO_SLIDES.forEach((s, idx) => {
     s.title = document.getElementById(`admHeroTitle_${idx}`).value.trim() || s.title;
     s.btn = document.getElementById(`admHeroBtn_${idx}`).value.trim() || s.btn;
     s.desc = document.getElementById(`admHeroDesc_${idx}`).value.trim() || s.desc;
   });
-
   await saveStoreCMS(true);
 }
 
-/* ===== CONEXIÓN FIREBASE Y DESCARGA DE HTML ===== */
 async function saveAndSyncFirebase() {
   const url = document.getElementById("firebaseUrlInput").value.trim().replace(/\/+$/, "");
   if (!url || !url.startsWith("https://")) {
@@ -2067,7 +2358,6 @@ function downloadUpdatedHTML() {
   docClone.querySelectorAll(".adm-ov, .ov, .qvw, .ai-chat-box").forEach(el => el.classList.remove("on", "show"));
   const fab = docClone.querySelector("#adminFabBtn");
   if (fab) fab.classList.remove("show");
-
   const htmlContent = "<!DOCTYPE html>\n" + docClone.outerHTML;
   const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
   const a = document.createElement("a");
@@ -2078,17 +2368,17 @@ function downloadUpdatedHTML() {
   showToast("✓ Archivo index.html descargado");
 }
 
-/* ===== CAMBIO DE MONEDA (SOLES / DÓLARES) ===== */
 function toggleCurrency() {
   CFG.currency = CFG.currency === "PEN" ? "USD" : "PEN";
   document.getElementById("currencyBtn").innerText = CFG.currency === "PEN" ? "S/. PEN" : "$ USD";
   render();
+  renderTradeTemplates();
   updateCartUI();
   showToast(`Moneda cambiada a ${CFG.currency === "PEN" ? "Soles (S/.)" : "Dólares ($)"}`);
 }
 
 /* =========================================================================
-   ASISTENTE VIRTUAL ISIRA AI (PERSONALIDAD LIBRE + EXPERTA EN PERFUMES)
+   ASISTENTE VIRTUAL ISIRA AI (CONVERSACIÓN NATURAL Y SIN FRASES REPETIDAS)
    ========================================================================= */
 function toggleAIChat() {
   const box = document.getElementById("aiChatBox");
@@ -2116,17 +2406,11 @@ function buildIsiraSystemPrompt() {
     return `- ${p.name} [Categoría: ${p.cat}] (${status}): ${p.desc || ""}`;
   }).join("\n");
 
-  return `Eres ISIRA AI, la asistente inteligente oficial de ISIRA ("Alta Perfumería & Comercio Global") y su división ISIRA TRADE.
-Tu personalidad:
-- Eres libre, natural, cercana, ingeniosa y conversacional (no suenas como un bot rígido ni repites frases prefabricadas).
-- Puedes responder CUALQUIER pregunta o tema general que el usuario te plantee (saludos, quién eres, qué IA eres, consejos generales, curiosidad, charla casual) con naturalidad y buen humor.
-- Cuando te pregunten por perfumes, regalos, envíos, precios, ventas al por mayor (ISIRA TRADE) o pedidos, actúas como una experta asesora de perfumería de lujo y atención al cliente.
-- Si te preguntan qué IA eres, responde con naturalidad que eres ISIRA AI, la inteligencia artificial integrada en la boutique ISIRA, creada para conversar contigo de lo que necesites y ayudarte a encontrar tu fragancia ideal.
-
-Datos reales de la tienda (úsalos solo cuando vengan al caso):
-- Entregas rápidas en Lima el mismo día o al día siguiente, y envíos seguros a todo el Perú (e internacionales mediante ISIRA TRADE).
-- Métodos de pago: Yape, Plin, transferencia BCP/Interbank y pago contra entrega en zonas seleccionadas de Lima.
-- Catálogo actual en tiempo real:
+  return `Eres ISIRA AI, la asistente inteligente de la marca ISIRA y su división de distribución ISIRA TRADE.
+Personalidad:
+- Conversa de forma natural, cercana, inteligente y amable, como una persona real.
+- Responde directamente a lo que te dicen (saludos, cómo estás, quién eres, temas cotidianos, dudas) sin repetir ni citar textualmente el mensaje del usuario.
+- Cuando hablen de perfumes, regalos o compras al por mayor/exportación a todo el Perú (ISIRA TRADE), asesora con precisión usando el catálogo real:
 ${catalogSummary}`;
 }
 
@@ -2135,62 +2419,73 @@ function generateSmartFreeReply(userText) {
   const q = userText.toLowerCase().trim();
   const disponibles = PRODUCTS.filter(p => p.cat === "Perfumes" && !p.soldOut);
 
-  // 1. Saludos
+  // 1. Cómo estás / Qué tal
+  if (q.includes("como estas") || q.includes("cómo estás") || q.includes("como te va") || q.includes("cómo te va") || q.includes("todo bien")) {
+    const replies = [
+      "¡Todo súper bien por aquí! Con toda la energía lista para conversar contigo o ayudarte a encontrar una fragancia increíble. ¿Tú qué tal estás?",
+      "¡Muy bien, gracias por preguntar! Aquí lista para charlar o asesorarte en lo que necesites. ¿Cómo va tu día?",
+      "¡Excelente! Encantada de saludarte ✨. Cuéntame, ¿en qué te puedo acompañar hoy?"
+    ];
+    return replies[aiReplyCounter % replies.length];
+  }
+
+  // 2. Saludos iniciales
   if (/^(hola|holi|buenas|hey|que tal|qué tal|hi|hello|buenos dias|buenas tardes|buenas noches)\b/.test(q)) {
     const greetings = [
-      "¡Hola! Qué gusto saludarte ✨ Soy <b>ISIRA AI</b>. Puedes preguntarme sobre cualquier tema, pedirme consejo o descubrir qué perfume va mejor con tu personalidad. ¿Cómo va tu día?",
-      "¡Hola! Bienvenido a <b>ISIRA</b> ✨. Estoy aquí para charlar contigo sobre lo que necesites o ayudarte a elegir una fragancia inolvidable. ¿Qué tienes en mente hoy?",
-      "¡Hey, hola! ✨ Soy <b>ISIRA AI</b>. Ya sea que quieras conversar un rato o buscar el aroma perfecto para ti o para regalar, dime y lo vemos juntos."
+      "¡Hola! Qué gusto tenerte por aquí ✨. Soy <b>ISIRA AI</b>. Puedes preguntarme sobre cualquier tema, pedirme consejo o explorar nuestros perfumes. ¿Qué te gustaría saber?",
+      "¡Hola! Bienvenido a <b>ISIRA</b> ✨. Dime qué tienes en mente: ¿quieres charlar, buscas un perfume especial o info sobre envíos a todo el Perú?",
+      "¡Hey, hola! ✨ Aquí estoy para ayudarte con lo que necesites, desde una charla casual hasta encontrar tu aroma ideal."
     ];
     return greetings[aiReplyCounter % greetings.length];
   }
 
-  // 2. Preguntas sobre su identidad / qué IA es
-  if (q.includes("que ia") || q.includes("qué ia") || q.includes("quien eres") || q.includes("quién eres") || q.includes("eres un bot") || q.includes("eres humana") || q.includes("como te llamas") || q.includes("cómo te llamas")) {
-    return "Soy <b>ISIRA AI</b> ✨, la asistente con inteligencia artificial integrada en la tienda <b>ISIRA</b>. Tengo libertad para conversar contigo sobre cualquier tema que quieras y, además, conozco cada perfume, nota aromática y detalle de nuestro catálogo en tiempo real.";
+  // 3. Quién eres / Qué IA eres
+  if (q.includes("que ia") || q.includes("qué ia") || q.includes("quien eres") || q.includes("quién eres") || q.includes("eres un bot") || q.includes("como te llamas") || q.includes("cómo te llamas")) {
+    return "Soy <b>ISIRA AI</b> ✨, la asistente con inteligencia artificial integrada en <b>ISIRA</b>. Puedes conversar conmigo libremente sobre cualquier tema y también conozco a detalle cada perfume y lote de distribución de la tienda.";
   }
 
-  // 3. Perfumes dulces / florales / femeninos
+  // 4. ISIRA TRADE / Envíos a todo el Perú / Lotes / Exportación
+  if (q.includes("trade") || q.includes("peru") || q.includes("perú") || q.includes("provincia") || q.includes("mayor") || q.includes("lote") || q.includes("export")) {
+    return "En nuestra pestaña superior <b>ISIRA TRADE</b> tenemos 6 plantillas de lotes desde <b>12 hasta 100 unidades</b> con precios especiales de fábrica y envío asegurado a las <b>24 regiones del Perú</b> (Shalom, Olva o carga aérea) y exportación. ¿Para qué ciudad o cantidad te gustaría cotizar?";
+  }
+
+  // 5. Perfumes dulces / florales
   if (q.includes("dulce") || q.includes("flor") || q.includes("rosa") || q.includes("vainilla") || q.includes("mujer") || q.includes("suave")) {
     const p1 = disponibles.find(x => x.name.includes("Velvet Rose")) || disponibles[0];
     const p2 = disponibles.find(x => x.name.includes("Rose Gold")) || disponibles[1];
     if (p1 && p2) {
-      return `Si te atraen los aromas dulces, femeninos y envolventes, te van a encantar <b>${escapeHTML(p1.name)}</b> (${escapeHTML(p1.desc)}) y <b>${escapeHTML(p2.name)}</b> (${escapeHTML(p2.desc)}). Ambos están a <b>${formatPrice(p1.price)}</b>. ¿Te gustan más los toques de rosas o de vainilla?`;
+      return `Si buscas un aroma dulce y envolvente, te recomiendo <b>${escapeHTML(p1.name)}</b> (rosas frescas con pimienta rosa) o <b>${escapeHTML(p2.name)}</b> (frambuesa, rosa damascena y praliné). Ambos están a <b>${formatPrice(p1.price)}</b>. ¿Cuál de los dos estilos te llama más?`;
     }
   }
 
-  // 4. Perfumes intensos / noche / amaderados / hombre
+  // 6. Perfumes intensos / noche / hombre
   if (q.includes("intenso") || q.includes("noche") || q.includes("oud") || q.includes("fuerte") || q.includes("elegante") || q.includes("hombre") || q.includes("madera")) {
     const p1 = disponibles.find(x => x.name.includes("Elixir Noir")) || disponibles[0];
     const p2 = disponibles.find(x => x.name.includes("Midnight Oud")) || disponibles[1];
     if (p1 && p2) {
-      return `Para dejar una estela profunda y sofisticada, mis dos favoritos son <b>${escapeHTML(p1.name)}</b> (vainilla negra y jazmín silvestre) y <b>${escapeHTML(p2.name)}</b> (madera de oud y especias dulces), cada uno a <b>${formatPrice(p1.price)}</b>. ¿Lo buscas para una ocasión especial o para uso nocturno?`;
+      return `Para un aroma intenso y con mucha presencia, mis dos favoritos son <b>${escapeHTML(p1.name)}</b> (vainilla negra y jazmín) y <b>${escapeHTML(p2.name)}</b> (madera de oud y especias dulces), a <b>${formatPrice(p1.price)}</b> cada uno.`;
     }
   }
 
-  // 5. Recomendación general de perfumes
+  // 7. Recomendación general de perfumes
   if (q.includes("perfume") || q.includes("recom") || q.includes("aroma") || q.includes("fragancia") || q.includes("oler")) {
     const sample = disponibles.slice(0, 3);
     if (sample.length > 0) {
       const names = sample.map(s => `<b>${escapeHTML(s.name)}</b>`).join(", ");
-      return `Tenemos joyas increíbles disponibles ahora mismo a <b>${formatPrice(sample[0].price)}</b>, como ${names}. Cuéntame: ¿prefieres algo dulce y floral, fresco para el día, o intenso y seductor?`;
+      return `Tenemos fragancias espectaculares disponibles a <b>${formatPrice(sample[0].price)}</b>, entre ellas ${names}. ¿Prefieres algo dulce y floral, fresco para el día o intenso para la noche?`;
     }
   }
 
-  // 6. Envíos, pagos, ubicación y ISIRA TRADE
-  if (q.includes("env") || q.includes("delivery") || q.includes("pago") || q.includes("yape") || q.includes("plin") || q.includes("precio") || q.includes("cuanto") || q.includes("cuánto")) {
-    return "Te cuento rápido: realizamos entregas express en Lima (el mismo día o al día siguiente) y envíos seguros a todo el Perú. Puedes pagar con <b>Yape, Plin, transferencia BCP/Interbank</b> o contra entrega en zonas seleccionadas. Y si buscas compras por volumen o exportación, revisa nuestra pestaña <b>ISIRA TRADE</b> arriba ✨.";
+  // 8. Pagos y entregas
+  if (q.includes("env") || q.includes("delivery") || q.includes("pago") || q.includes("yape") || q.includes("plin") || q.includes("precio")) {
+    return "Hacemos entregas rápidas en Lima y envíos a todo el Perú. Aceptamos <b>Yape, Plin, transferencia BCP/Interbank</b> y pago contra entrega en zonas seleccionadas de Lima.";
   }
 
-  if (q.includes("trade") || q.includes("mayor") || q.includes("export") || q.includes("lote") || q.includes("revender")) {
-    return "<b>ISIRA TRADE</b> es nuestra línea dedicada a distribución por lotes, socios comerciales y envíos internacionales. Puedes activar la pestaña <b>ISIRA TRADE</b> en la barra superior para cotizar directamente por WhatsApp.";
-  }
-
-  // 7. Cualquier otro tema libre (conversación abierta)
+  // 9. Respuestas naturales abiertas (sin repetir textualmente lo que escribió el usuario)
   const openReplies = [
-    `¡Qué buen punto! Sobre "${escapeHTML(userText)}", siempre me gusta verlo desde un lado práctico y creativo. Cuéntame un poco más qué opinas tú o si quieres que lo conectemos con alguna recomendación de fragancias o regalos ✨.`,
-    `Me encanta conversar de todo un poco 😊. Respecto a lo que comentas ("${escapeHTML(userText)}"), estoy aquí para ayudarte en lo que necesites, ya sea resolver una duda, darte una idea o recomendarte un perfume que encaje con ese mood.`,
-    `¡Interesante! ✨ Aunque mi especialidad favorita es el mundo de los aromas y la alta perfumería en <b>ISIRA</b>, me encanta charlar libremente. Dime qué más quieres saber o si te gustaría explorar nuestras fragancias destacadas.`
+    "¡Totalmente! Me encanta esa vibra ✨. Cuéntame un poco más qué tienes en mente o si quieres que te ayude con alguna idea o recomendación.",
+    "¡Qué interesante! 😊 Aquí estoy para ayudarte con eso o con cualquier otra duda que tengas, ya sea de perfumes, regalos o envíos.",
+    "¡Claro que sí! Dime cómo te puedo ayudar exactamente con eso y lo resolvemos al momento ✨."
   ];
   return openReplies[aiReplyCounter % openReplies.length];
 }
@@ -2232,27 +2527,20 @@ async function handleAIChat(e) {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        systemInstruction: {
-          parts: [{ text: buildIsiraSystemPrompt() }]
-        },
+        systemInstruction: { parts: [{ text: buildIsiraSystemPrompt() }] },
         contents: aiChatHistory,
-        generationConfig: {
-          temperature: 0.85,
-          maxOutputTokens: 400
-        }
+        generationConfig: { temperature: 0.85, maxOutputTokens: 400 }
       })
     });
 
     if (!response.ok) throw new Error("API status " + response.status);
     const data = await response.json();
     const rawReply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-
     if (!rawReply) throw new Error("Respuesta vacía");
 
     aiChatHistory.push({ role: "model", parts: [{ text: rawReply }] });
     replyHTML = formatAIText(rawReply);
   } catch (err) {
-    // Motor conversacional libre y dinámico si la clave Vertex AQ. requiere backend
     replyHTML = generateSmartFreeReply(text);
     aiChatHistory.push({ role: "model", parts: [{ text: replyHTML.replace(/<[^>]*>/g, "") }] });
   } finally {
@@ -2317,9 +2605,7 @@ function escapeHTML(str) {
 function saveNewReview({ name, rating, comment, product = "", verified = false }) {
   const now = new Date();
   const formattedDate = now.toLocaleDateString("es-PE", { day: "2-digit", month: "short", year: "numeric" });
-
-  const newReview = { name, rating, comment, product, verified, date: formattedDate };
-  reviewsData.unshift(newReview);
+  reviewsData.unshift({ name, rating, comment, product, verified, date: formattedDate });
   localStorage.setItem(REVIEWS_STORAGE_KEY, JSON.stringify(reviewsData));
   renderReviews();
 }
@@ -2330,7 +2616,6 @@ function handleReviewSubmit(e) {
   const rating = parseInt(document.getElementById("reviewRating").value);
   const comment = document.getElementById("reviewComment").value.trim();
   if (!name || !comment) return;
-
   saveNewReview({ name, rating, comment, verified: false });
   document.getElementById("reviewForm").reset();
   showToast("¡Gracias por publicar tu opinión!");
@@ -2342,7 +2627,6 @@ function handlePostPurchaseReview(e) {
   const rating = parseInt(document.getElementById("ppRating").value);
   const comment = document.getElementById("ppComment").value.trim();
   if (!name || !comment) return;
-
   saveNewReview({ name, rating, comment, product: lastPurchasedProducts, verified: true });
   e.target.reset();
   closePostPurchaseModal();
@@ -2350,9 +2634,7 @@ function handlePostPurchaseReview(e) {
   document.getElementById("opiniones").scrollIntoView({ behavior: "smooth" });
 }
 
-function closePostPurchaseModal() {
-  document.getElementById("postPurchaseModal").classList.remove("on");
-}
+function closePostPurchaseModal() { document.getElementById("postPurchaseModal").classList.remove("on"); }
 
 function toggleDarkMode() {
   document.body.classList.toggle('dark-mode');
@@ -2407,22 +2689,12 @@ function renderHero() {
   dots.innerHTML = HERO_SLIDES.map((_, i) => `<i class="${i === heroIndex ? 'on' : ''}" onclick="setHero(${i})"></i>`).join("");
 }
 
-function nextHero() {
-  heroIndex = (heroIndex + 1) % HERO_SLIDES.length;
-  renderHero();
-}
-
-function prevHero() {
-  heroIndex = (heroIndex - 1 + HERO_SLIDES.length) % HERO_SLIDES.length;
-  renderHero();
-}
-
-function setHero(i) {
-  heroIndex = i;
-  renderHero();
-}
+function nextHero() { heroIndex = (heroIndex + 1) % HERO_SLIDES.length; renderHero(); }
+function prevHero() { heroIndex = (heroIndex - 1 + HERO_SLIDES.length) % HERO_SLIDES.length; renderHero(); }
+function setHero(i) { heroIndex = i; renderHero(); }
 
 function filterCat(cat) {
+  if (activeDivision === "TRADE") setBrandDivision("ISIRA");
   currentCategory = cat;
   showingOnlyFavs = false;
   document.getElementById("stitle").innerText = cat === "Todos" ? "Todos los Productos" : cat;
@@ -2433,6 +2705,7 @@ function filterCat(cat) {
 }
 
 function toggleFavFilter() {
+  if (activeDivision === "TRADE") setBrandDivision("ISIRA");
   showingOnlyFavs = !showingOnlyFavs;
   document.getElementById("stitle").innerText = showingOnlyFavs ? "Mis Favoritos" : (currentCategory === "Todos" ? "Todos los Productos" : currentCategory);
   renderNav();
@@ -2550,7 +2823,7 @@ function updateCartUI() {
             <button onclick="changeQty(${p.id}, 1)">+</button>
           </div>
         </div>
-        <div style="font-weight:700; color:var(--gold);">${formatPrice(itemSub)}</div>
+        <div style="font-weight:700; color:var(--gold-dark);">${formatPrice(itemSub)}</div>
       </div>
     `;
   }).join("");
@@ -2577,7 +2850,7 @@ function openQuickview(id) {
     <h3>${escapeHTML(p.name)}</h3>
     <p style="color:var(--mut); margin-bottom:10px; font-size:12px; text-transform:uppercase;">${escapeHTML(p.cat)}</p>
     <p style="margin-bottom:16px; font-size:14px; line-height:1.5;">${escapeHTML(p.desc || "")}</p>
-    <div style="font-size:20px; font-weight:700; color:var(--gold); margin-bottom:16px;">${formatPrice(p.price)}</div>
+    <div style="font-size:20px; font-weight:700; color:var(--gold-dark); margin-bottom:16px;">${formatPrice(p.price)}</div>
     ${isSoldOut
       ? `<button class="add sold-out-btn" disabled>Producto Agotado</button>`
       : `<button class="add" onclick="addToCart(${p.id}); closeQuickview();">Agregar al Carrito</button>`
@@ -2586,9 +2859,7 @@ function openQuickview(id) {
   document.getElementById("qvw").classList.add("on");
 }
 
-function closeQuickview() {
-  document.getElementById("qvw").classList.remove("on");
-}
+function closeQuickview() { document.getElementById("qvw").classList.remove("on"); }
 
 function checkout() {
   const validItems = cartState.filter(item => {
@@ -2606,7 +2877,7 @@ function checkout() {
   const payMethod = document.getElementById("cartPayMethod").value;
 
   const orderCode = "IS-" + Math.floor(1000 + Math.random() * 9000);
-  let text = `*NUEVO PEDIDO - ${activeDivision === "TRADE" ? "ISIRA TRADE" : "ISIRA"}*\n*Código:* ${orderCode}\n`;
+  let text = `*NUEVO PEDIDO - ISIRA*\n*Código:* ${orderCode}\n`;
   if (clientName) text += `*Cliente:* ${clientName}\n`;
   if (clientCity) text += `*Entrega:* ${clientCity}\n`;
   text += `*Método de pago:* ${payMethod}\n\n`;
@@ -2651,9 +2922,7 @@ function showToast(msg) {
   const toast = document.getElementById("toast");
   toast.innerText = msg;
   toast.style.display = "block";
-  setTimeout(() => {
-    toast.style.display = "none";
-  }, 2500);
+  setTimeout(() => { toast.style.display = "none"; }, 2500);
 }
 </script>
 </body>
